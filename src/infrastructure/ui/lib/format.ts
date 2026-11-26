@@ -1,16 +1,49 @@
 import { i18n } from "@/infrastructure/ui/i18n"
 
-const formatters = new Map<string, Intl.NumberFormat>()
+const numberFormatters = new Map<string, Intl.NumberFormat>()
+const dateFormatters = new Map<string, Intl.DateTimeFormat>()
+
+function currentLocale(): string {
+  return i18n.resolvedLanguage ?? i18n.language
+}
 
 function numberFormat(locale: string): Intl.NumberFormat {
-  let formatter = formatters.get(locale)
+  let formatter = numberFormatters.get(locale)
   if (!formatter) {
     formatter = new Intl.NumberFormat(locale, { useGrouping: "always" })
-    formatters.set(locale, formatter)
+    numberFormatters.set(locale, formatter)
+  }
+  return formatter
+}
+
+function dateFormat(locale: string): Intl.DateTimeFormat {
+  let formatter = dateFormatters.get(locale)
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    })
+    dateFormatters.set(locale, formatter)
   }
   return formatter
 }
 
 export function formatNumber(value: number): string {
-  return numberFormat(i18n.resolvedLanguage ?? i18n.language).format(value)
+  return numberFormat(currentLocale()).format(value)
+}
+
+export function formatDecimal(value: number): string {
+  return new Intl.NumberFormat(currentLocale(), {
+    useGrouping: false,
+    maximumFractionDigits: 2,
+  }).format(value)
+}
+
+export function formatDate(isoDate: string): string {
+  return dateFormat(currentLocale()).format(new Date(isoDate))
+}
+
+export function capitalize(text: string): string {
+  return text.charAt(0).toLocaleUpperCase() + text.slice(1)
 }

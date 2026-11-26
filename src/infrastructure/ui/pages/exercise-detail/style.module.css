@@ -1,0 +1,133 @@
+@reference "@/infrastructure/ui/index.css";
+
+.page {
+  @apply mx-auto flex max-w-[1160px] flex-col gap-4 p-4 md:gap-6 md:px-10 md:pt-9 md:pb-14;
+}
+
+.back {
+  @apply inline-flex min-h-11 items-center gap-1.5 self-start font-semibold text-primary hover:underline [&_svg]:size-5;
+}
+
+.status {
+  @apply flex flex-col items-center gap-4 py-12 text-center text-muted-foreground;
+}
+
+.layout {
+  @apply flex flex-wrap items-start gap-7;
+}
+
+.main {
+  @apply flex min-w-0 flex-[3_1_480px] flex-col gap-6;
+}
+
+.aside {
+  @apply flex min-w-0 flex-[2_1_320px] flex-col gap-4;
+}
+
+.media {
+  @apply flex aspect-video items-center justify-center overflow-hidden rounded-[18px] border bg-accent text-muted-foreground;
+}
+
+.video {
+  @apply size-full bg-white object-contain;
+}
+
+.mediaIcon {
+  @apply size-12;
+}
+
+.intro {
+  @apply flex flex-col gap-3;
+}
+
+.tags {
+  @apply flex flex-wrap gap-2;
+}
+
+.tag {
+  @apply rounded-full bg-accent px-3 py-1.5 text-[13px] font-semibold text-secondary-foreground;
+}
+
+.tag[data-highlight] {
+  @apply bg-primary/15 text-primary;
+}
+
+.title {
+  @apply text-[30px] font-bold tracking-tight md:text-[40px];
+}
+
+.description {
+  @apply max-w-[640px] leading-relaxed text-secondary-foreground md:text-[17px];
+}
+
+.section {
+  @apply flex flex-col gap-3.5;
+}
+
+.sectionTitle {
+  @apply text-[22px] font-bold;
+}
+
+.steps {
+  @apply flex flex-col gap-2.5;
+}
+
+.step {
+  @apply flex gap-3 leading-normal;
+}
+
+.stepNumber {
+  @apply flex size-[26px] shrink-0 items-center justify-center rounded-lg bg-accent text-[13px] font-bold text-primary;
+}
+
+.card {
+  @apply flex flex-col gap-3 rounded-[18px] border bg-card p-5 md:p-[22px];
+}
+
+.cardTitle {
+  @apply font-sans text-[15px] font-semibold;
+}
+
+.recordHeader {
+  @apply flex items-center gap-2.5 text-record [&_svg]:size-5;
+}
+
+.recordValue {
+  @apply font-heading text-[40px] leading-tight font-bold;
+}
+
+.recordReps {
+  @apply text-[22px] text-muted-foreground;
+}
+
+.muted {
+  @apply text-[13px] text-muted-foreground;
+}
+
+.muscleGroup {
+  @apply flex flex-col gap-2;
+}
+
+.chips {
+  @apply flex flex-wrap gap-2;
+}
+
+.primaryChip {
+  @apply rounded-full bg-primary px-3 py-1.5 text-[13px] font-bold text-primary-foreground;
+}
+
+.secondaryChip {
+  @apply rounded-full border border-primary/40 px-3 py-1.5 text-[13px] font-semibold text-primary;
+}
+
+.history {
+  @apply flex flex-col;
+}
+
+.historyRow {
+  @apply flex items-center justify-between border-t py-3 first:border-t-0 first:pt-0;
+}
+
+.historyValue {
+  @apply font-semibold;
+}

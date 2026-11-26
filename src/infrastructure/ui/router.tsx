@@ -2,6 +2,8 @@ import { createBrowserRouter, Navigate } from "react-router"
 import { AppLayout } from "@/infrastructure/ui/components/app-layout/component"
 import { PublicOnly } from "@/infrastructure/ui/components/public-only/component"
 import { RequireAuth } from "@/infrastructure/ui/components/require-auth/component"
+import { ExerciseDetailPage } from "@/infrastructure/ui/pages/exercise-detail/component"
+import { ExercisesPage } from "@/infrastructure/ui/pages/exercises/component"
 import { HomePage } from "@/infrastructure/ui/pages/home/component"
 import { LoginPage } from "@/infrastructure/ui/pages/login/component"
 import { PlaceholderPage } from "@/infrastructure/ui/pages/placeholder/component"
@@ -23,14 +25,8 @@ export const router = createBrowserRouter([
             path: "entrenar",
             element: <PlaceholderPage titleKey="nav.training" />,
           },
-          {
-            path: "ejercicios",
-            element: <PlaceholderPage titleKey="nav.exercises" />,
-          },
-          {
-            path: "ejercicios/:exerciseId",
-            element: <PlaceholderPage titleKey="nav.exercise" />,
-          },
+          { path: "ejercicios", element: <ExercisesPage /> },
+          { path: "ejercicios/:exerciseId", element: <ExerciseDetailPage /> },
           {
             path: "rutinas",
             element: <PlaceholderPage titleKey="nav.routines" />,
