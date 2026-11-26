@@ -1,0 +1,21 @@
+@reference "@/infrastructure/ui/index.css";
+
+.page {
+  @apply mx-auto flex max-w-[720px] flex-col gap-4 p-4 md:p-10;
+}
+
+.title {
+  @apply text-[26px] font-bold md:text-4xl;
+}
+
+.card {
+  @apply flex flex-col items-start gap-3 rounded-2xl border bg-card p-5;
+}
+
+.cardTitle {
+  @apply text-base font-bold;
+}
+
+.logout {
+  @apply h-13 self-stretch rounded-xl text-base font-semibold md:self-start md:px-5;
+}

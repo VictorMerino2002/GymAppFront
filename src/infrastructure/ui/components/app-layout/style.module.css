@@ -1,0 +1,81 @@
+@reference "@/infrastructure/ui/index.css";
+
+.root {
+  @apply min-h-svh md:flex;
+}
+
+.sidebar {
+  @apply sticky top-0 hidden h-svh w-60 shrink-0 flex-col gap-8 border-r bg-card px-4 py-7 md:flex;
+}
+
+.brand {
+  @apply flex items-center gap-2.5 px-2 font-heading text-[22px] font-bold tracking-tight text-foreground;
+}
+
+.logo {
+  @apply flex size-9 items-center justify-center rounded-[10px] bg-primary text-primary-foreground [&_svg]:size-5;
+}
+
+.nav {
+  @apply flex flex-col gap-1;
+}
+
+.navLink {
+  @apply flex min-h-11 items-center gap-3 rounded-[10px] px-3.5 font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
+.navLink[aria-current="page"] {
+  @apply bg-accent font-semibold text-primary;
+}
+
+.navIcon {
+  @apply size-5;
+}
+
+.userCard {
+  @apply mt-auto flex items-center gap-3 rounded-xl border bg-background p-3 transition-colors hover:bg-accent;
+}
+
+.avatar {
+  @apply flex size-10 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-primary;
+}
+
+.userText {
+  @apply flex min-w-0 flex-col gap-0.5;
+}
+
+.userName {
+  @apply truncate font-semibold text-foreground;
+}
+
+.userSummary {
+  @apply text-[13px] text-muted-foreground;
+}
+
+.mobileHeader {
+  @apply sticky top-0 z-10 flex items-center justify-between border-b bg-background/90 px-4 py-3 backdrop-blur md:hidden;
+}
+
+.content {
+  @apply min-w-0 flex-1 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0;
+}
+
+.tabBar {
+  @apply fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 items-end border-t bg-card px-2 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden;
+}
+
+.tab {
+  @apply flex min-h-13 flex-col items-center justify-center gap-1 text-[11px] font-semibold text-muted-foreground [&_svg]:size-[22px];
+}
+
+.tab[aria-current="page"] {
+  @apply font-bold text-primary;
+}
+
+.tabIcon {
+  @apply flex items-center justify-center;
+}
+
+.tab[data-featured] .tabIcon {
+  @apply -mt-6 size-14 rounded-[18px] border-4 border-card bg-primary text-primary-foreground;
+}

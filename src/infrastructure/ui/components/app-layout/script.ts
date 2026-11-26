@@ -1,0 +1,78 @@
+import { CalendarDays, Dumbbell, House, Play, User, Users } from "lucide-react"
+import { useTranslation } from "react-i18next"
+import { useProfile } from "@/infrastructure/ui/hooks/use-profile"
+import { formatNumber } from "@/infrastructure/ui/lib/format"
+
+const SIDEBAR_ITEMS = [
+  { to: "/", labelKey: "nav.home", icon: House, end: true },
+  { to: "/entrenar", labelKey: "nav.training", icon: Play, end: false },
+  { to: "/ejercicios", labelKey: "nav.exercises", icon: Dumbbell, end: false },
+  { to: "/rutinas", labelKey: "nav.routines", icon: CalendarDays, end: false },
+  { to: "/social", labelKey: "nav.social", icon: Users, end: false },
+  { to: "/perfil", labelKey: "nav.profile", icon: User, end: false },
+] as const
+
+const TAB_ITEMS = [
+  { to: "/", labelKey: "nav.home", icon: House, end: true, featured: false },
+  {
+    to: "/ejercicios",
+    labelKey: "nav.exercises",
+    icon: Dumbbell,
+    end: false,
+    featured: false,
+  },
+  {
+    to: "/entrenar",
+    labelKey: "nav.training",
+    icon: Play,
+    end: false,
+    featured: true,
+  },
+  {
+    to: "/rutinas",
+    labelKey: "nav.routines",
+    icon: CalendarDays,
+    end: false,
+    featured: false,
+  },
+  {
+    to: "/social",
+    labelKey: "nav.social",
+    icon: Users,
+    end: false,
+    featured: false,
+  },
+] as const
+
+export function useAppLayout() {
+  const { t } = useTranslation()
+  const { data: profile } = useProfile()
+
+  const sidebarItems = SIDEBAR_ITEMS.map((item) => ({
+    ...item,
+    label: t(item.labelKey),
+  }))
+
+  const tabItems = TAB_ITEMS.map((item) => ({
+    ...item,
+    label: t(item.labelKey),
+  }))
+
+  const user = profile
+    ? {
+        initial: profile.username.charAt(0).toUpperCase(),
+        username: profile.username,
+        summary: t("layout.userSummary", {
+          level: profile.stats.level,
+          xp: formatNumber(profile.stats.xp),
+        }),
+      }
+    : null
+
+  const text = {
+    navLabel: t("nav.main"),
+    profileLabel: t("nav.profile"),
+  }
+
+  return { sidebarItems, tabItems, user, text }
+}

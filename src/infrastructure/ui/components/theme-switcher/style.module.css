@@ -1,0 +1,17 @@
+@reference "@/infrastructure/ui/index.css";
+
+.root {
+  @apply inline-flex gap-1 rounded-xl border bg-card p-1;
+}
+
+.option {
+  @apply inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg px-3 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
+.option[aria-checked="true"] {
+  @apply bg-accent text-foreground;
+}
+
+.swatch {
+  @apply size-3.5 rounded-full bg-primary ring-1 ring-border;
+}

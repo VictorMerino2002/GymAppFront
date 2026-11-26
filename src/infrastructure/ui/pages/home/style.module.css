@@ -1,0 +1,61 @@
+@reference "@/infrastructure/ui/index.css";
+
+.page {
+  @apply mx-auto flex max-w-[1160px] flex-col gap-4 p-4 md:gap-6 md:p-10;
+}
+
+.title {
+  @apply text-[28px] font-bold tracking-tight md:text-4xl;
+}
+
+.levelCard {
+  @apply flex flex-col gap-3 rounded-2xl border bg-card p-5 md:p-6;
+}
+
+.level {
+  @apply text-2xl font-bold text-primary;
+}
+
+.progress {
+  @apply h-2 w-full appearance-none overflow-hidden rounded-full border-0 bg-accent;
+}
+
+.progress::-webkit-progress-bar {
+  @apply bg-accent;
+}
+
+.progress::-webkit-progress-value {
+  @apply bg-primary;
+}
+
+.progress::-moz-progress-bar {
+  @apply bg-primary;
+}
+
+.xp {
+  @apply text-sm text-muted-foreground;
+}
+
+.stats {
+  @apply grid grid-cols-3 gap-2 md:gap-4;
+}
+
+.stat {
+  @apply flex flex-col items-center gap-0.5 rounded-2xl border bg-card p-3 md:items-start md:p-5;
+}
+
+.statValue {
+  @apply font-heading text-xl font-bold md:text-3xl;
+}
+
+.statValue[data-highlight] {
+  @apply text-streak;
+}
+
+.statLabel {
+  @apply text-xs text-muted-foreground md:text-sm;
+}
+
+.status {
+  @apply flex flex-col items-center gap-4 p-10 text-center text-muted-foreground;
+}

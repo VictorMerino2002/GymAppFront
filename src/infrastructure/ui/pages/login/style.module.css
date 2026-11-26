@@ -1,0 +1,113 @@
+@reference "@/infrastructure/ui/index.css";
+
+.root {
+  @apply flex min-h-svh flex-col md:flex-row;
+}
+
+.hero {
+  @apply flex flex-col gap-5 rounded-b-[28px] bg-primary px-6 pt-10 pb-8 text-primary-foreground md:flex-1 md:justify-between md:gap-12 md:rounded-none md:p-14;
+}
+
+.brand {
+  @apply flex items-center gap-2.5 font-heading text-2xl font-bold tracking-tight md:text-[26px];
+}
+
+.logo {
+  @apply flex size-10 items-center justify-center rounded-xl bg-background text-primary md:size-11 [&_svg]:size-5;
+}
+
+.pitch {
+  @apply flex max-w-[520px] flex-col gap-3 md:gap-5;
+}
+
+.headline {
+  @apply text-[40px] leading-[1.02] font-bold tracking-[-0.03em] md:text-[64px] md:leading-none;
+}
+
+.lead {
+  @apply text-[15px] leading-normal text-primary-foreground/85 md:text-[19px];
+}
+
+.highlights {
+  @apply hidden flex-wrap gap-3 md:flex;
+}
+
+.highlight {
+  @apply rounded-full bg-background px-4 py-2.5 text-sm font-semibold text-foreground;
+}
+
+.panel {
+  @apply flex flex-1 justify-center px-6 py-6 md:items-center md:px-8 md:py-14;
+}
+
+.card {
+  @apply flex w-full max-w-[420px] flex-col gap-6 md:gap-7;
+}
+
+.tabs {
+  @apply flex gap-1 rounded-xl border bg-card p-1;
+}
+
+.tab {
+  @apply min-h-11 flex-1 cursor-pointer rounded-[9px] font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
+.tab[aria-selected="true"] {
+  @apply bg-accent text-foreground;
+}
+
+.heading {
+  @apply flex flex-col gap-2;
+}
+
+.title {
+  @apply text-[28px] font-bold md:text-[32px];
+}
+
+.subtitle {
+  @apply text-muted-foreground;
+}
+
+.form {
+  @apply flex flex-col gap-[18px];
+}
+
+.field {
+  @apply flex flex-col gap-2;
+}
+
+.label {
+  @apply text-sm font-semibold;
+}
+
+.input {
+  @apply h-12 rounded-xl border-input bg-card px-3.5 text-base md:h-12 md:text-base dark:bg-card;
+}
+
+.hint {
+  @apply text-[13px] text-muted-foreground;
+}
+
+.error {
+  @apply text-[13px] font-medium text-destructive;
+}
+
+.formError {
+  @apply rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-3 text-sm font-medium text-destructive;
+}
+
+.submit {
+  @apply h-13 rounded-xl text-base font-bold;
+}
+
+.switch {
+  @apply text-center text-sm text-muted-foreground;
+}
+
+.switchButton {
+  @apply cursor-pointer px-1 py-3 font-semibold text-primary hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
+.language {
+  @apply flex justify-center;
+}
