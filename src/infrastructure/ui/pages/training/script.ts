@@ -6,6 +6,7 @@ import type { Workout } from "@/domain/entities/workout"
 import { dependencies } from "@/infrastructure/bootstrap/dependencies"
 import type { SessionCardData } from "@/infrastructure/ui/components/session-card/script"
 import { queryKeys } from "@/infrastructure/ui/hooks/query-keys"
+import { useFavorites } from "@/infrastructure/ui/hooks/use-favorites"
 import { useProfile } from "@/infrastructure/ui/hooks/use-profile"
 
 const PAGE_SIZE = 20
@@ -40,6 +41,7 @@ export function useTrainingPage() {
   const { data: profile } = useProfile()
   const [scope, setScope] = useState<Scope>("mine")
   const [activeWorkout, setActiveWorkout] = useState(readActiveWorkout)
+  const favorites = useFavorites("sessions")
 
   const authorId = profile?.id
 
@@ -85,6 +87,12 @@ export function useTrainingPage() {
     })),
     startTo: `/entrenar/${session.id}`,
     startLabel: t("training.start"),
+    favorite: {
+      pressed: favorites.isFavorite(session.id),
+      label: t("favorites.toggle", { name: session.name }),
+      disabled: !favorites.isReady,
+      toggle: () => favorites.toggle(session.id),
+    },
   })
 
   const cards = (query.data?.pages ?? [])

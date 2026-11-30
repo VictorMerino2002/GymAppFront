@@ -54,3 +54,7 @@ export function formatDuration(totalSecs: number): string {
   const seconds = secs % 60
   return `${minutes}:${String(seconds).padStart(2, "0")}`
 }
+
+export function pluralForm(count: number): "one" | "other" {
+  return count === 1 ? "one" : "other"
+}

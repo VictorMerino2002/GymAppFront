@@ -1,0 +1,17 @@
+@reference "@/infrastructure/ui/index.css";
+
+.button {
+  @apply relative z-10 inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-default disabled:opacity-50;
+}
+
+.button[aria-pressed="true"] {
+  @apply text-record hover:text-record;
+}
+
+.icon {
+  @apply size-5;
+}
+
+.button[aria-pressed="true"] .icon {
+  @apply fill-current;
+}

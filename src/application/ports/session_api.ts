@@ -15,4 +15,6 @@ export interface SessionApi {
   }): Promise<Page<Session>>
   get(id: string): Promise<Session>
   complete(id: string): Promise<SessionCompletion>
+  addFavorite(id: string): Promise<void>
+  removeFavorite(id: string): Promise<void>
 }

@@ -1,13 +1,17 @@
 import { Play } from "lucide-react"
 import { Link } from "react-router"
+import { FavoriteButton } from "@/infrastructure/ui/components/favorite-button/component"
 import type { SessionCardData } from "./script"
 import styles from "./style.module.css"
 
 export function SessionCard({ card }: { card: SessionCardData }) {
   return (
     <article className={styles.card}>
-      <div className={styles.info}>
+      <div className={styles.header}>
         <h3 className={styles.name}>{card.name}</h3>
+        <FavoriteButton data={card.favorite} />
+      </div>
+      <div className={styles.info}>
         <span className={styles.summary}>{card.summary}</span>
         <span className={styles.author}>{card.author}</span>
       </div>

@@ -1,3 +1,5 @@
+import type { FavoriteButtonData } from "@/infrastructure/ui/components/favorite-button/script"
+
 export type SessionCardData = {
   id: string
   name: string
@@ -6,4 +8,5 @@ export type SessionCardData = {
   muscles: { id: string; label: string }[]
   startTo: string
   startLabel: string
+  favorite: FavoriteButtonData
 }

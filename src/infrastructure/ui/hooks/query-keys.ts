@@ -11,4 +11,11 @@ export const queryKeys = {
   sessions: (scope: string, authorId?: string) =>
     ["sessions", scope, authorId ?? null] as const,
   session: (id: string) => ["session", id] as const,
+  favoriteSessions: ["sessions", "favorites"] as const,
+  favoriteSessionIds: ["favorite-ids", "sessions"] as const,
+  routines: (scope: string, authorId?: string) =>
+    ["routines", scope, authorId ?? null] as const,
+  routine: (id: string) => ["routine", id] as const,
+  favoriteRoutines: ["routines", "favorites"] as const,
+  favoriteRoutineIds: ["favorite-ids", "routines"] as const,
 }

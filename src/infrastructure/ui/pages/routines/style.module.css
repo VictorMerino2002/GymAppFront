@@ -1,0 +1,49 @@
+@reference "@/infrastructure/ui/index.css";
+
+.page {
+  @apply mx-auto flex max-w-[1160px] flex-col gap-5 p-4 md:gap-6 md:p-10;
+}
+
+.header {
+  @apply flex flex-col gap-1.5;
+}
+
+.title {
+  @apply text-[28px] font-bold tracking-tight md:text-4xl;
+}
+
+.subtitle {
+  @apply text-muted-foreground;
+}
+
+.tabs {
+  @apply grid auto-cols-fr grid-flow-col gap-1 rounded-xl border bg-card p-1 md:max-w-md;
+}
+
+.tab {
+  @apply min-h-10 cursor-pointer rounded-[9px] px-3 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
+.tab[aria-selected="true"] {
+  @apply bg-accent text-foreground;
+}
+
+.grid {
+  @apply grid grid-cols-1 gap-3 md:grid-cols-[repeat(auto-fill,minmax(280px,1fr))] md:gap-4;
+}
+
+.item {
+  @apply flex flex-col [&>article]:flex-1;
+}
+
+.status {
+  @apply flex flex-col items-center gap-4 py-12 text-center text-muted-foreground;
+}
+
+.more {
+  @apply flex justify-center pt-2;
+}
+
+.moreButton {
+  @apply h-12 rounded-xl px-6 text-base font-semibold;
+}

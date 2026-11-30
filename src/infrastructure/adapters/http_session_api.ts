@@ -47,4 +47,18 @@ export class HttpSessionApi implements SessionApi {
       `/sessions/${encodeURIComponent(id)}/complete`
     )
   }
+
+  async addFavorite(id: string): Promise<void> {
+    await this.client.request<null>(
+      "POST",
+      `/sessions/${encodeURIComponent(id)}/favorite`
+    )
+  }
+
+  async removeFavorite(id: string): Promise<void> {
+    await this.client.request<null>(
+      "DELETE",
+      `/sessions/${encodeURIComponent(id)}/favorite`
+    )
+  }
 }

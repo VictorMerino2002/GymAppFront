@@ -1,0 +1,41 @@
+@reference "@/infrastructure/ui/index.css";
+
+.card {
+  @apply relative flex flex-col gap-3 rounded-2xl border bg-card p-4 transition-colors focus-within:border-primary hover:border-input md:p-5;
+}
+
+.top {
+  @apply -mt-2 -mr-2 flex items-center justify-between gap-2;
+}
+
+.level {
+  @apply rounded-full px-2.5 py-1 text-xs font-bold;
+}
+
+.level[data-level="easy"] {
+  @apply bg-primary/15 text-primary;
+}
+
+.level[data-level="medium"] {
+  @apply bg-record/15 text-record;
+}
+
+.level[data-level="hard"] {
+  @apply bg-destructive/15 text-destructive;
+}
+
+.title {
+  @apply text-lg font-bold md:text-xl;
+}
+
+.link {
+  @apply outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''];
+}
+
+.description {
+  @apply line-clamp-3 text-sm leading-relaxed text-muted-foreground;
+}
+
+.meta {
+  @apply mt-auto flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-secondary-foreground;
+}

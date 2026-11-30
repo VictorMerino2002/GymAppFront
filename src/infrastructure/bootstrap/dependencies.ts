@@ -8,11 +8,19 @@ import { ListExercisesUseCase } from "@/application/use_cases/exercises/list_exe
 import { CompleteSessionUseCase } from "@/application/use_cases/sessions/complete_session_use_case"
 import { GetSessionUseCase } from "@/application/use_cases/sessions/get_session_use_case"
 import { ListFavoriteSessionsUseCase } from "@/application/use_cases/sessions/list_favorite_sessions_use_case"
+import { ListFavoriteSessionIdsUseCase } from "@/application/use_cases/sessions/list_favorite_session_ids_use_case"
 import { ListSessionsUseCase } from "@/application/use_cases/sessions/list_sessions_use_case"
+import { SetSessionFavoriteUseCase } from "@/application/use_cases/sessions/set_session_favorite_use_case"
+import { GetRoutineUseCase } from "@/application/use_cases/routines/get_routine_use_case"
+import { ListFavoriteRoutineIdsUseCase } from "@/application/use_cases/routines/list_favorite_routine_ids_use_case"
+import { ListFavoriteRoutinesUseCase } from "@/application/use_cases/routines/list_favorite_routines_use_case"
+import { ListRoutinesUseCase } from "@/application/use_cases/routines/list_routines_use_case"
+import { SetRoutineFavoriteUseCase } from "@/application/use_cases/routines/set_routine_favorite_use_case"
 import { GetProfileUseCase } from "@/application/use_cases/me/get_profile_use_case"
 import { HttpAuthApi } from "@/infrastructure/adapters/http_auth_api"
 import { HttpExerciseApi } from "@/infrastructure/adapters/http_exercise_api"
 import { HttpExerciseHistoryApi } from "@/infrastructure/adapters/http_exercise_history_api"
+import { HttpRoutineApi } from "@/infrastructure/adapters/http_routine_api"
 import { HttpSessionApi } from "@/infrastructure/adapters/http_session_api"
 import { LocalWorkoutStorage } from "@/infrastructure/adapters/local_workout_storage"
 import { HttpProfileApi } from "@/infrastructure/adapters/http_profile_api"
@@ -29,6 +37,7 @@ const profileApi = new HttpProfileApi(apiClient)
 const exerciseApi = new HttpExerciseApi(apiClient)
 const exerciseHistoryApi = new HttpExerciseHistoryApi(apiClient)
 const sessionApi = new HttpSessionApi(apiClient)
+const routineApi = new HttpRoutineApi(apiClient)
 const workoutStorage = new LocalWorkoutStorage()
 
 export const dependencies = {
@@ -51,4 +60,11 @@ export const dependencies = {
     sessionApi,
     workoutStorage
   ),
+  listFavoriteSessionIdsUseCase: new ListFavoriteSessionIdsUseCase(sessionApi),
+  setSessionFavoriteUseCase: new SetSessionFavoriteUseCase(sessionApi),
+  listRoutinesUseCase: new ListRoutinesUseCase(routineApi),
+  listFavoriteRoutinesUseCase: new ListFavoriteRoutinesUseCase(routineApi),
+  listFavoriteRoutineIdsUseCase: new ListFavoriteRoutineIdsUseCase(routineApi),
+  getRoutineUseCase: new GetRoutineUseCase(routineApi),
+  setRoutineFavoriteUseCase: new SetRoutineFavoriteUseCase(routineApi),
 }

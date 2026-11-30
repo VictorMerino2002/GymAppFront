@@ -10,6 +10,8 @@ import { HomePage } from "@/infrastructure/ui/pages/home/component"
 import { LoginPage } from "@/infrastructure/ui/pages/login/component"
 import { PlaceholderPage } from "@/infrastructure/ui/pages/placeholder/component"
 import { ProfilePage } from "@/infrastructure/ui/pages/profile/component"
+import { RoutineDetailPage } from "@/infrastructure/ui/pages/routine-detail/component"
+import { RoutinesPage } from "@/infrastructure/ui/pages/routines/component"
 
 export const router = createBrowserRouter([
   {
@@ -27,10 +29,8 @@ export const router = createBrowserRouter([
           { path: "entrenar", element: <TrainingPage /> },
           { path: "ejercicios", element: <ExercisesPage /> },
           { path: "ejercicios/:exerciseId", element: <ExerciseDetailPage /> },
-          {
-            path: "rutinas",
-            element: <PlaceholderPage titleKey="nav.routines" />,
-          },
+          { path: "rutinas", element: <RoutinesPage /> },
+          { path: "rutinas/:routineId", element: <RoutineDetailPage /> },
           {
             path: "social",
             element: <PlaceholderPage titleKey="nav.social" />,
