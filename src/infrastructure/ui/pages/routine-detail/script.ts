@@ -1,7 +1,7 @@
 import { useQueries, useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import { useParams } from "react-router"
-import type { SessionRef } from "@/domain/entities/routine"
+import { canManageRoutine, type SessionRef } from "@/domain/entities/routine"
 import type { Session } from "@/domain/entities/session"
 import { dependencies } from "@/infrastructure/bootstrap/dependencies"
 import { ApiError } from "@/infrastructure/http/api_error"
@@ -109,6 +109,14 @@ export function useRoutineDetailPage() {
           toggle: () => routineFavorites.toggle(routine.id),
         },
         sessions: refs.map(toSessionItem),
+        edit:
+          profile && canManageRoutine(routine, profile.id, profile.role)
+            ? {
+                to: `/rutinas/${routine.id}/editar`,
+                label: t("routine.edit"),
+                ariaLabel: t("routine.editRoutine", { name: routine.title }),
+              }
+            : null,
       }
     : null
 

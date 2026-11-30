@@ -36,10 +36,7 @@ export function useRoutinesPage() {
   const [scope, setScope] = useState<Scope>("explore")
 
   const authorId = profile?.id
-  const scopes: Scope[] =
-    profile?.role === "admin"
-      ? ["explore", "mine", "favorites"]
-      : ["explore", "favorites"]
+  const scopes: Scope[] = ["explore", "mine", "favorites"]
 
   const query = useInfiniteQuery({
     queryKey: queryKeys.routines(
@@ -102,6 +99,7 @@ export function useRoutinesPage() {
   const text = {
     title: t("routines.title"),
     subtitle: t("routines.subtitle"),
+    create: t("routines.create"),
     tabsLabel: t("routines.tabsLabel"),
     loading: t("routines.loading"),
     loadError: t("routines.loadError"),

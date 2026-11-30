@@ -1,0 +1,15 @@
+import type { RoutineApi } from "@/application/ports/routine_api"
+import type { Routine } from "@/domain/entities/routine"
+import type { RoutineInput } from "@/domain/entities/routine_draft"
+
+export class CreateRoutineUseCase {
+  readonly routineApi: RoutineApi
+
+  constructor(routineApi: RoutineApi) {
+    this.routineApi = routineApi
+  }
+
+  execute(input: RoutineInput): Promise<Routine> {
+    return this.routineApi.create(input)
+  }
+}

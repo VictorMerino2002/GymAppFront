@@ -14,7 +14,10 @@ import { ListFavoriteSessionsUseCase } from "@/application/use_cases/sessions/li
 import { ListFavoriteSessionIdsUseCase } from "@/application/use_cases/sessions/list_favorite_session_ids_use_case"
 import { ListSessionsUseCase } from "@/application/use_cases/sessions/list_sessions_use_case"
 import { SetSessionFavoriteUseCase } from "@/application/use_cases/sessions/set_session_favorite_use_case"
+import { CreateRoutineUseCase } from "@/application/use_cases/routines/create_routine_use_case"
+import { DeleteRoutineUseCase } from "@/application/use_cases/routines/delete_routine_use_case"
 import { GetRoutineUseCase } from "@/application/use_cases/routines/get_routine_use_case"
+import { UpdateRoutineUseCase } from "@/application/use_cases/routines/update_routine_use_case"
 import { ListFavoriteRoutineIdsUseCase } from "@/application/use_cases/routines/list_favorite_routine_ids_use_case"
 import { ListFavoriteRoutinesUseCase } from "@/application/use_cases/routines/list_favorite_routines_use_case"
 import { ListRoutinesUseCase } from "@/application/use_cases/routines/list_routines_use_case"
@@ -73,4 +76,7 @@ export const dependencies = {
   listFavoriteRoutineIdsUseCase: new ListFavoriteRoutineIdsUseCase(routineApi),
   getRoutineUseCase: new GetRoutineUseCase(routineApi),
   setRoutineFavoriteUseCase: new SetRoutineFavoriteUseCase(routineApi),
+  createRoutineUseCase: new CreateRoutineUseCase(routineApi),
+  updateRoutineUseCase: new UpdateRoutineUseCase(routineApi),
+  deleteRoutineUseCase: new DeleteRoutineUseCase(routineApi),
 }

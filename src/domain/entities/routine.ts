@@ -16,3 +16,11 @@ export type Routine = {
   sessions: SessionRef[]
   created_at: string
 }
+
+export function canManageRoutine(
+  routine: Routine,
+  userId: string,
+  role: "user" | "admin"
+): boolean {
+  return role === "admin" || routine.author.user_id === userId
+}

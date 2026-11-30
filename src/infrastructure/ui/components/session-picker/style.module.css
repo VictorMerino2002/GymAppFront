@@ -1,0 +1,65 @@
+@reference "@/infrastructure/ui/index.css";
+
+.root {
+  @apply flex flex-col gap-4 rounded-[18px] border bg-card p-4 md:p-5;
+}
+
+.title {
+  @apply text-lg font-bold;
+}
+
+.tabs {
+  @apply grid grid-cols-3 gap-1 rounded-xl border bg-background p-1;
+}
+
+.tab {
+  @apply min-h-10 cursor-pointer rounded-[9px] px-2 text-[13px] font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
+.tab[aria-selected="true"] {
+  @apply bg-accent text-foreground;
+}
+
+.status {
+  @apply flex flex-col items-center gap-3 py-8 text-center text-sm text-muted-foreground;
+}
+
+.list {
+  @apply flex flex-col divide-y divide-border;
+}
+
+.item {
+  @apply flex items-center gap-3 py-2.5;
+}
+
+.info {
+  @apply flex min-w-0 flex-1 flex-col gap-0.5;
+}
+
+.name {
+  @apply truncate text-sm font-semibold;
+}
+
+.summary {
+  @apply flex items-center gap-1 truncate text-xs text-muted-foreground;
+}
+
+.summary[data-added] {
+  @apply font-semibold text-primary [&_svg]:size-3.5;
+}
+
+.author {
+  @apply truncate text-xs text-muted-foreground;
+}
+
+.add {
+  @apply inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-input bg-accent px-3 text-sm font-semibold transition-colors hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4;
+}
+
+.addText {
+  @apply max-sm:sr-only;
+}
+
+.more {
+  @apply h-11 rounded-xl font-semibold;
+}

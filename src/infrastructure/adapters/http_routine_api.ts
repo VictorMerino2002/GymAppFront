@@ -3,6 +3,7 @@ import type {
   RoutineApi,
 } from "@/application/ports/routine_api"
 import type { Routine } from "@/domain/entities/routine"
+import type { RoutineInput } from "@/domain/entities/routine_draft"
 import type { Page } from "@/domain/value_objects/page"
 import type { ApiClient } from "@/infrastructure/http/api_client"
 import { queryString } from "@/infrastructure/http/query_string"
@@ -37,6 +38,25 @@ export class HttpRoutineApi implements RoutineApi {
   get(id: string): Promise<Routine> {
     return this.client.request<Routine>(
       "GET",
+      `/routines/${encodeURIComponent(id)}`
+    )
+  }
+
+  create(input: RoutineInput): Promise<Routine> {
+    return this.client.request<Routine>("POST", "/routines", { body: input })
+  }
+
+  update(id: string, input: RoutineInput): Promise<Routine> {
+    return this.client.request<Routine>(
+      "PUT",
+      `/routines/${encodeURIComponent(id)}`,
+      { body: input }
+    )
+  }
+
+  async delete(id: string): Promise<void> {
+    await this.client.request<null>(
+      "DELETE",
       `/routines/${encodeURIComponent(id)}`
     )
   }

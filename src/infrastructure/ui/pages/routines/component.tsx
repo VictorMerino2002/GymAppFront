@@ -1,3 +1,5 @@
+import { Plus } from "lucide-react"
+import { Link } from "react-router"
 import { RoutineCard } from "@/infrastructure/ui/components/routine-card/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useRoutinesPage } from "./script"
@@ -20,8 +22,14 @@ export function RoutinesPage() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <h1 className={styles.title}>{text.title}</h1>
-        <p className={styles.subtitle}>{text.subtitle}</p>
+        <div className={styles.heading}>
+          <h1 className={styles.title}>{text.title}</h1>
+          <p className={styles.subtitle}>{text.subtitle}</p>
+        </div>
+        <Link to="/rutinas/nueva" className={styles.create}>
+          <Plus aria-hidden="true" />
+          {text.create}
+        </Link>
       </header>
 
       <div role="tablist" aria-label={text.tabsLabel} className={styles.tabs}>

@@ -1,4 +1,4 @@
-import { ChevronLeft, Play } from "lucide-react"
+import { ChevronLeft, Pencil, Play } from "lucide-react"
 import { Link } from "react-router"
 import { FavoriteButton } from "@/infrastructure/ui/components/favorite-button/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
@@ -40,7 +40,19 @@ export function RoutineDetailPage() {
               <span data-level={detail.level.id} className={styles.level}>
                 {detail.level.label}
               </span>
-              <FavoriteButton data={detail.favorite} />
+              <div className={styles.headerActions}>
+                {detail.edit && (
+                  <Link
+                    to={detail.edit.to}
+                    aria-label={detail.edit.ariaLabel}
+                    className={styles.edit}
+                  >
+                    <Pencil aria-hidden="true" />
+                    {detail.edit.label}
+                  </Link>
+                )}
+                <FavoriteButton data={detail.favorite} />
+              </div>
             </div>
             <h1 className={styles.title}>{detail.title}</h1>
             <ul className={styles.meta}>

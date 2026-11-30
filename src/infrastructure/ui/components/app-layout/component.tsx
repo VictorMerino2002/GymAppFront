@@ -1,5 +1,5 @@
 import { Dumbbell } from "lucide-react"
-import { Link, NavLink, Outlet } from "react-router"
+import { Link, NavLink, Outlet, ScrollRestoration } from "react-router"
 import { useAppLayout } from "./script"
 import styles from "./style.module.css"
 
@@ -57,6 +57,7 @@ export function AppLayout() {
       <main className={styles.content}>
         <Outlet />
       </main>
+      <ScrollRestoration />
 
       <nav aria-label={text.navLabel} className={styles.tabBar}>
         {tabItems.map((item) => (

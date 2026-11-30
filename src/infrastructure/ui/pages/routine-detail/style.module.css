@@ -20,6 +20,14 @@
   @apply -mt-2 -mr-2 flex items-center justify-between gap-2;
 }
 
+.headerActions {
+  @apply flex items-center gap-1;
+}
+
+.edit {
+  @apply inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4;
+}
+
 .level {
   @apply rounded-full px-2.5 py-1 text-xs font-bold;
 }

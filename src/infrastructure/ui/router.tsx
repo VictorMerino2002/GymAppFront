@@ -11,6 +11,7 @@ import { LoginPage } from "@/infrastructure/ui/pages/login/component"
 import { PlaceholderPage } from "@/infrastructure/ui/pages/placeholder/component"
 import { ProfilePage } from "@/infrastructure/ui/pages/profile/component"
 import { RoutineDetailPage } from "@/infrastructure/ui/pages/routine-detail/component"
+import { RoutineEditorPage } from "@/infrastructure/ui/pages/routine-editor/component"
 import { RoutinesPage } from "@/infrastructure/ui/pages/routines/component"
 import { SessionEditorPage } from "@/infrastructure/ui/pages/session-editor/component"
 
@@ -36,7 +37,12 @@ export const router = createBrowserRouter([
           { path: "ejercicios", element: <ExercisesPage /> },
           { path: "ejercicios/:exerciseId", element: <ExerciseDetailPage /> },
           { path: "rutinas", element: <RoutinesPage /> },
+          { path: "rutinas/nueva", element: <RoutineEditorPage /> },
           { path: "rutinas/:routineId", element: <RoutineDetailPage /> },
+          {
+            path: "rutinas/:routineId/editar",
+            element: <RoutineEditorPage />,
+          },
           {
             path: "social",
             element: <PlaceholderPage titleKey="nav.social" />,

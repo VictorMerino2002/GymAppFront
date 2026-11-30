@@ -12,6 +12,7 @@ import type { SessionCardData } from "@/infrastructure/ui/components/session-car
 import { queryKeys } from "@/infrastructure/ui/hooks/query-keys"
 import { useFavorites } from "@/infrastructure/ui/hooks/use-favorites"
 import { useProfile } from "@/infrastructure/ui/hooks/use-profile"
+import { pluralForm } from "@/infrastructure/ui/lib/format"
 
 const PAGE_SIZE = 20
 const SCOPES = ["mine", "favorites", "explore"] as const
@@ -78,8 +79,13 @@ export function useTrainingPage() {
     id: session.id,
     name: session.name,
     summary: t("training.sessionSummary", {
-      exercises: session.exercises.length,
-      sets: totalSets(session),
+      exercises: t(
+        `training.exercisesCount.${pluralForm(session.exercises.length)}`,
+        { count: session.exercises.length }
+      ),
+      sets: t(`training.setsCount.${pluralForm(totalSets(session))}`, {
+        count: totalSets(session),
+      }),
     }),
     author:
       session.author.user_id === authorId
