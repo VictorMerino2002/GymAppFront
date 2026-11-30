@@ -13,6 +13,7 @@ export type ExerciseHistory = {
 
 export type NewExerciseSet = {
   exercise_id: string
+  session_id?: string
   weight_kg?: number
   reps: number
 }

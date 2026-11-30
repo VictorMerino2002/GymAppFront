@@ -1,0 +1,33 @@
+@reference "@/infrastructure/ui/index.css";
+
+.card {
+  @apply flex flex-col gap-3.5 rounded-2xl border bg-card p-4 md:p-5;
+}
+
+.info {
+  @apply flex flex-col gap-1;
+}
+
+.name {
+  @apply text-lg font-bold;
+}
+
+.summary {
+  @apply text-sm text-secondary-foreground;
+}
+
+.author {
+  @apply text-[13px] text-muted-foreground;
+}
+
+.muscles {
+  @apply flex flex-wrap gap-1.5;
+}
+
+.muscle {
+  @apply rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-secondary-foreground;
+}
+
+.start {
+  @apply mt-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary font-bold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none [&_svg]:size-4 [&_svg]:fill-current;
+}

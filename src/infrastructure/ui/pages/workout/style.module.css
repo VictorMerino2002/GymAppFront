@@ -1,0 +1,309 @@
+@reference "@/infrastructure/ui/index.css";
+
+.root {
+  @apply min-h-svh bg-background;
+}
+
+.container {
+  @apply mx-auto flex max-w-[880px] flex-col gap-5 px-4 pt-3 pb-8 md:gap-6 md:px-8 md:pt-6 md:pb-14;
+}
+
+.topBar {
+  @apply flex items-center gap-3;
+}
+
+.close {
+  @apply flex size-11 shrink-0 items-center justify-center rounded-xl bg-card text-foreground hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-5;
+}
+
+.sessionName {
+  @apply min-w-0 flex-1 truncate text-[13px] font-bold tracking-[0.06em] text-primary uppercase;
+}
+
+.xpBadge {
+  @apply shrink-0 rounded-xl bg-primary/15 px-3.5 py-2 font-heading text-base font-bold text-primary md:text-[17px];
+}
+
+.status {
+  @apply flex flex-col items-center gap-4 py-12 text-center text-muted-foreground;
+}
+
+.textLink {
+  @apply font-semibold text-primary hover:underline;
+}
+
+.header {
+  @apply flex flex-col gap-3;
+}
+
+.headerRow {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}
+
+.progress {
+  @apply text-muted-foreground;
+}
+
+.confirm {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.confirmText {
+  @apply text-sm font-semibold;
+}
+
+.smallButton {
+  @apply h-11 rounded-xl px-4 font-semibold;
+}
+
+.steps {
+  @apply flex gap-2;
+}
+
+.step {
+  @apply flex min-w-0 flex-1 flex-col gap-2;
+}
+
+.stepBar {
+  @apply h-1.5 rounded-full bg-accent;
+}
+
+.step[data-status="done"] .stepBar {
+  @apply bg-primary;
+}
+
+.step[data-status="current"] .stepBar {
+  @apply bg-info;
+}
+
+.stepName {
+  @apply hidden truncate text-[13px] text-muted-foreground md:block;
+}
+
+.step[data-status="current"] .stepName {
+  @apply font-semibold text-foreground;
+}
+
+.exerciseCard {
+  @apply flex flex-col overflow-hidden rounded-[22px] border bg-card;
+}
+
+.media {
+  @apply relative flex h-52 items-center justify-center bg-white text-muted-foreground md:h-60;
+}
+
+.image {
+  @apply size-full object-contain;
+}
+
+.mediaIcon {
+  @apply size-12;
+}
+
+.technique {
+  @apply absolute right-3 bottom-3 inline-flex min-h-11 items-center rounded-[10px] bg-background px-3.5 text-sm font-semibold text-foreground hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
+.exerciseBody {
+  @apply flex flex-col gap-5 p-4 md:gap-6 md:p-7;
+}
+
+.exerciseHeading {
+  @apply flex flex-wrap items-end justify-between gap-3;
+}
+
+.exerciseTitleGroup {
+  @apply flex min-w-0 flex-col gap-1.5;
+}
+
+.exerciseName {
+  @apply text-[28px] leading-tight font-bold tracking-tight md:text-[38px];
+}
+
+.meta {
+  @apply text-muted-foreground;
+}
+
+.setCounter {
+  @apply font-heading text-[22px] font-bold;
+}
+
+.setTotal {
+  @apply text-muted-foreground;
+}
+
+.dots {
+  @apply flex gap-2;
+}
+
+.dot {
+  @apply h-2.5 flex-1 rounded-full bg-accent;
+}
+
+.dot[data-status="done"] {
+  @apply bg-primary;
+}
+
+.dot[data-status="current"] {
+  @apply bg-info;
+}
+
+.steppers {
+  @apply grid grid-cols-2 gap-3 md:gap-4;
+}
+
+.stepper {
+  @apply flex flex-col items-center gap-3 rounded-2xl border bg-background p-3 md:p-[18px];
+}
+
+.stepperLabel {
+  @apply text-xs font-semibold tracking-[0.04em] text-muted-foreground uppercase md:text-[13px];
+}
+
+.stepperControls {
+  @apply grid w-full grid-cols-2 gap-2 md:flex md:items-center md:justify-center md:gap-4;
+}
+
+.stepperButton {
+  @apply flex h-11 w-full shrink-0 cursor-pointer items-center justify-center rounded-[14px] border border-input bg-accent text-foreground transition-colors hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:size-[52px] md:w-[52px] [&_svg]:size-5;
+}
+
+.stepperValue {
+  @apply order-first col-span-2 min-w-0 text-center font-heading text-[34px] leading-tight font-bold md:order-none md:min-w-[110px] md:text-[44px];
+}
+
+.history {
+  @apply text-center text-sm text-muted-foreground;
+}
+
+.error {
+  @apply rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-3 text-sm font-medium text-destructive;
+}
+
+.doneButton {
+  @apply flex min-h-16 cursor-pointer items-center justify-center gap-3 rounded-2xl bg-primary text-xl font-bold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none disabled:cursor-wait disabled:opacity-60 [&_svg]:size-6;
+}
+
+.restCard {
+  @apply flex flex-col items-center gap-6 rounded-[22px] border border-info/25 bg-info/5 px-4 py-8 text-center md:gap-7 md:px-7 md:py-10;
+}
+
+.restHeading {
+  @apply flex flex-col gap-1.5;
+}
+
+.restTitle {
+  @apply font-sans text-sm font-bold tracking-[0.1em] text-info uppercase;
+}
+
+.restSaved {
+  @apply text-secondary-foreground;
+}
+
+.ring {
+  @apply relative size-60 md:size-[280px];
+}
+
+.ringSvg {
+  @apply size-full -rotate-90;
+}
+
+.ringTrack {
+  @apply fill-none stroke-accent stroke-[16];
+}
+
+.ringProgress {
+  @apply fill-none stroke-info stroke-[16] transition-[stroke-dashoffset] duration-300 ease-linear [stroke-linecap:round];
+}
+
+.ringCenter {
+  @apply absolute inset-0 flex flex-col items-center justify-center gap-1;
+}
+
+.clock {
+  @apply font-heading text-6xl font-bold tracking-tight tabular-nums md:text-7xl;
+}
+
+.clockTotal {
+  @apply text-sm text-muted-foreground;
+}
+
+.restActions {
+  @apply flex flex-wrap justify-center gap-3;
+}
+
+.restButton {
+  @apply min-h-12 cursor-pointer rounded-xl border border-info/30 bg-card px-5 font-bold text-foreground transition-colors hover:border-info focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
+.skipButton {
+  @apply min-h-12 cursor-pointer rounded-xl bg-info px-6 font-bold text-background transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none;
+}
+
+.next {
+  @apply flex w-full max-w-[520px] items-center gap-4 rounded-2xl border bg-card px-5 py-4 text-left;
+}
+
+.nextIcon {
+  @apply flex size-[52px] shrink-0 items-center justify-center rounded-xl bg-accent text-muted-foreground [&_svg]:size-6;
+}
+
+.nextInfo {
+  @apply flex min-w-0 flex-1 flex-col gap-1;
+}
+
+.nextLabel {
+  @apply text-[13px] font-semibold text-muted-foreground;
+}
+
+.nextName {
+  @apply truncate text-[17px] font-bold;
+}
+
+.nextDetail {
+  @apply text-sm text-secondary-foreground;
+}
+
+.finishing {
+  @apply flex flex-col items-center gap-4 py-16 text-center text-muted-foreground;
+}
+
+.doneCard {
+  @apply flex flex-col items-center gap-4 rounded-[22px] bg-primary px-6 py-10 text-center text-primary-foreground md:px-8 md:py-12;
+}
+
+.doneIcon {
+  @apply flex size-[72px] items-center justify-center rounded-full bg-background text-primary [&_svg]:size-9;
+}
+
+.doneTitle {
+  @apply text-[34px] leading-tight tracking-tight md:text-[44px];
+}
+
+.doneDetail {
+  @apply text-lg text-primary-foreground/85;
+}
+
+.doneStats {
+  @apply mt-2 flex flex-wrap justify-center gap-3;
+}
+
+.doneStat {
+  @apply rounded-[14px] bg-background px-5 py-3 text-lg font-bold text-foreground;
+}
+
+.doneStat[data-highlight] {
+  @apply text-streak;
+}
+
+.doneActions {
+  @apply mt-3 flex flex-wrap justify-center gap-3;
+}
+
+.doneHome {
+  @apply inline-flex min-h-12 items-center rounded-xl bg-background px-6 font-bold text-foreground hover:opacity-90 focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-primary focus-visible:outline-none;
+}
+
+.doneAgain {
+  @apply inline-flex min-h-12 items-center rounded-xl border-2 border-primary-foreground px-6 font-bold text-primary-foreground hover:bg-primary-foreground/10 focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-primary focus-visible:outline-none;
+}

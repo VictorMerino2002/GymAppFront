@@ -1,0 +1,50 @@
+import type {
+  ListSessionsParams,
+  SessionApi,
+} from "@/application/ports/session_api"
+import type { Session, SessionCompletion } from "@/domain/entities/session"
+import type { Page } from "@/domain/value_objects/page"
+import type { ApiClient } from "@/infrastructure/http/api_client"
+import { queryString } from "@/infrastructure/http/query_string"
+
+export class HttpSessionApi implements SessionApi {
+  readonly client: ApiClient
+
+  constructor(client: ApiClient) {
+    this.client = client
+  }
+
+  list(params: ListSessionsParams): Promise<Page<Session>> {
+    const query = queryString({
+      author_id: params.authorId,
+      cursor: params.cursor,
+      limit: params.limit,
+    })
+    return this.client.request<Page<Session>>("GET", `/sessions${query}`)
+  }
+
+  listFavorites(params: {
+    cursor?: string
+    limit?: number
+  }): Promise<Page<Session>> {
+    const query = queryString({ cursor: params.cursor, limit: params.limit })
+    return this.client.request<Page<Session>>(
+      "GET",
+      `/me/favorite-sessions${query}`
+    )
+  }
+
+  get(id: string): Promise<Session> {
+    return this.client.request<Session>(
+      "GET",
+      `/sessions/${encodeURIComponent(id)}`
+    )
+  }
+
+  complete(id: string): Promise<SessionCompletion> {
+    return this.client.request<SessionCompletion>(
+      "POST",
+      `/sessions/${encodeURIComponent(id)}/complete`
+    )
+  }
+}

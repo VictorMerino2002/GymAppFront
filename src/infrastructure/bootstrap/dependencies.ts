@@ -5,10 +5,16 @@ import { ListExerciseHistoryUseCase } from "@/application/use_cases/exercise_his
 import { LogSetUseCase } from "@/application/use_cases/exercise_history/log_set_use_case"
 import { GetExerciseUseCase } from "@/application/use_cases/exercises/get_exercise_use_case"
 import { ListExercisesUseCase } from "@/application/use_cases/exercises/list_exercises_use_case"
+import { CompleteSessionUseCase } from "@/application/use_cases/sessions/complete_session_use_case"
+import { GetSessionUseCase } from "@/application/use_cases/sessions/get_session_use_case"
+import { ListFavoriteSessionsUseCase } from "@/application/use_cases/sessions/list_favorite_sessions_use_case"
+import { ListSessionsUseCase } from "@/application/use_cases/sessions/list_sessions_use_case"
 import { GetProfileUseCase } from "@/application/use_cases/me/get_profile_use_case"
 import { HttpAuthApi } from "@/infrastructure/adapters/http_auth_api"
 import { HttpExerciseApi } from "@/infrastructure/adapters/http_exercise_api"
 import { HttpExerciseHistoryApi } from "@/infrastructure/adapters/http_exercise_history_api"
+import { HttpSessionApi } from "@/infrastructure/adapters/http_session_api"
+import { LocalWorkoutStorage } from "@/infrastructure/adapters/local_workout_storage"
 import { HttpProfileApi } from "@/infrastructure/adapters/http_profile_api"
 import { LocalTokenStorage } from "@/infrastructure/adapters/local_token_storage"
 import { ApiClient } from "@/infrastructure/http/api_client"
@@ -22,9 +28,12 @@ const authApi = new HttpAuthApi(apiClient)
 const profileApi = new HttpProfileApi(apiClient)
 const exerciseApi = new HttpExerciseApi(apiClient)
 const exerciseHistoryApi = new HttpExerciseHistoryApi(apiClient)
+const sessionApi = new HttpSessionApi(apiClient)
+const workoutStorage = new LocalWorkoutStorage()
 
 export const dependencies = {
   tokenStorage,
+  workoutStorage,
   loginUseCase: new LoginUseCase(authApi, tokenStorage),
   registerUseCase: new RegisterUseCase(authApi, tokenStorage),
   logoutUseCase: new LogoutUseCase(authApi, tokenStorage),
@@ -35,4 +44,11 @@ export const dependencies = {
     exerciseHistoryApi
   ),
   logSetUseCase: new LogSetUseCase(exerciseHistoryApi),
+  listSessionsUseCase: new ListSessionsUseCase(sessionApi),
+  listFavoriteSessionsUseCase: new ListFavoriteSessionsUseCase(sessionApi),
+  getSessionUseCase: new GetSessionUseCase(sessionApi),
+  completeSessionUseCase: new CompleteSessionUseCase(
+    sessionApi,
+    workoutStorage
+  ),
 }
