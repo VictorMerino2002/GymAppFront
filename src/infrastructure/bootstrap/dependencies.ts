@@ -6,6 +6,9 @@ import { LogSetUseCase } from "@/application/use_cases/exercise_history/log_set_
 import { GetExerciseUseCase } from "@/application/use_cases/exercises/get_exercise_use_case"
 import { ListExercisesUseCase } from "@/application/use_cases/exercises/list_exercises_use_case"
 import { CompleteSessionUseCase } from "@/application/use_cases/sessions/complete_session_use_case"
+import { CreateSessionUseCase } from "@/application/use_cases/sessions/create_session_use_case"
+import { DeleteSessionUseCase } from "@/application/use_cases/sessions/delete_session_use_case"
+import { UpdateSessionUseCase } from "@/application/use_cases/sessions/update_session_use_case"
 import { GetSessionUseCase } from "@/application/use_cases/sessions/get_session_use_case"
 import { ListFavoriteSessionsUseCase } from "@/application/use_cases/sessions/list_favorite_sessions_use_case"
 import { ListFavoriteSessionIdsUseCase } from "@/application/use_cases/sessions/list_favorite_session_ids_use_case"
@@ -62,6 +65,9 @@ export const dependencies = {
   ),
   listFavoriteSessionIdsUseCase: new ListFavoriteSessionIdsUseCase(sessionApi),
   setSessionFavoriteUseCase: new SetSessionFavoriteUseCase(sessionApi),
+  createSessionUseCase: new CreateSessionUseCase(sessionApi),
+  updateSessionUseCase: new UpdateSessionUseCase(sessionApi, workoutStorage),
+  deleteSessionUseCase: new DeleteSessionUseCase(sessionApi, workoutStorage),
   listRoutinesUseCase: new ListRoutinesUseCase(routineApi),
   listFavoriteRoutinesUseCase: new ListFavoriteRoutinesUseCase(routineApi),
   listFavoriteRoutineIdsUseCase: new ListFavoriteRoutineIdsUseCase(routineApi),

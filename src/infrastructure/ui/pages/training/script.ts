@@ -1,7 +1,11 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import { totalSets, type Session } from "@/domain/entities/session"
+import {
+  canManageSession,
+  totalSets,
+  type Session,
+} from "@/domain/entities/session"
 import type { Workout } from "@/domain/entities/workout"
 import { dependencies } from "@/infrastructure/bootstrap/dependencies"
 import type { SessionCardData } from "@/infrastructure/ui/components/session-card/script"
@@ -93,6 +97,14 @@ export function useTrainingPage() {
       disabled: !favorites.isReady,
       toggle: () => favorites.toggle(session.id),
     },
+    edit:
+      profile && canManageSession(session, profile.id, profile.role)
+        ? {
+            to: `/sesiones/${session.id}/editar`,
+            label: t("training.edit"),
+            ariaLabel: t("training.editSession", { name: session.name }),
+          }
+        : null,
   })
 
   const cards = (query.data?.pages ?? [])
@@ -132,6 +144,7 @@ export function useTrainingPage() {
   const text = {
     title: t("training.title"),
     subtitle: t("training.subtitle"),
+    newSession: t("training.newSession"),
     resumeTitle: t("training.resumeTitle"),
     resume: t("training.resume"),
     discard: t("training.discard"),

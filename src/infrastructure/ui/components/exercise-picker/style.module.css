@@ -1,0 +1,73 @@
+@reference "@/infrastructure/ui/index.css";
+
+.root {
+  @apply flex flex-col gap-4 rounded-[18px] border bg-card p-4 md:p-5;
+}
+
+.title {
+  @apply text-lg font-bold;
+}
+
+.filters {
+  @apply grid grid-cols-2 gap-2;
+}
+
+.field {
+  @apply flex min-w-0 flex-col gap-1;
+}
+
+.label {
+  @apply text-xs font-semibold text-muted-foreground;
+}
+
+.select {
+  @apply h-11 w-full min-w-0 rounded-xl border border-input bg-background px-3 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
+.status {
+  @apply flex flex-col items-center gap-3 py-8 text-center text-sm text-muted-foreground;
+}
+
+.list {
+  @apply flex flex-col divide-y divide-border;
+}
+
+.item {
+  @apply flex items-center gap-3 py-2.5;
+}
+
+.thumb {
+  @apply relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-accent text-muted-foreground [&_svg]:size-5;
+}
+
+.image {
+  @apply size-full bg-white object-contain;
+}
+
+.info {
+  @apply flex min-w-0 flex-1 flex-col gap-0.5;
+}
+
+.name {
+  @apply truncate text-sm font-semibold;
+}
+
+.summary {
+  @apply truncate text-xs text-muted-foreground;
+}
+
+.added {
+  @apply absolute inset-0 flex items-center justify-center bg-primary/80 text-primary-foreground [&_svg]:size-6 [&_svg]:stroke-3;
+}
+
+.add {
+  @apply inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-input bg-accent px-3 text-sm font-semibold transition-colors hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4;
+}
+
+.addText {
+  @apply max-sm:sr-only;
+}
+
+.more {
+  @apply h-11 rounded-xl font-semibold;
+}

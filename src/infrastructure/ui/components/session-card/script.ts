@@ -9,4 +9,5 @@ export type SessionCardData = {
   startTo: string
   startLabel: string
   favorite: FavoriteButtonData
+  edit: { to: string; label: string; ariaLabel: string } | null
 }

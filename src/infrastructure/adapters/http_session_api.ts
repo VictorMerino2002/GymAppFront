@@ -3,6 +3,7 @@ import type {
   SessionApi,
 } from "@/application/ports/session_api"
 import type { Session, SessionCompletion } from "@/domain/entities/session"
+import type { SessionInput } from "@/domain/entities/session_draft"
 import type { Page } from "@/domain/value_objects/page"
 import type { ApiClient } from "@/infrastructure/http/api_client"
 import { queryString } from "@/infrastructure/http/query_string"
@@ -37,6 +38,25 @@ export class HttpSessionApi implements SessionApi {
   get(id: string): Promise<Session> {
     return this.client.request<Session>(
       "GET",
+      `/sessions/${encodeURIComponent(id)}`
+    )
+  }
+
+  create(input: SessionInput): Promise<Session> {
+    return this.client.request<Session>("POST", "/sessions", { body: input })
+  }
+
+  update(id: string, input: SessionInput): Promise<Session> {
+    return this.client.request<Session>(
+      "PUT",
+      `/sessions/${encodeURIComponent(id)}`,
+      { body: input }
+    )
+  }
+
+  async delete(id: string): Promise<void> {
+    await this.client.request<null>(
+      "DELETE",
       `/sessions/${encodeURIComponent(id)}`
     )
   }

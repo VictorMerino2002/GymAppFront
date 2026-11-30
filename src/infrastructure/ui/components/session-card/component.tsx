@@ -1,4 +1,4 @@
-import { Play } from "lucide-react"
+import { Pencil, Play } from "lucide-react"
 import { Link } from "react-router"
 import { FavoriteButton } from "@/infrastructure/ui/components/favorite-button/component"
 import type { SessionCardData } from "./script"
@@ -24,10 +24,22 @@ export function SessionCard({ card }: { card: SessionCardData }) {
           ))}
         </ul>
       )}
-      <Link to={card.startTo} className={styles.start}>
-        <Play aria-hidden="true" />
-        {card.startLabel}
-      </Link>
+      <div className={styles.actions}>
+        <Link to={card.startTo} className={styles.start}>
+          <Play aria-hidden="true" />
+          {card.startLabel}
+        </Link>
+        {card.edit && (
+          <Link
+            to={card.edit.to}
+            aria-label={card.edit.ariaLabel}
+            className={styles.edit}
+          >
+            <Pencil aria-hidden="true" />
+            {card.edit.label}
+          </Link>
+        )}
+      </div>
     </article>
   )
 }

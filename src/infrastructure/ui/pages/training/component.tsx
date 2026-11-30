@@ -1,3 +1,4 @@
+import { Plus } from "lucide-react"
 import { Link } from "react-router"
 import { SessionCard } from "@/infrastructure/ui/components/session-card/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
@@ -23,8 +24,14 @@ export function TrainingPage() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <h1 className={styles.title}>{text.title}</h1>
-        <p className={styles.subtitle}>{text.subtitle}</p>
+        <div className={styles.heading}>
+          <h1 className={styles.title}>{text.title}</h1>
+          <p className={styles.subtitle}>{text.subtitle}</p>
+        </div>
+        <Link to="/sesiones/nueva" className={styles.newSession}>
+          <Plus aria-hidden="true" />
+          {text.newSession}
+        </Link>
       </header>
 
       {resume && (

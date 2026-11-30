@@ -28,3 +28,11 @@ export type SessionCompletion = {
 export function totalSets(session: Session): number {
   return session.exercises.reduce((total, exercise) => total + exercise.sets, 0)
 }
+
+export function canManageSession(
+  session: Session,
+  userId: string,
+  role: "user" | "admin"
+): boolean {
+  return role === "admin" || session.author.user_id === userId
+}

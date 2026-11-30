@@ -12,6 +12,7 @@ import { PlaceholderPage } from "@/infrastructure/ui/pages/placeholder/component
 import { ProfilePage } from "@/infrastructure/ui/pages/profile/component"
 import { RoutineDetailPage } from "@/infrastructure/ui/pages/routine-detail/component"
 import { RoutinesPage } from "@/infrastructure/ui/pages/routines/component"
+import { SessionEditorPage } from "@/infrastructure/ui/pages/session-editor/component"
 
 export const router = createBrowserRouter([
   {
@@ -27,6 +28,11 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <HomePage /> },
           { path: "entrenar", element: <TrainingPage /> },
+          { path: "sesiones/nueva", element: <SessionEditorPage /> },
+          {
+            path: "sesiones/:sessionId/editar",
+            element: <SessionEditorPage />,
+          },
           { path: "ejercicios", element: <ExercisesPage /> },
           { path: "ejercicios/:exerciseId", element: <ExerciseDetailPage /> },
           { path: "rutinas", element: <RoutinesPage /> },
