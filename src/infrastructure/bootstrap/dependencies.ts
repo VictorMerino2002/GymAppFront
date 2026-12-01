@@ -1,3 +1,11 @@
+import { AcceptFriendRequestUseCase } from "@/application/use_cases/social/accept_friend_request_use_case"
+import { GetFeedUseCase } from "@/application/use_cases/social/get_feed_use_case"
+import { GetLeaderboardUseCase } from "@/application/use_cases/social/get_leaderboard_use_case"
+import { GetUserProfileUseCase } from "@/application/use_cases/social/get_user_profile_use_case"
+import { ListFriendsUseCase } from "@/application/use_cases/social/list_friends_use_case"
+import { RemoveFriendshipUseCase } from "@/application/use_cases/social/remove_friendship_use_case"
+import { SearchUsersUseCase } from "@/application/use_cases/social/search_users_use_case"
+import { SendFriendRequestUseCase } from "@/application/use_cases/social/send_friend_request_use_case"
 import { GetActiveRoutineUseCase } from "@/application/use_cases/active_routine/get_active_routine_use_case"
 import { StartActiveRoutineUseCase } from "@/application/use_cases/active_routine/start_active_routine_use_case"
 import { StopActiveRoutineUseCase } from "@/application/use_cases/active_routine/stop_active_routine_use_case"
@@ -36,6 +44,7 @@ import { HttpAuthApi } from "@/infrastructure/adapters/http_auth_api"
 import { HttpExerciseApi } from "@/infrastructure/adapters/http_exercise_api"
 import { HttpExerciseHistoryApi } from "@/infrastructure/adapters/http_exercise_history_api"
 import { HttpRoutineApi } from "@/infrastructure/adapters/http_routine_api"
+import { HttpSocialApi } from "@/infrastructure/adapters/http_social_api"
 import { HttpSessionApi } from "@/infrastructure/adapters/http_session_api"
 import { LocalWorkoutStorage } from "@/infrastructure/adapters/local_workout_storage"
 import { HttpProfileApi } from "@/infrastructure/adapters/http_profile_api"
@@ -56,6 +65,7 @@ const exerciseHistoryApi = new HttpExerciseHistoryApi(apiClient)
 const sessionApi = new HttpSessionApi(apiClient)
 const routineApi = new HttpRoutineApi(apiClient)
 const activeRoutineApi = new HttpActiveRoutineApi(apiClient)
+const socialApi = new HttpSocialApi(apiClient)
 const workoutStorage = new LocalWorkoutStorage()
 
 export const dependencies = {
@@ -106,4 +116,12 @@ export const dependencies = {
   getActiveRoutineUseCase: new GetActiveRoutineUseCase(activeRoutineApi),
   startActiveRoutineUseCase: new StartActiveRoutineUseCase(activeRoutineApi),
   stopActiveRoutineUseCase: new StopActiveRoutineUseCase(activeRoutineApi),
+  acceptFriendRequestUseCase: new AcceptFriendRequestUseCase(socialApi),
+  getFeedUseCase: new GetFeedUseCase(socialApi),
+  getLeaderboardUseCase: new GetLeaderboardUseCase(socialApi),
+  getUserProfileUseCase: new GetUserProfileUseCase(socialApi),
+  listFriendsUseCase: new ListFriendsUseCase(socialApi),
+  removeFriendshipUseCase: new RemoveFriendshipUseCase(socialApi),
+  searchUsersUseCase: new SearchUsersUseCase(socialApi),
+  sendFriendRequestUseCase: new SendFriendRequestUseCase(socialApi),
 }

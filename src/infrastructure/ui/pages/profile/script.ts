@@ -1,11 +1,7 @@
-import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRef, useState, type ChangeEvent } from "react"
 import { useTranslation } from "react-i18next"
-import {
-  levelProgress,
-  type PersonalRecord,
-  type Profile,
-} from "@/domain/entities/profile"
+import { levelProgress, type Profile } from "@/domain/entities/profile"
 import {
   PROFILE_PICTURE_TYPES,
   validateProfilePicture,
@@ -15,19 +11,8 @@ import { dependencies } from "@/infrastructure/bootstrap/dependencies"
 import { avatarFor } from "@/infrastructure/ui/components/avatar/script"
 import { queryKeys } from "@/infrastructure/ui/hooks/query-keys"
 import { useProfile } from "@/infrastructure/ui/hooks/use-profile"
-import {
-  capitalize,
-  daysSince,
-  formatDay,
-  formatNumber,
-  pluralForm,
-} from "@/infrastructure/ui/lib/format"
-
-type RecordEntry = [string, PersonalRecord]
-
-function byMostRecent([, a]: RecordEntry, [, b]: RecordEntry): number {
-  return (b.achieved_at ?? "").localeCompare(a.achieved_at ?? "")
-}
+import { formatNumber, pluralForm } from "@/infrastructure/ui/lib/format"
+import { describeLastWorkoutDay } from "@/infrastructure/ui/lib/last-workout"
 
 export function useProfilePage() {
   const { t } = useTranslation()
@@ -36,28 +21,6 @@ export function useProfilePage() {
   const [isEditingName, setIsEditingName] = useState(false)
   const [pictureError, setPictureError] = useState<PictureError | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
-
-  const records = Object.entries(profile?.personal_records ?? {}).sort(
-    byMostRecent
-  )
-  const unnamed = records
-    .filter(([, record]) => !record.exercise_name)
-    .map(([exerciseId]) => exerciseId)
-
-  const nameQueries = useQueries({
-    queries: unnamed.map((exerciseId) => ({
-      queryKey: queryKeys.exercise(exerciseId),
-      queryFn: () => dependencies.getExerciseUseCase.execute(exerciseId),
-      staleTime: Infinity,
-    })),
-  })
-
-  const fallbackNames = new Map(
-    unnamed.map((exerciseId, index) => [
-      exerciseId,
-      nameQueries[index]?.data?.name,
-    ])
-  )
 
   const storeProfile = (updated: Profile) => {
     queryClient.setQueryData(queryKeys.profile, updated)
@@ -101,38 +64,6 @@ export function useProfilePage() {
   const removePicture = () => {
     setPictureError(null)
     removePictureMutation.mutate()
-  }
-
-  const lastWorkoutLabel = (isoDay: string | null) => {
-    if (!isoDay) {
-      return t("profile.stats.never")
-    }
-    const days = daysSince(isoDay)
-    if (days <= 0) {
-      return t("profile.stats.today")
-    }
-    if (days === 1) {
-      return t("profile.stats.yesterday")
-    }
-    return formatDay(isoDay)
-  }
-
-  const toRecordRow = ([exerciseId, record]: RecordEntry) => {
-    const rawName =
-      record.exercise_name ??
-      fallbackNames.get(exerciseId) ??
-      t("profile.records.unknownExercise")
-    return {
-      id: exerciseId,
-      to: `/ejercicios/${exerciseId}`,
-      name: capitalize(rawName),
-      weight:
-        record.weight_kg > 0
-          ? `${formatNumber(record.weight_kg)} kg`
-          : t("profile.records.bodyweight"),
-      reps: String(record.reps),
-      date: record.achieved_at ? formatDay(record.achieved_at) : "—",
-    }
   }
 
   const stats = profile?.stats
@@ -188,7 +119,7 @@ export function useProfilePage() {
         {
           id: "last",
           label: t("profile.stats.lastWorkout"),
-          value: lastWorkoutLabel(stats.last_workout_date),
+          value: describeLastWorkoutDay(t, stats.last_workout_date),
           accent: false,
         },
       ]
@@ -204,11 +135,6 @@ export function useProfilePage() {
     uploading: t("profile.picture.uploading"),
     statsLabel: t("profile.stats.label"),
     recordsTitle: t("profile.records.title"),
-    recordsEmpty: t("profile.records.empty"),
-    recordsExercise: t("profile.records.exercise"),
-    recordsWeight: t("profile.records.weight"),
-    recordsReps: t("profile.records.reps"),
-    recordsDate: t("profile.records.date"),
     preferences: t("profile.preferences"),
     theme: t("profile.theme"),
     language: t("profile.language"),
@@ -235,7 +161,7 @@ export function useProfilePage() {
     isUploading,
     pictureMessage,
     statItems,
-    recordRows: records.map(toRecordRow),
+    records: profile?.personal_records ?? {},
     isLoggingOut: logoutMutation.isPending,
     logout: () => logoutMutation.mutate(),
   }

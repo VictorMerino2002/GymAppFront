@@ -1,0 +1,81 @@
+@reference "@/infrastructure/ui/index.css";
+
+.page {
+  @apply mx-auto flex max-w-[1160px] flex-col gap-4 p-4 md:gap-6 md:px-10 md:pt-9 md:pb-14;
+}
+
+.header {
+  @apply flex flex-wrap items-center justify-between gap-4;
+}
+
+.title {
+  @apply text-[28px] font-bold tracking-tight md:text-4xl;
+}
+
+.search {
+  @apply relative flex w-full items-center md:w-96;
+}
+
+.searchIcon {
+  @apply pointer-events-none absolute left-3.5 size-[18px] text-muted-foreground;
+}
+
+.searchInput {
+  @apply h-12 w-full rounded-xl border border-input bg-card pr-11 pl-11 text-base text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden;
+}
+
+.searchClear {
+  @apply absolute right-1 flex size-10 cursor-pointer items-center justify-center rounded-lg text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4;
+}
+
+.columns {
+  @apply flex flex-wrap items-start gap-4 md:gap-6;
+}
+
+.main {
+  @apply flex min-w-0 flex-[3_1_420px] flex-col gap-4;
+}
+
+.side {
+  @apply flex min-w-0 flex-[2_1_340px] flex-col gap-4;
+}
+
+.card {
+  @apply flex flex-col gap-2 rounded-[18px] border bg-card p-4 md:p-5;
+}
+
+.cardHeader {
+  @apply flex flex-wrap items-baseline justify-between gap-2;
+}
+
+.cardTitle {
+  @apply text-lg font-bold md:text-xl;
+}
+
+.count {
+  @apply rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground;
+}
+
+.rows {
+  @apply flex flex-col divide-y divide-border;
+}
+
+.muted {
+  @apply text-sm text-muted-foreground;
+}
+
+.error {
+  @apply text-sm font-medium text-destructive;
+}
+
+.accept {
+  @apply h-10 rounded-xl px-3.5 font-bold;
+}
+
+.secondary {
+  @apply h-10 rounded-xl px-3 font-semibold;
+}
+
+.more {
+  @apply h-11 self-center rounded-xl px-6 font-semibold;
+}

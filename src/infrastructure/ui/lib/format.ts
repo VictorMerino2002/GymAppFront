@@ -75,3 +75,28 @@ export function daysSince(isoDay: string, now: Date = new Date()): number {
     (today.getTime() - parseDay(isoDay).getTime()) / millisPerDay
   )
 }
+
+const RELATIVE_UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
+  ["day", 24 * 60 * 60],
+  ["hour", 60 * 60],
+  ["minute", 60],
+]
+
+export function formatRelativeTime(
+  isoDate: string,
+  now: Date = new Date()
+): string {
+  const seconds = (new Date(isoDate).getTime() - now.getTime()) / 1000
+  const format = new Intl.RelativeTimeFormat(currentLocale(), {
+    numeric: "auto",
+  })
+  for (const [unit, size] of RELATIVE_UNITS) {
+    if (Math.abs(seconds) >= size) {
+      if (unit === "day" && Math.abs(seconds) >= 7 * size) {
+        return dateFormat(currentLocale()).format(new Date(isoDate))
+      }
+      return format.format(Math.round(seconds / size), unit)
+    }
+  }
+  return format.format(0, "minute")
+}

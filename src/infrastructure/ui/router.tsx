@@ -8,7 +8,8 @@ import { TrainingPage } from "@/infrastructure/ui/pages/training/component"
 import { WorkoutPage } from "@/infrastructure/ui/pages/workout/component"
 import { HomePage } from "@/infrastructure/ui/pages/home/component"
 import { LoginPage } from "@/infrastructure/ui/pages/login/component"
-import { PlaceholderPage } from "@/infrastructure/ui/pages/placeholder/component"
+import { SocialPage } from "@/infrastructure/ui/pages/social/component"
+import { UserProfilePage } from "@/infrastructure/ui/pages/user-profile/component"
 import { ProfilePage } from "@/infrastructure/ui/pages/profile/component"
 import { RoutineDetailPage } from "@/infrastructure/ui/pages/routine-detail/component"
 import { RoutineEditorPage } from "@/infrastructure/ui/pages/routine-editor/component"
@@ -43,10 +44,8 @@ export const router = createBrowserRouter([
             path: "rutinas/:routineId/editar",
             element: <RoutineEditorPage />,
           },
-          {
-            path: "social",
-            element: <PlaceholderPage titleKey="nav.social" />,
-          },
+          { path: "social", element: <SocialPage /> },
+          { path: "usuarios/:userId", element: <UserProfilePage /> },
           { path: "perfil", element: <ProfilePage /> },
         ],
       },

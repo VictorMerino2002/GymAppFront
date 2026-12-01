@@ -1,0 +1,73 @@
+@reference "@/infrastructure/ui/index.css";
+
+.root {
+  @apply flex flex-col gap-2;
+}
+
+.status {
+  @apply flex flex-col items-center gap-3 py-8 text-center text-sm text-muted-foreground;
+}
+
+.list {
+  @apply flex flex-col gap-1;
+}
+
+.row {
+  @apply flex items-center gap-3 rounded-xl border border-transparent px-2.5 py-2;
+}
+
+.row[data-me] {
+  @apply border-primary/40 bg-accent;
+}
+
+.rank {
+  @apply w-6 shrink-0 text-center font-bold text-muted-foreground tabular-nums;
+}
+
+.rank[data-medal="1"] {
+  @apply text-streak;
+}
+
+.rank[data-medal="2"] {
+  @apply text-secondary-foreground;
+}
+
+.rank[data-medal="3"] {
+  @apply text-record;
+}
+
+.user {
+  @apply flex min-w-0 flex-1 items-center gap-3 rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
+.avatar {
+  @apply flex size-9 shrink-0 rounded-full bg-background font-bold text-primary;
+}
+
+.text {
+  @apply flex min-w-0 flex-col;
+}
+
+.name {
+  @apply truncate font-semibold;
+}
+
+.user:hover .name {
+  @apply underline underline-offset-4;
+}
+
+.meta {
+  @apply truncate text-xs text-muted-foreground;
+}
+
+.streak {
+  @apply text-streak;
+}
+
+.xp {
+  @apply shrink-0 text-sm font-semibold text-secondary-foreground tabular-nums;
+}
+
+.alone {
+  @apply text-sm text-muted-foreground;
+}

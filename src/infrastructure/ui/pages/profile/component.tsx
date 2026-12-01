@@ -1,8 +1,8 @@
 import { Camera, LogOut, Pencil, Trophy } from "lucide-react"
-import { Link } from "react-router"
 import { Avatar } from "@/infrastructure/ui/components/avatar/component"
 import { DeleteAccountForm } from "@/infrastructure/ui/components/delete-account-form/component"
 import { LanguageSwitcher } from "@/infrastructure/ui/components/language-switcher/component"
+import { RecordsTable } from "@/infrastructure/ui/components/records-table/component"
 import { PasswordForm } from "@/infrastructure/ui/components/password-form/component"
 import { ThemeSwitcher } from "@/infrastructure/ui/components/theme-switcher/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
@@ -28,7 +28,7 @@ export function ProfilePage() {
     isUploading,
     pictureMessage,
     statItems,
-    recordRows,
+    records,
     isLoggingOut,
     logout,
   } = useProfilePage()
@@ -165,36 +165,7 @@ export function ProfilePage() {
                   {text.recordsTitle}
                 </h2>
               </div>
-              {recordRows.length === 0 ? (
-                <p className={styles.empty}>{text.recordsEmpty}</p>
-              ) : (
-                <div className={styles.tableWrap}>
-                  <table className={styles.table}>
-                    <thead>
-                      <tr>
-                        <th scope="col">{text.recordsExercise}</th>
-                        <th scope="col">{text.recordsWeight}</th>
-                        <th scope="col">{text.recordsReps}</th>
-                        <th scope="col">{text.recordsDate}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {recordRows.map((row) => (
-                        <tr key={row.id}>
-                          <td>
-                            <Link to={row.to} className={styles.recordLink}>
-                              {row.name}
-                            </Link>
-                          </td>
-                          <td className={styles.recordWeight}>{row.weight}</td>
-                          <td>{row.reps}</td>
-                          <td className={styles.recordDate}>{row.date}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
+              <RecordsTable records={records} />
             </section>
 
             <div className={styles.side}>

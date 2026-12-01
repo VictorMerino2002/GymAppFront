@@ -1,0 +1,33 @@
+@reference "@/infrastructure/ui/index.css";
+
+.row {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-1.5 py-2;
+}
+
+.link {
+  @apply flex min-w-0 flex-[1_1_200px] items-center gap-3 rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
+.avatar {
+  @apply flex size-10 shrink-0 rounded-full bg-accent font-bold text-primary;
+}
+
+.text {
+  @apply flex min-w-0 flex-col;
+}
+
+.name {
+  @apply truncate font-semibold;
+}
+
+.link:hover .name {
+  @apply underline underline-offset-4;
+}
+
+.detail {
+  @apply truncate text-[13px] text-muted-foreground;
+}
+
+.actions {
+  @apply ml-auto flex shrink-0 items-center gap-1.5;
+}

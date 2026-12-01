@@ -19,4 +19,9 @@ export const queryKeys = {
   routine: (id: string) => ["routine", id] as const,
   favoriteRoutines: ["routines", "favorites"] as const,
   favoriteRoutineIds: ["favorite-ids", "routines"] as const,
+  friends: (status: string) => ["friends", status] as const,
+  userSearch: (username: string) => ["user-search", username] as const,
+  user: (id: string) => ["user", id] as const,
+  feed: ["feed"] as const,
+  leaderboard: ["leaderboard"] as const,
 }

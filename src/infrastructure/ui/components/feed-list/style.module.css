@@ -1,0 +1,53 @@
+@reference "@/infrastructure/ui/index.css";
+
+.root {
+  @apply flex flex-col gap-2;
+}
+
+.status {
+  @apply flex flex-col items-center gap-3 py-8 text-center text-sm text-muted-foreground;
+}
+
+.list {
+  @apply flex flex-col;
+}
+
+.item {
+  @apply flex items-center gap-3 border-t py-3 first:border-t-0;
+}
+
+.avatar {
+  @apply flex size-10 shrink-0 rounded-full bg-accent font-bold text-primary;
+}
+
+.body {
+  @apply flex min-w-0 flex-1 flex-col gap-0.5;
+}
+
+.sentence {
+  @apply text-[15px] leading-snug;
+}
+
+.user {
+  @apply font-bold underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
+.time {
+  @apply text-[13px] text-muted-foreground;
+}
+
+.badge {
+  @apply shrink-0 rounded-full bg-accent px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap text-secondary-foreground max-sm:hidden;
+}
+
+.badge[data-kind="record"] {
+  @apply bg-record/15 text-record;
+}
+
+.badge[data-kind="level"] {
+  @apply bg-primary/15 text-primary;
+}
+
+.more {
+  @apply h-11 self-center rounded-xl px-6 font-semibold;
+}
