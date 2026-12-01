@@ -40,6 +40,10 @@
   @apply flex flex-col gap-3;
 }
 
+.introTop {
+  @apply flex items-start justify-between gap-2;
+}
+
 .tags {
   @apply flex flex-wrap gap-2;
 }

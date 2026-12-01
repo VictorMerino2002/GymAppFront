@@ -4,7 +4,7 @@ import type {
   Sharer,
 } from "@/application/ports/sharer"
 
-export class ShareRoutineUseCase {
+export class ShareLinkUseCase {
   readonly sharer: Sharer
 
   constructor(sharer: Sharer) {

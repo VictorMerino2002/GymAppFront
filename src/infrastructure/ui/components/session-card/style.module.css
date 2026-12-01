@@ -16,6 +16,10 @@
   @apply pt-2 text-lg font-bold;
 }
 
+.nameLink {
+  @apply underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
 .summary {
   @apply text-sm text-secondary-foreground;
 }

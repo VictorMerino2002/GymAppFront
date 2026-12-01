@@ -2,6 +2,7 @@ import type { Translation } from "./es"
 
 export const en: Translation = {
   common: {
+    back: "Back",
     loading: "Loading…",
   },
   nav: {
@@ -296,6 +297,7 @@ export const en: Translation = {
   },
   exercise: {
     back: "Exercises",
+    shareText: "{{summary}}. Check it out on gym.",
     loading: "Loading exercise…",
     loadError: "Couldn't load the exercise.",
     notFound: "This exercise doesn't exist.",
@@ -514,6 +516,15 @@ export const en: Translation = {
   },
   favorites: {
     toggle: "Mark “{{name}}” as favorite",
+  },
+  sessionDetail: {
+    back: "Train",
+    exercisesTitle: "Exercises",
+    target: "{{sets}} × {{reps}}",
+    rest: "{{rest}} rest",
+    start: "Start session",
+    empty: "This session has no exercises.",
+    shareText: "{{name}} · {{exercises}} · {{sets}}. Train with me on gym.",
   },
   sessionEditor: {
     back: "Train",

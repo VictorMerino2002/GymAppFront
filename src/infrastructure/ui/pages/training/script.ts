@@ -78,6 +78,7 @@ export function useTrainingPage() {
   const toCard = (session: Session): SessionCardData => ({
     id: session.id,
     name: session.name,
+    to: `/sesiones/${session.id}`,
     summary: t("training.sessionSummary", {
       exercises: t(
         `training.exercisesCount.${pluralForm(session.exercises.length)}`,

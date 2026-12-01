@@ -1,4 +1,4 @@
-import { ShareRoutineUseCase } from "@/application/use_cases/routines/share_routine_use_case"
+import { ShareLinkUseCase } from "@/application/use_cases/share/share_link_use_case"
 import { AcceptFriendRequestUseCase } from "@/application/use_cases/social/accept_friend_request_use_case"
 import { GetFeedUseCase } from "@/application/use_cases/social/get_feed_use_case"
 import { GetLeaderboardUseCase } from "@/application/use_cases/social/get_leaderboard_use_case"
@@ -130,5 +130,5 @@ export const dependencies = {
   removeFriendshipUseCase: new RemoveFriendshipUseCase(socialApi),
   searchUsersUseCase: new SearchUsersUseCase(socialApi),
   sendFriendRequestUseCase: new SendFriendRequestUseCase(socialApi),
-  shareRoutineUseCase: new ShareRoutineUseCase(sharer),
+  shareLinkUseCase: new ShareLinkUseCase(sharer),
 }

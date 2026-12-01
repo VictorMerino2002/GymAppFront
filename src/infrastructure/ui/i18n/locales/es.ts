@@ -1,5 +1,6 @@
 export const es = {
   common: {
+    back: "Volver",
     loading: "Cargando…",
   },
   nav: {
@@ -294,6 +295,7 @@ export const es = {
   },
   exercise: {
     back: "Ejercicios",
+    shareText: "{{summary}}. Míralo en gym.",
     loading: "Cargando ejercicio…",
     loadError: "No se pudo cargar el ejercicio.",
     notFound: "Este ejercicio no existe.",
@@ -513,6 +515,15 @@ export const es = {
   },
   favorites: {
     toggle: "Marcar «{{name}}» como favorita",
+  },
+  sessionDetail: {
+    back: "Entrenar",
+    exercisesTitle: "Ejercicios",
+    target: "{{sets}} × {{reps}}",
+    rest: "descanso {{rest}}",
+    start: "Empezar sesión",
+    empty: "Esta sesión no tiene ejercicios.",
+    shareText: "{{name}} · {{exercises}} · {{sets}}. Entrena conmigo en gym.",
   },
   sessionEditor: {
     back: "Entrenar",

@@ -3,6 +3,7 @@ import type { FavoriteButtonData } from "@/infrastructure/ui/components/favorite
 export type SessionCardData = {
   id: string
   name: string
+  to: string
   summary: string
   author: string
   muscles: { id: string; label: string }[]

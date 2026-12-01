@@ -1,6 +1,7 @@
 import { ChevronLeft, Dumbbell, Trophy } from "lucide-react"
 import { Link } from "react-router"
 import { LogSetForm } from "@/infrastructure/ui/components/log-set-form/component"
+import { ShareButton } from "@/infrastructure/ui/components/share-button/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useExerciseDetailPage } from "./script"
 import styles from "./style.module.css"
@@ -9,7 +10,9 @@ export function ExerciseDetailPage() {
   const {
     text,
     exerciseId,
+    shareLink,
     backTo,
+    goBack,
     detail,
     record,
     history,
@@ -23,7 +26,7 @@ export function ExerciseDetailPage() {
 
   return (
     <div className={styles.page}>
-      <Link to={backTo} className={styles.back}>
+      <Link to={backTo} className={styles.back} onClick={goBack}>
         <ChevronLeft aria-hidden="true" />
         {text.back}
       </Link>
@@ -67,17 +70,20 @@ export function ExerciseDetailPage() {
             </div>
 
             <div className={styles.intro}>
-              <ul className={styles.tags}>
-                {detail.tags.map((tag) => (
-                  <li
-                    key={tag.id}
-                    data-highlight={tag.highlight || undefined}
-                    className={styles.tag}
-                  >
-                    {tag.label}
-                  </li>
-                ))}
-              </ul>
+              <div className={styles.introTop}>
+                <ul className={styles.tags}>
+                  {detail.tags.map((tag) => (
+                    <li
+                      key={tag.id}
+                      data-highlight={tag.highlight || undefined}
+                      className={styles.tag}
+                    >
+                      {tag.label}
+                    </li>
+                  ))}
+                </ul>
+                <ShareButton content={detail.share} share={shareLink} />
+              </div>
               <h1 lang="en" className={styles.title}>
                 {detail.name}
               </h1>
@@ -120,7 +126,7 @@ export function ExerciseDetailPage() {
               </div>
               {record ? (
                 <span className={styles.recordValue}>
-                  {record.weight} kg{" "}
+                  {record.weight}{" "}
                   <span className={styles.recordReps}>{record.reps}</span>
                 </span>
               ) : (

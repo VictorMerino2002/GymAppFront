@@ -1,6 +1,8 @@
+import type { ShareContent } from "@/application/ports/sharer"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { useLocation, useParams } from "react-router"
+import type { MouseEvent } from "react"
+import { useLocation, useNavigate, useParams } from "react-router"
 import type { ExerciseHistory } from "@/domain/entities/exercise_history"
 import type { PersonalRecord } from "@/domain/entities/profile"
 import { dependencies } from "@/infrastructure/bootstrap/dependencies"
@@ -22,6 +24,9 @@ export function useExerciseDetailPage() {
   const { t } = useTranslation()
   const { exerciseId = "" } = useParams()
   const location = useLocation()
+  const navigate = useNavigate()
+  const cameFromPage =
+    location.key !== "default" && Boolean((location.state as BackState)?.backTo)
   const { data: profile } = useProfile()
 
   const exerciseQuery = useQuery({
@@ -49,7 +54,10 @@ export function useExerciseDetailPage() {
   }
 
   const toRecord = (record: PersonalRecord) => ({
-    weight: formatNumber(record.weight_kg),
+    weight:
+      record.weight_kg > 0
+        ? `${formatNumber(record.weight_kg)} kg`
+        : t("profile.records.bodyweight"),
     reps: `× ${record.reps}`,
   })
 
@@ -64,8 +72,27 @@ export function useExerciseDetailPage() {
   const lastEntry = historyItems[0]
   const record = profile?.personal_records[exerciseId]
 
+  const shareText = (name: string) => {
+    const muscle = exercise?.primary_muscles[0]
+    const equipment = exercise?.equipment[0]
+    return t("exercise.shareText", {
+      summary: [
+        name,
+        muscle ? t(`muscles.${muscle}`) : null,
+        equipment ? t(`equipment.${equipment}`) : null,
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    })
+  }
+
   const detail = exercise
     ? {
+        share: {
+          title: capitalize(exercise.name),
+          text: shareText(capitalize(exercise.name)),
+          url: `${window.location.origin}/ejercicios/${exercise.id}`,
+        },
         name: capitalize(exercise.name),
         description: exercise.description,
         imageUrl: exercise.img_url,
@@ -108,7 +135,9 @@ export function useExerciseDetailPage() {
     (exerciseQuery.error.status === 404 || exerciseQuery.error.status === 400)
 
   const text = {
-    back: t("exercise.back"),
+    back: (location.state as BackState)?.backTo
+      ? t("common.back")
+      : t("exercise.back"),
     loading: t("exercise.loading"),
     loadError: isNotFound ? t("exercise.notFound") : t("exercise.loadError"),
     retry: t("exercise.retry"),
@@ -122,10 +151,20 @@ export function useExerciseDetailPage() {
     noHistory: t("exercise.noHistory"),
   }
 
+  const shareLink = (content: ShareContent) =>
+    dependencies.shareLinkUseCase.execute(content)
+
   return {
     text,
     exerciseId,
+    shareLink,
     backTo: (location.state as BackState)?.backTo ?? "/ejercicios",
+    goBack: (event: MouseEvent<HTMLAnchorElement>) => {
+      if (cameFromPage) {
+        event.preventDefault()
+        void navigate(-1)
+      }
+    },
     detail,
     record: record ? toRecord(record) : null,
     history: historyItems.map(toHistoryEntry),

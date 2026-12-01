@@ -8,7 +8,11 @@ export function SessionCard({ card }: { card: SessionCardData }) {
   return (
     <article className={styles.card}>
       <div className={styles.header}>
-        <h3 className={styles.name}>{card.name}</h3>
+        <h3 className={styles.name}>
+          <Link to={card.to} className={styles.nameLink}>
+            {card.name}
+          </Link>
+        </h3>
         <FavoriteButton data={card.favorite} />
       </div>
       <div className={styles.info}>

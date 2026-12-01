@@ -64,6 +64,14 @@ export const router = createBrowserRouter([
                 ),
               },
               {
+                path: "sesiones/:sessionId",
+                lazy: page(
+                  () =>
+                    import("@/infrastructure/ui/pages/session-detail/component"),
+                  "SessionDetailPage"
+                ),
+              },
+              {
                 path: "sesiones/:sessionId/editar",
                 lazy: page(
                   () =>

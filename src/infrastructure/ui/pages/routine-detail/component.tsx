@@ -165,7 +165,18 @@ export function RoutineDetailPage() {
                             {session.nextLabel}
                           </span>
                         )}
-                        <h3 className={styles.sessionName}>{session.name}</h3>
+                        <h3 className={styles.sessionName}>
+                          {session.isLinkable ? (
+                            <Link
+                              to={session.to}
+                              className={styles.sessionLink}
+                            >
+                              {session.name}
+                            </Link>
+                          ) : (
+                            session.name
+                          )}
+                        </h3>
                         {session.count && (
                           <span className={styles.sessionCount}>
                             {session.count}

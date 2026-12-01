@@ -65,6 +65,8 @@ export function useRoutineDetailPage() {
     return {
       id: `${index}-${ref.session_id}`,
       isNext: index === nextPosition,
+      to: `/sesiones/${ref.session_id}`,
+      isLinkable: !isUnavailable,
       nextLabel: t("routine.follow.next"),
       name,
       count: session
@@ -204,7 +206,7 @@ export function useRoutineDetailPage() {
   }
 
   const shareRoutine = (content: ShareContent) =>
-    dependencies.shareRoutineUseCase.execute(content)
+    dependencies.shareLinkUseCase.execute(content)
 
   return {
     text,
