@@ -1,0 +1,128 @@
+service: gym-web
+
+provider:
+  name: aws
+  region: ${opt:region, 'eu-west-1'}
+  stage: ${opt:stage, 'dev'}
+
+custom:
+  domain: ${env:WEB_DOMAIN, ''}
+  certificateArn: ${env:WEB_CERTIFICATE_ARN, ''}
+
+resources:
+  Conditions:
+    HasCustomDomain: !Not [!Equals ['${self:custom.domain}', '']]
+
+  Resources:
+    WebBucket:
+      Type: AWS::S3::Bucket
+      Properties:
+        BucketName: ${self:service}-${sls:stage}-${aws:accountId}
+        OwnershipControls:
+          Rules:
+            - ObjectOwnership: BucketOwnerEnforced
+        PublicAccessBlockConfiguration:
+          BlockPublicAcls: true
+          BlockPublicPolicy: true
+          IgnorePublicAcls: true
+          RestrictPublicBuckets: true
+        BucketEncryption:
+          ServerSideEncryptionConfiguration:
+            - ServerSideEncryptionByDefault:
+                SSEAlgorithm: AES256
+
+    WebOriginAccessControl:
+      Type: AWS::CloudFront::OriginAccessControl
+      Properties:
+        OriginAccessControlConfig:
+          Name: ${self:service}-${sls:stage}
+          OriginAccessControlOriginType: s3
+          SigningBehavior: always
+          SigningProtocol: sigv4
+
+    SpaRewriteFunction:
+      Type: AWS::CloudFront::Function
+      Properties:
+        Name: ${self:service}-${sls:stage}-spa-rewrite
+        AutoPublish: true
+        FunctionConfig:
+          Comment: Serve index.html for client-side routes
+          Runtime: cloudfront-js-2.0
+        FunctionCode: |
+          function handler(event) {
+            var request = event.request;
+            var lastSegment = request.uri.split("/").pop();
+            if (lastSegment.indexOf(".") === -1) {
+              request.uri = "/index.html";
+            }
+            return request;
+          }
+
+    WebDistribution:
+      Type: AWS::CloudFront::Distribution
+      Properties:
+        DistributionConfig:
+          Enabled: true
+          Comment: ${self:service}-${sls:stage}
+          PriceClass: PriceClass_100
+          HttpVersion: http2and3
+          IPV6Enabled: true
+          DefaultRootObject: index.html
+          Aliases: !If
+            - HasCustomDomain
+            - ['${self:custom.domain}']
+            - !Ref AWS::NoValue
+          ViewerCertificate: !If
+            - HasCustomDomain
+            - AcmCertificateArn: '${self:custom.certificateArn}'
+              SslSupportMethod: sni-only
+              MinimumProtocolVersion: TLSv1.2_2021
+            - CloudFrontDefaultCertificate: true
+          Origins:
+            - Id: web-bucket
+              DomainName: !GetAtt WebBucket.RegionalDomainName
+              OriginAccessControlId: !GetAtt WebOriginAccessControl.Id
+              S3OriginConfig:
+                OriginAccessIdentity: ''
+          DefaultCacheBehavior:
+            TargetOriginId: web-bucket
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods:
+              - GET
+              - HEAD
+            CachedMethods:
+              - GET
+              - HEAD
+            Compress: true
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+            ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+            FunctionAssociations:
+              - EventType: viewer-request
+                FunctionARN: !GetAtt SpaRewriteFunction.FunctionMetadata.FunctionARN
+
+    WebBucketPolicy:
+      Type: AWS::S3::BucketPolicy
+      Properties:
+        Bucket: !Ref WebBucket
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Principal:
+                Service: cloudfront.amazonaws.com
+              Action: s3:GetObject
+              Resource: !Join ['', [!GetAtt WebBucket.Arn, '/*']]
+              Condition:
+                StringEquals:
+                  AWS:SourceArn: !Join ['', ['arn:aws:cloudfront::${aws:accountId}:distribution/', !Ref WebDistribution]]
+
+  Outputs:
+    WebBucketName:
+      Value: !Ref WebBucket
+    WebDistributionId:
+      Value: !Ref WebDistribution
+    WebUrl:
+      Value: !If
+        - HasCustomDomain
+        - 'https://${self:custom.domain}'
+        - !Join ['', ['https://', !GetAtt WebDistribution.DomainName]]
