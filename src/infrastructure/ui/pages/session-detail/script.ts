@@ -57,7 +57,7 @@ export function useSessionDetailPage() {
           exercises: session.exercises.map((exercise, index) => ({
             id: `${index}-${exercise.exercise_id}`,
             number: index + 1,
-            to: `/ejercicios/${exercise.exercise_id}`,
+            to: `/exercises/${exercise.exercise_id}`,
             name: capitalize(exercise.name),
             target: t("sessionDetail.target", {
               sets: exercise.sets,
@@ -67,12 +67,12 @@ export function useSessionDetailPage() {
               rest: formatDuration(exercise.rest_secs),
             }),
           })),
-          startTo: `/entrenar/${session.id}`,
+          startTo: `/train/${session.id}`,
           canStart: session.exercises.length > 0,
           edit:
             profile && canManageSession(session, profile.id, profile.role)
               ? {
-                  to: `/sesiones/${session.id}/editar`,
+                  to: `/sessions/${session.id}/edit`,
                   label: t("training.edit"),
                   ariaLabel: t("training.editSession", { name: session.name }),
                 }
@@ -90,7 +90,7 @@ export function useSessionDetailPage() {
               exercises: exercisesCount,
               sets: setsCount,
             }),
-            url: `${window.location.origin}/sesiones/${session.id}`,
+            url: `${window.location.origin}/sessions/${session.id}`,
           },
         }
       })()

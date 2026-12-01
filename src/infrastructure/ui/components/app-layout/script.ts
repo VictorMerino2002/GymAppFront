@@ -7,31 +7,31 @@ import { formatNumber } from "@/infrastructure/ui/lib/format"
 
 const SIDEBAR_ITEMS = [
   { to: "/", labelKey: "nav.home", icon: House, end: true },
-  { to: "/entrenar", labelKey: "nav.training", icon: Play, end: false },
-  { to: "/ejercicios", labelKey: "nav.exercises", icon: Dumbbell, end: false },
-  { to: "/rutinas", labelKey: "nav.routines", icon: CalendarDays, end: false },
+  { to: "/train", labelKey: "nav.training", icon: Play, end: false },
+  { to: "/exercises", labelKey: "nav.exercises", icon: Dumbbell, end: false },
+  { to: "/routines", labelKey: "nav.routines", icon: CalendarDays, end: false },
   { to: "/social", labelKey: "nav.social", icon: Users, end: false },
-  { to: "/perfil", labelKey: "nav.profile", icon: User, end: false },
+  { to: "/profile", labelKey: "nav.profile", icon: User, end: false },
 ] as const
 
 const TAB_ITEMS = [
   { to: "/", labelKey: "nav.home", icon: House, end: true, featured: false },
   {
-    to: "/ejercicios",
+    to: "/exercises",
     labelKey: "nav.exercises",
     icon: Dumbbell,
     end: false,
     featured: false,
   },
   {
-    to: "/entrenar",
+    to: "/train",
     labelKey: "nav.training",
     icon: Play,
     end: false,
     featured: true,
   },
   {
-    to: "/rutinas",
+    to: "/routines",
     labelKey: "nav.routines",
     icon: CalendarDays,
     end: false,

@@ -285,7 +285,7 @@ export function useWorkoutPage() {
       exercise: {
         name: capitalize(current.name),
         imageUrl: exerciseQuery.data?.img_url ?? null,
-        techniqueTo: `/ejercicios/${current.exercise_id}`,
+        techniqueTo: `/exercises/${current.exercise_id}`,
         meta: [
           t("workout.target", { sets: current.sets, reps: current.reps }),
           t("workout.restInfo", { rest: formatDuration(current.rest_secs) }),
@@ -411,7 +411,7 @@ export function useWorkoutPage() {
           detail: reminderNext.detail,
         })
       : t("workout.notification.finish"),
-    url: `/entrenar/${sessionId}`,
+    url: `/train/${sessionId}`,
   })
 
   return {

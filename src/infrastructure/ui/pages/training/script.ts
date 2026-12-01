@@ -100,7 +100,7 @@ export function useTrainingPage() {
   const toCard = (session: Session): SessionCardData => ({
     id: session.id,
     name: session.name,
-    to: `/sesiones/${session.id}`,
+    to: `/sessions/${session.id}`,
     summary: summarize(session),
     author:
       session.author.user_id === authorId
@@ -110,7 +110,7 @@ export function useTrainingPage() {
       id: muscle,
       label: t(`muscles.${muscle}`),
     })),
-    startTo: `/entrenar/${session.id}`,
+    startTo: `/train/${session.id}`,
     startLabel: t("training.start"),
     favorite: {
       pressed: favorites.isFavorite(session.id),
@@ -121,7 +121,7 @@ export function useTrainingPage() {
     edit:
       profile && canManageSession(session, profile.id, profile.role)
         ? {
-            to: `/sesiones/${session.id}/editar`,
+            to: `/sessions/${session.id}/edit`,
             label: t("training.edit"),
             ariaLabel: t("training.editSession", { name: session.name }),
           }
@@ -145,7 +145,7 @@ export function useTrainingPage() {
             total: activeSession.exercises.length,
             sets: activeWorkout.setsDone,
           }),
-          to: `/entrenar/${activeSession.id}`,
+          to: `/train/${activeSession.id}`,
         }
       : null
 
@@ -167,14 +167,14 @@ export function useTrainingPage() {
           muscles: (nextSession?.muscles ?? [])
             .slice(0, MAX_MUSCLES)
             .map((muscle) => ({ id: muscle, label: t(`muscles.${muscle}`) })),
-          startTo: `/entrenar/${nextRef.session_id}`,
+          startTo: `/train/${nextRef.session_id}`,
           startLabel: t("training.start"),
           startAriaLabel: t("training.next.startSession", {
             name: nextSession?.name ?? nextRef.name,
           }),
-          detailTo: `/sesiones/${nextRef.session_id}`,
+          detailTo: `/sessions/${nextRef.session_id}`,
           detailLabel: t("training.next.viewSession"),
-          routineTo: `/rutinas/${activeRoutine.routine.id}`,
+          routineTo: `/routines/${activeRoutine.routine.id}`,
         }
       : null
 

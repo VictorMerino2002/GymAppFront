@@ -91,7 +91,7 @@ export function useExerciseDetailPage() {
         share: {
           title: capitalize(exercise.name),
           text: shareText(capitalize(exercise.name)),
-          url: `${window.location.origin}/ejercicios/${exercise.id}`,
+          url: `${window.location.origin}/exercises/${exercise.id}`,
         },
         name: capitalize(exercise.name),
         description: exercise.description,
@@ -158,7 +158,7 @@ export function useExerciseDetailPage() {
     text,
     exerciseId,
     shareLink,
-    backTo: (location.state as BackState)?.backTo ?? "/ejercicios",
+    backTo: (location.state as BackState)?.backTo ?? "/exercises",
     goBack: (event: MouseEvent<HTMLAnchorElement>) => {
       if (cameFromPage) {
         event.preventDefault()

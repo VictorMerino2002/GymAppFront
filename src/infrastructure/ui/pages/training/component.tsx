@@ -29,7 +29,7 @@ export function TrainingPage() {
           <h1 className={styles.title}>{text.title}</h1>
           <p className={styles.subtitle}>{text.subtitle}</p>
         </div>
-        <Link to="/sesiones/nueva" className={styles.newSession}>
+        <Link to="/sessions/new" className={styles.newSession}>
           <Plus aria-hidden="true" />
           {text.newSession}
         </Link>

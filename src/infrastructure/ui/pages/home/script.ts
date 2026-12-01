@@ -45,7 +45,7 @@ export function useHomePage() {
   })
 
   const stats = profile?.stats
-  const startTo = nextRef ? `/entrenar/${nextRef.session_id}` : "/entrenar"
+  const startTo = nextRef ? `/train/${nextRef.session_id}` : "/train"
 
   const header = profile
     ? {
@@ -137,7 +137,7 @@ export function useHomePage() {
     ? {
         eyebrow: t("home.next.eyebrow", { routine: active.routine.title }),
         name: nextRef?.name ?? active.routine.title,
-        routineTo: `/rutinas/${active.routine.id}`,
+        routineTo: `/routines/${active.routine.id}`,
         routineLabel: t("home.next.viewRoutine"),
         startTo,
         startLabel: t("home.next.start"),

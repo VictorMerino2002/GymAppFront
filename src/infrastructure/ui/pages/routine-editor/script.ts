@@ -87,7 +87,7 @@ export function useRoutineEditorPage() {
     onSuccess: (saved: Routine) => {
       queryClient.setQueryData(queryKeys.routine(saved.id), saved)
       refreshLists()
-      void navigate(`/rutinas/${saved.id}`, { replace: true })
+      void navigate(`/routines/${saved.id}`, { replace: true })
     },
   })
 
@@ -95,7 +95,7 @@ export function useRoutineEditorPage() {
     mutationFn: (id: string) => dependencies.deleteRoutineUseCase.execute(id),
     onSuccess: () => {
       refreshLists()
-      void navigate("/rutinas", { replace: true })
+      void navigate("/routines", { replace: true })
     },
   })
 
@@ -219,7 +219,7 @@ export function useRoutineEditorPage() {
 
   return {
     text,
-    backTo: routineId ? `/rutinas/${routineId}` : "/rutinas",
+    backTo: routineId ? `/routines/${routineId}` : "/routines",
     isEdit,
     isPending: isEdit && routineQuery.isPending,
     isError: isEdit && routineQuery.isError,

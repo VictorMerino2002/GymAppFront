@@ -25,7 +25,7 @@ export function useLeaderboard({ limit }: LeaderboardProps) {
 
   const rows = shown.map((entry) => ({
     id: entry.user_id,
-    to: entry.is_me ? "/perfil" : `/usuarios/${entry.user_id}`,
+    to: entry.is_me ? "/profile" : `/users/${entry.user_id}`,
     rank: entry.rank,
     medal: entry.rank <= 3 ? entry.rank : null,
     isMe: entry.is_me,

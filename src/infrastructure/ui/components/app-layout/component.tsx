@@ -36,7 +36,7 @@ export function AppLayout() {
           ))}
         </nav>
         {user && (
-          <Link to="/perfil" className={styles.userCard}>
+          <Link to="/profile" className={styles.userCard}>
             <span className={styles.avatar}>
               <Avatar data={user.avatar} />
             </span>
@@ -56,7 +56,7 @@ export function AppLayout() {
           gym.
         </Link>
         <Link
-          to="/perfil"
+          to="/profile"
           aria-label={text.profileLabel}
           className={styles.avatar}
         >

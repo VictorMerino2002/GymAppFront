@@ -63,7 +63,7 @@ export function useSocialPage() {
 
   const toRow = (friend: Friend, detail: string | null): UserRowData => ({
     id: friend.user_id,
-    to: `/usuarios/${friend.user_id}`,
+    to: `/users/${friend.user_id}`,
     avatar: avatarFor(friend),
     name: friend.username,
     detail,
@@ -112,7 +112,7 @@ export function useSocialPage() {
     .filter((user) => user.id !== profile?.id)
     .map((user) => ({
       id: user.id,
-      to: `/usuarios/${user.id}`,
+      to: `/users/${user.id}`,
       avatar: avatarFor(user),
       name: user.username,
       detail: null,

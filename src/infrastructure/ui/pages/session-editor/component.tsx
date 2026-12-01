@@ -37,7 +37,7 @@ export function SessionEditorPage() {
 
   return (
     <div className={styles.page}>
-      <Link to="/entrenar" className={styles.back}>
+      <Link to="/train" className={styles.back}>
         <ChevronLeft aria-hidden="true" />
         {text.back}
       </Link>
@@ -173,7 +173,7 @@ export function SessionEditorPage() {
               <Button type="submit" disabled={isSaving} className={styles.save}>
                 {text.save}
               </Button>
-              <Link to="/entrenar" className={styles.cancel}>
+              <Link to="/train" className={styles.cancel}>
                 {text.cancel}
               </Link>
             </div>

@@ -27,7 +27,7 @@ export function RoutinesPage() {
           <h1 className={styles.title}>{text.title}</h1>
           <p className={styles.subtitle}>{text.subtitle}</p>
         </div>
-        <Link to="/rutinas/nueva" className={styles.create}>
+        <Link to="/routines/new" className={styles.create}>
           <Plus aria-hidden="true" />
           {text.create}
         </Link>

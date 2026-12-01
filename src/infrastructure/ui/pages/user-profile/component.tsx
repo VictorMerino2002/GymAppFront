@@ -21,7 +21,7 @@ export function UserProfilePage() {
   } = useUserProfilePage()
 
   if (isMe) {
-    return <Navigate to="/perfil" replace />
+    return <Navigate to="/profile" replace />
   }
 
   return (

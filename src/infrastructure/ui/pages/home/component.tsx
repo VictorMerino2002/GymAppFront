@@ -175,7 +175,7 @@ export function HomePage() {
               {text.noRoutineTitle}
             </h2>
             <p className={styles.muted}>{text.noRoutineText}</p>
-            <Link to="/rutinas" className={styles.nextStart}>
+            <Link to="/routines" className={styles.nextStart}>
               {text.browseRoutines}
             </Link>
           </section>

@@ -83,7 +83,7 @@ export function useSessionEditorPage() {
     void queryClient.invalidateQueries({
       queryKey: queryKeys.favoriteSessionIds,
     })
-    void navigate("/entrenar")
+    void navigate("/train")
   }
 
   const saveMutation = useMutation({

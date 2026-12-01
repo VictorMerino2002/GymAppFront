@@ -61,7 +61,7 @@ export function useRoutinesPage() {
 
   const toCard = (routine: Routine): RoutineCardData => ({
     id: routine.id,
-    to: `/rutinas/${routine.id}`,
+    to: `/routines/${routine.id}`,
     title: routine.title,
     description: routine.description,
     level: {
@@ -106,10 +106,10 @@ export function useRoutinesPage() {
           ? t("routines.active.next", { name: active.next_session.name })
           : null,
         startTo: active.next_session
-          ? `/entrenar/${active.next_session.session_id}`
+          ? `/train/${active.next_session.session_id}`
           : null,
         startLabel: t("routines.active.start"),
-        viewTo: `/rutinas/${active.routine.id}`,
+        viewTo: `/routines/${active.routine.id}`,
         viewLabel: t("routines.active.view"),
       }
     : null

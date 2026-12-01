@@ -36,7 +36,7 @@ export function WorkoutPage() {
     <div className={styles.root}>
       <div className={styles.container}>
         <div className={styles.topBar}>
-          <Link to="/entrenar" aria-label={text.close} className={styles.close}>
+          <Link to="/train" aria-label={text.close} className={styles.close}>
             <X aria-hidden="true" />
           </Link>
           {view && (
@@ -61,7 +61,7 @@ export function WorkoutPage() {
                 {text.retry}
               </Button>
             ) : (
-              <Link to="/entrenar" className={styles.textLink}>
+              <Link to="/train" className={styles.textLink}>
                 {text.backToTraining}
               </Link>
             )}
@@ -383,7 +383,7 @@ export function WorkoutPage() {
               <Link to="/" className={styles.doneHome}>
                 {text.home}
               </Link>
-              <Link to="/entrenar" className={styles.doneAgain}>
+              <Link to="/train" className={styles.doneAgain}>
                 {text.another}
               </Link>
             </div>

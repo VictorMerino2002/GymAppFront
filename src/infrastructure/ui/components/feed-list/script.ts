@@ -70,7 +70,7 @@ export function useFeedList({
     .flatMap((page) => page.items)
     .map((item) => ({
       id: item.id,
-      to: `/usuarios/${item.user_id}`,
+      to: `/users/${item.user_id}`,
       avatar: avatarFor(item),
       username: item.username,
       time: formatRelativeTime(item.created_at),

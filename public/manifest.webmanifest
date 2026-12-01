@@ -18,7 +18,7 @@
     { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "shortcuts": [
-    { "name": "Entrenar", "url": "/entrenar", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Rutinas", "url": "/rutinas", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Entrenar", "url": "/train", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Rutinas", "url": "/routines", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

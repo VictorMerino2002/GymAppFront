@@ -21,7 +21,7 @@ export function SessionDetailPage() {
 
   return (
     <div className={styles.page}>
-      <Link to="/entrenar" className={styles.back} onClick={goBack}>
+      <Link to="/train" className={styles.back} onClick={goBack}>
         <ChevronLeft aria-hidden="true" />
         {text.back}
       </Link>

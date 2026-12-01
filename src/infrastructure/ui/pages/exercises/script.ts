@@ -134,7 +134,7 @@ export function useExercisesPage() {
     const equipment = exercise.equipment[0]
     return {
       id: exercise.id,
-      to: `/ejercicios/${exercise.id}`,
+      to: `/exercises/${exercise.id}`,
       linkState: { backTo },
       name: capitalize(exercise.name),
       category: t(`categories.${exercise.category}`),

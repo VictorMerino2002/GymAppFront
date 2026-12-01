@@ -12,7 +12,7 @@ export function RoutineDetailPage() {
 
   return (
     <div className={styles.page}>
-      <Link to="/rutinas" className={styles.back}>
+      <Link to="/routines" className={styles.back}>
         <ChevronLeft aria-hidden="true" />
         {text.back}
       </Link>

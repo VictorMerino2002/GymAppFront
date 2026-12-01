@@ -44,7 +44,7 @@ export function useRecordsTable({ records }: RecordsTableProps) {
 
   const rows = entries.map(([exerciseId, record]) => ({
     id: exerciseId,
-    to: `/ejercicios/${exerciseId}`,
+    to: `/exercises/${exerciseId}`,
     name: capitalize(
       record.exercise_name ??
         fallbackNames.get(exerciseId) ??

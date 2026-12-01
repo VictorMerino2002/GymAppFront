@@ -65,7 +65,7 @@ export function useRoutineDetailPage() {
     return {
       id: `${index}-${ref.session_id}`,
       isNext: index === nextPosition,
-      to: `/sesiones/${ref.session_id}`,
+      to: `/sessions/${ref.session_id}`,
       isLinkable: !isUnavailable,
       nextLabel: t("routine.follow.next"),
       name,
@@ -82,7 +82,7 @@ export function useRoutineDetailPage() {
             ? t("routine.sessionLoadError")
             : t("routine.sessionLoading"),
       canStart: session !== undefined && session.exercises.length > 0,
-      startTo: `/entrenar/${ref.session_id}`,
+      startTo: `/train/${ref.session_id}`,
       startLabel: t("routine.start"),
       startAriaLabel: t("routine.startSession", { name }),
       favorite: {
@@ -114,7 +114,7 @@ export function useRoutineDetailPage() {
         progressLabel: t("routine.follow.progressLabel"),
         start: next
           ? {
-              to: `/entrenar/${next.session_id}`,
+              to: `/train/${next.session_id}`,
               label: t("routine.follow.startNext", { name: next.name }),
             }
           : null,
@@ -176,13 +176,13 @@ export function useRoutineDetailPage() {
               { count: routine.sessions.length }
             ),
           }),
-          url: `${window.location.origin}/rutinas/${routine.id}`,
+          url: `${window.location.origin}/routines/${routine.id}`,
         },
         follow: followPanel(routine.id),
         edit:
           profile && canManageRoutine(routine, profile.id, profile.role)
             ? {
-                to: `/rutinas/${routine.id}/editar`,
+                to: `/routines/${routine.id}/edit`,
                 label: t("routine.edit"),
                 ariaLabel: t("routine.editRoutine", { name: routine.title }),
               }
