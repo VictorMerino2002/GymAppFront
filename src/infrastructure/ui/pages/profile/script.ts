@@ -10,6 +10,7 @@ import {
 import { dependencies } from "@/infrastructure/bootstrap/dependencies"
 import { avatarFor } from "@/infrastructure/ui/components/avatar/script"
 import { queryKeys } from "@/infrastructure/ui/hooks/query-keys"
+import { useInstallPrompt } from "@/infrastructure/ui/hooks/use-install-prompt"
 import { useProfile } from "@/infrastructure/ui/hooks/use-profile"
 import { formatNumber, pluralForm } from "@/infrastructure/ui/lib/format"
 import { describeLastWorkoutDay } from "@/infrastructure/ui/lib/last-workout"
@@ -21,6 +22,7 @@ export function useProfilePage() {
   const [isEditingName, setIsEditingName] = useState(false)
   const [pictureError, setPictureError] = useState<PictureError | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
+  const installPrompt = useInstallPrompt()
 
   const storeProfile = (updated: Profile) => {
     queryClient.setQueryData(queryKeys.profile, updated)
@@ -136,6 +138,8 @@ export function useProfilePage() {
     statsLabel: t("profile.stats.label"),
     recordsTitle: t("profile.records.title"),
     preferences: t("profile.preferences"),
+    install: t("profile.install"),
+    installHint: t("profile.installHint"),
     theme: t("profile.theme"),
     language: t("profile.language"),
     account: t("profile.account"),
@@ -162,6 +166,8 @@ export function useProfilePage() {
     pictureMessage,
     statItems,
     records: profile?.personal_records ?? {},
+    canInstall: installPrompt.available,
+    install: installPrompt.install,
     isLoggingOut: logoutMutation.isPending,
     logout: () => logoutMutation.mutate(),
   }

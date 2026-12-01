@@ -1,4 +1,4 @@
-import { Check, Dumbbell, Minus, Plus, X } from "lucide-react"
+import { BellRing, Check, Dumbbell, Minus, Plus, X } from "lucide-react"
 import { Link } from "react-router"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useWorkoutPage } from "./script"
@@ -9,6 +9,8 @@ export function WorkoutPage() {
     text,
     view,
     phase,
+    canAskReminder,
+    enableReminder,
     isPending,
     isError,
     canRetry,
@@ -315,6 +317,16 @@ export function WorkoutPage() {
                 {text.skipRest}
               </button>
             </div>
+            {canAskReminder && (
+              <button
+                type="button"
+                className={styles.reminderButton}
+                onClick={enableReminder}
+              >
+                <BellRing aria-hidden="true" />
+                {text.enableReminder}
+              </button>
+            )}
             {view.rest.next && (
               <div className={styles.next}>
                 <span className={styles.nextIcon}>

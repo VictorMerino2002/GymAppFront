@@ -189,6 +189,8 @@ export const en: Translation = {
       success: "Password updated.",
     },
     preferences: "Preferences",
+    install: "Install the app",
+    installHint: "Open it from your home screen like any other app.",
     account: "Account",
     deleteAccount: {
       start: "Delete account",
@@ -403,6 +405,12 @@ export const en: Translation = {
     restMinusLabel: "Remove {{step}} seconds of rest",
     restPlusLabel: "Add {{step}} seconds of rest",
     skipRest: "Skip rest",
+    notification: {
+      title: "Rest is over",
+      next: "Up next: {{name}} · {{detail}}",
+      finish: "Last set done. Finish the session.",
+      enable: "Notify me when rest ends",
+    },
     nextExercise: "Next exercise",
     nextSet: "Next set",
     nextDetail: "Set {{set}} of {{sets}} · {{reps}} reps",

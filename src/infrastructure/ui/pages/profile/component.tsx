@@ -1,4 +1,4 @@
-import { Camera, LogOut, Pencil, Trophy } from "lucide-react"
+import { Camera, Download, LogOut, Pencil, Trophy } from "lucide-react"
 import { Avatar } from "@/infrastructure/ui/components/avatar/component"
 import { DeleteAccountForm } from "@/infrastructure/ui/components/delete-account-form/component"
 import { LanguageSwitcher } from "@/infrastructure/ui/components/language-switcher/component"
@@ -29,6 +29,8 @@ export function ProfilePage() {
     pictureMessage,
     statItems,
     records,
+    canInstall,
+    install,
     isLoggingOut,
     logout,
   } = useProfilePage()
@@ -178,6 +180,21 @@ export function ProfilePage() {
                 <h2 id="preferences-title" className={styles.cardTitle}>
                   {text.preferences}
                 </h2>
+                {canInstall && (
+                  <div className={styles.preference}>
+                    <Button
+                      variant="outline"
+                      className={styles.install}
+                      onClick={install}
+                    >
+                      <Download aria-hidden="true" />
+                      {text.install}
+                    </Button>
+                    <span className={styles.preferenceLabel}>
+                      {text.installHint}
+                    </span>
+                  </div>
+                )}
                 <div className={styles.preference}>
                   <span className={styles.preferenceLabel}>{text.theme}</span>
                   <ThemeSwitcher />

@@ -23,6 +23,7 @@ import { dependencies } from "@/infrastructure/bootstrap/dependencies"
 import { ApiError } from "@/infrastructure/http/api_error"
 import { queryKeys } from "@/infrastructure/ui/hooks/query-keys"
 import { useProfile } from "@/infrastructure/ui/hooks/use-profile"
+import { useRestReminder } from "@/infrastructure/ui/hooks/use-rest-reminder"
 import {
   capitalize,
   formatDecimal,
@@ -391,6 +392,7 @@ export function useWorkoutPage() {
     restMinusLabel: t("workout.restMinusLabel", { step: REST_STEP_SECS }),
     restPlusLabel: t("workout.restPlusLabel", { step: REST_STEP_SECS }),
     skipRest: t("workout.skipRest"),
+    enableReminder: t("workout.notification.enable"),
     finishing: t("workout.finishing"),
     completeError: t("workout.completeError"),
     completeRetry: t("workout.completeRetry"),
@@ -399,10 +401,25 @@ export function useWorkoutPage() {
     another: t("workout.another"),
   }
 
+  const reminderNext = view?.rest.next
+  const reminder = useRestReminder({
+    endsAt: phase === "rest" ? restEndsAt : null,
+    title: t("workout.notification.title"),
+    body: reminderNext
+      ? t("workout.notification.next", {
+          name: reminderNext.name,
+          detail: reminderNext.detail,
+        })
+      : t("workout.notification.finish"),
+    url: `/entrenar/${sessionId}`,
+  })
+
   return {
     text,
     view,
     phase,
+    canAskReminder: reminder.canAsk,
+    enableReminder: reminder.enable,
     isPending: sessionQuery.isPending,
     isError: sessionQuery.isError,
     canRetry: !isNotFound,

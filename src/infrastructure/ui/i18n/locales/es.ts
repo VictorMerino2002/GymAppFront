@@ -187,6 +187,8 @@ export const es = {
       success: "Contraseña actualizada.",
     },
     preferences: "Preferencias",
+    install: "Instalar la app",
+    installHint: "Ábrela desde tu pantalla de inicio, como cualquier otra app.",
     account: "Cuenta",
     deleteAccount: {
       start: "Eliminar cuenta",
@@ -402,6 +404,12 @@ export const es = {
     restMinusLabel: "Quitar {{step}} segundos de descanso",
     restPlusLabel: "Añadir {{step}} segundos de descanso",
     skipRest: "Saltar descanso",
+    notification: {
+      title: "Descanso terminado",
+      next: "A por ello: {{name}} · {{detail}}",
+      finish: "Última serie hecha. Termina la sesión.",
+      enable: "Avisarme al terminar el descanso",
+    },
     nextExercise: "Siguiente ejercicio",
     nextSet: "Siguiente serie",
     nextDetail: "Serie {{set}} de {{sets}} · {{reps}} reps",

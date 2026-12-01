@@ -40,6 +40,7 @@ import { GetProfileUseCase } from "@/application/use_cases/me/get_profile_use_ca
 import { RemoveProfilePictureUseCase } from "@/application/use_cases/me/remove_profile_picture_use_case"
 import { UpdateUsernameUseCase } from "@/application/use_cases/me/update_username_use_case"
 import { HttpActiveRoutineApi } from "@/infrastructure/adapters/http_active_routine_api"
+import { BrowserRestNotifier } from "@/infrastructure/adapters/browser_rest_notifier"
 import { HttpAuthApi } from "@/infrastructure/adapters/http_auth_api"
 import { HttpExerciseApi } from "@/infrastructure/adapters/http_exercise_api"
 import { HttpExerciseHistoryApi } from "@/infrastructure/adapters/http_exercise_history_api"
@@ -67,10 +68,12 @@ const routineApi = new HttpRoutineApi(apiClient)
 const activeRoutineApi = new HttpActiveRoutineApi(apiClient)
 const socialApi = new HttpSocialApi(apiClient)
 const workoutStorage = new LocalWorkoutStorage()
+const restNotifier = new BrowserRestNotifier()
 
 export const dependencies = {
   tokenStorage,
   workoutStorage,
+  restNotifier,
   loginUseCase: new LoginUseCase(authApi, tokenStorage),
   registerUseCase: new RegisterUseCase(authApi, tokenStorage),
   logoutUseCase: new LogoutUseCase(authApi, tokenStorage),
