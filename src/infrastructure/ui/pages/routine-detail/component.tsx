@@ -1,4 +1,4 @@
-import { ChevronLeft, Pencil, Play } from "lucide-react"
+import { CalendarCheck, ChevronLeft, Pencil, Play } from "lucide-react"
 import { Link } from "react-router"
 import { FavoriteButton } from "@/infrastructure/ui/components/favorite-button/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
@@ -65,6 +65,77 @@ export function RoutineDetailPage() {
             )}
           </header>
 
+          {detail.follow.isActive ? (
+            <section
+              aria-labelledby="routine-follow"
+              className={styles.follow}
+              data-active
+            >
+              <div className={styles.followInfo}>
+                <h2 id="routine-follow" className={styles.followTitle}>
+                  {detail.follow.title}
+                </h2>
+                <span className={styles.followDetail}>
+                  {detail.follow.detail}
+                </span>
+              </div>
+              <div
+                role="progressbar"
+                aria-label={detail.follow.progressLabel}
+                aria-valuenow={detail.follow.progress}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                className={styles.followProgress}
+              >
+                <div
+                  className={styles.followProgressFill}
+                  style={{ width: `${detail.follow.progress}%` }}
+                />
+              </div>
+              <div className={styles.followActions}>
+                {detail.follow.start && (
+                  <Link
+                    to={detail.follow.start.to}
+                    className={styles.followStart}
+                  >
+                    <Play aria-hidden="true" />
+                    {detail.follow.start.label}
+                  </Link>
+                )}
+                <Button
+                  variant="ghost"
+                  disabled={detail.follow.isChanging}
+                  className={styles.followStop}
+                  onClick={detail.follow.stop}
+                >
+                  {detail.follow.stopLabel}
+                </Button>
+              </div>
+              {detail.follow.error && (
+                <p role="alert" className={styles.followError}>
+                  {detail.follow.error}
+                </p>
+              )}
+            </section>
+          ) : (
+            <section className={styles.follow}>
+              <p className={styles.followHint}>{detail.follow.hint}</p>
+              <Button
+                disabled={!detail.follow.canFollow || detail.follow.isChanging}
+                className={styles.followButton}
+                onClick={detail.follow.follow}
+              >
+                <CalendarCheck aria-hidden="true" />
+                {detail.follow.followLabel}
+              </Button>
+              {detail.follow.error && (
+                <p role="alert" className={styles.followError}>
+                  {detail.follow.error}
+                </p>
+              )}
+            </section>
+          )}
+
           <section
             aria-labelledby="routine-sessions"
             className={styles.sessions}
@@ -80,9 +151,18 @@ export function RoutineDetailPage() {
             {detail.sessions.length > 0 && (
               <ol className={styles.list}>
                 {detail.sessions.map((session) => (
-                  <li key={session.id} className={styles.session}>
+                  <li
+                    key={session.id}
+                    data-next={session.isNext || undefined}
+                    className={styles.session}
+                  >
                     <div className={styles.sessionTop}>
                       <div className={styles.sessionHeading}>
+                        {session.isNext && (
+                          <span className={styles.nextBadge}>
+                            {session.nextLabel}
+                          </span>
+                        )}
                         <h3 className={styles.sessionName}>{session.name}</h3>
                         {session.count && (
                           <span className={styles.sessionCount}>

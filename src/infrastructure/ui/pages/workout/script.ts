@@ -28,6 +28,7 @@ import {
   formatDecimal,
   formatDuration,
   formatNumber,
+  pluralForm,
 } from "@/infrastructure/ui/lib/format"
 
 const TICK_MS = 250
@@ -337,7 +338,9 @@ export function useWorkoutPage() {
         ? {
             detail: t("workout.completedDetail", {
               name: session.name,
-              sets: workout.setsDone,
+              sets: t(`training.setsCount.${pluralForm(workout.setsDone)}`, {
+                count: workout.setsDone,
+              }),
             }),
             xp: t("workout.xp", { xp: workout.xp }),
             level: t("workout.completedLevel", {

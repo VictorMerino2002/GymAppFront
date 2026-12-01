@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react"
+import { Play, Plus } from "lucide-react"
 import { Link } from "react-router"
 import { RoutineCard } from "@/infrastructure/ui/components/routine-card/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
@@ -9,6 +9,7 @@ export function RoutinesPage() {
   const {
     text,
     tabs,
+    activeBanner,
     cards,
     isPending,
     isError,
@@ -31,6 +32,38 @@ export function RoutinesPage() {
           {text.create}
         </Link>
       </header>
+
+      {activeBanner && (
+        <section aria-labelledby="routines-active" className={styles.active}>
+          <div className={styles.activeInfo}>
+            <span className={styles.activeStatus}>{activeBanner.status}</span>
+            <h2 id="routines-active" className={styles.activeTitle}>
+              <span className="sr-only">{activeBanner.label}: </span>
+              {activeBanner.title}
+            </h2>
+            {activeBanner.next && (
+              <span className={styles.activeNext}>{activeBanner.next}</span>
+            )}
+          </div>
+          <div aria-hidden="true" className={styles.activeProgress}>
+            <div
+              className={styles.activeProgressFill}
+              style={{ width: `${activeBanner.progress}%` }}
+            />
+          </div>
+          <div className={styles.activeActions}>
+            {activeBanner.startTo && (
+              <Link to={activeBanner.startTo} className={styles.activeStart}>
+                <Play aria-hidden="true" />
+                {activeBanner.startLabel}
+              </Link>
+            )}
+            <Link to={activeBanner.viewTo} className={styles.activeView}>
+              {activeBanner.viewLabel}
+            </Link>
+          </div>
+        </section>
+      )}
 
       <div role="tablist" aria-label={text.tabsLabel} className={styles.tabs}>
         {tabs.map((tab) => (

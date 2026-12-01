@@ -6,6 +6,8 @@ import type { Session } from "@/domain/entities/session"
 import { dependencies } from "@/infrastructure/bootstrap/dependencies"
 import { ApiError } from "@/infrastructure/http/api_error"
 import { queryKeys } from "@/infrastructure/ui/hooks/query-keys"
+import { weekProgress } from "@/domain/entities/active_routine"
+import { useActiveRoutine } from "@/infrastructure/ui/hooks/use-active-routine"
 import { useFavorites } from "@/infrastructure/ui/hooks/use-favorites"
 import { useProfile } from "@/infrastructure/ui/hooks/use-profile"
 import { capitalize, pluralForm } from "@/infrastructure/ui/lib/format"
@@ -22,6 +24,7 @@ export function useRoutineDetailPage() {
   const { data: profile } = useProfile()
   const routineFavorites = useFavorites("routines")
   const sessionFavorites = useFavorites("sessions")
+  const activeRoutine = useActiveRoutine()
 
   const routineQuery = useQuery({
     queryKey: queryKeys.routine(routineId),
@@ -29,6 +32,9 @@ export function useRoutineDetailPage() {
   })
 
   const routine = routineQuery.data
+  const active = activeRoutine.active
+  const isActive = routine !== undefined && active?.routine.id === routine.id
+  const nextPosition = isActive ? active.next_position : null
   const refs = routine?.sessions ?? []
 
   const sessionQueries = useQueries({
@@ -57,6 +63,8 @@ export function useRoutineDetailPage() {
 
     return {
       id: `${index}-${ref.session_id}`,
+      isNext: index === nextPosition,
+      nextLabel: t("routine.follow.next"),
       name,
       count: session
         ? t(`routine.exercises.${pluralForm(session.exercises.length)}`, {
@@ -80,6 +88,49 @@ export function useRoutineDetailPage() {
         disabled: !sessionFavorites.isReady || isUnavailable,
         toggle: () => sessionFavorites.toggle(ref.session_id),
       },
+    }
+  }
+
+  const followPanel = (routineId: string) => {
+    const error = activeRoutine.changeFailed ? t("routine.follow.error") : null
+    if (isActive && active) {
+      const next = active.next_session
+      return {
+        isActive: true as const,
+        title: active.finished
+          ? t("routine.follow.finished")
+          : t("routine.follow.week", {
+              current: active.current_week,
+              total: active.total_weeks,
+            }),
+        detail: t(
+          `routine.follow.sessionsDone.${pluralForm(active.sessions_completed)}`,
+          { count: active.sessions_completed }
+        ),
+        progress: active.finished ? 100 : weekProgress(active),
+        progressLabel: t("routine.follow.progressLabel"),
+        start: next
+          ? {
+              to: `/entrenar/${next.session_id}`,
+              label: t("routine.follow.startNext", { name: next.name }),
+            }
+          : null,
+        stopLabel: t("routine.follow.stop"),
+        stop: activeRoutine.stop,
+        isChanging: activeRoutine.isChanging,
+        error,
+      }
+    }
+    return {
+      isActive: false as const,
+      followLabel: t("routine.follow.start"),
+      hint: active
+        ? t("routine.follow.replaces", { name: active.routine.title })
+        : t("routine.follow.hint"),
+      follow: () => activeRoutine.start(routineId),
+      canFollow: refs.length > 0 && activeRoutine.isLoaded,
+      isChanging: activeRoutine.isChanging,
+      error,
     }
   }
 
@@ -109,6 +160,7 @@ export function useRoutineDetailPage() {
           toggle: () => routineFavorites.toggle(routine.id),
         },
         sessions: refs.map(toSessionItem),
+        follow: followPanel(routine.id),
         edit:
           profile && canManageRoutine(routine, profile.id, profile.role)
             ? {

@@ -366,7 +366,7 @@ export const es = {
     completeError: "No se pudo guardar la sesión.",
     completeRetry: "Reintentar",
     completedTitle: "¡Sesión completada!",
-    completedDetail: "{{name}} · {{sets}} series",
+    completedDetail: "{{name}} · {{sets}}",
     completedLevel: "Nivel {{level}}",
     streak: "Racha: {{count}} sem",
     home: "Volver al inicio",
@@ -375,6 +375,14 @@ export const es = {
   routines: {
     title: "Rutinas",
     subtitle: "Programas de varias semanas hechos de sesiones",
+    active: {
+      label: "Tu rutina activa",
+      week: "En curso · Semana {{current}} de {{total}}",
+      finished: "Completada",
+      next: "Siguiente: {{name}}",
+      start: "Empezar",
+      view: "Ver rutina",
+    },
     create: "Crear rutina",
     tabsLabel: "Filtrar rutinas",
     tabs: {
@@ -409,6 +417,22 @@ export const es = {
   },
   routine: {
     back: "Rutinas",
+    follow: {
+      start: "Seguir esta rutina",
+      hint: "Síguela para ver qué sesión toca y en qué semana vas.",
+      replaces: "Sustituirá a «{{name}}», que sigues ahora.",
+      week: "Rutina activa · Semana {{current}} de {{total}}",
+      finished: "Rutina completada",
+      sessionsDone: {
+        one: "{{count}} sesión hecha",
+        other: "{{count}} sesiones hechas",
+      },
+      progressLabel: "Semanas completadas",
+      startNext: "Empezar {{name}}",
+      stop: "Dejar de seguir",
+      next: "Siguiente",
+      error: "No se pudo actualizar la rutina activa. Inténtalo de nuevo.",
+    },
     edit: "Editar",
     editRoutine: "Editar {{name}}",
     loading: "Cargando rutina…",

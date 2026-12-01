@@ -367,7 +367,7 @@ export const en: Translation = {
     completeError: "Couldn't save the session.",
     completeRetry: "Retry",
     completedTitle: "Session complete!",
-    completedDetail: "{{name}} · {{sets}} sets",
+    completedDetail: "{{name}} · {{sets}}",
     completedLevel: "Level {{level}}",
     streak: "Streak: {{count}} wk",
     home: "Back home",
@@ -376,6 +376,14 @@ export const en: Translation = {
   routines: {
     title: "Routines",
     subtitle: "Multi-week programs made of sessions",
+    active: {
+      label: "Your active routine",
+      week: "In progress · Week {{current}} of {{total}}",
+      finished: "Completed",
+      next: "Next: {{name}}",
+      start: "Start",
+      view: "View routine",
+    },
     create: "Create routine",
     tabsLabel: "Filter routines",
     tabs: {
@@ -410,6 +418,22 @@ export const en: Translation = {
   },
   routine: {
     back: "Routines",
+    follow: {
+      start: "Follow this routine",
+      hint: "Follow it to see which session is next and which week you're on.",
+      replaces: "It will replace “{{name}}”, which you're following now.",
+      week: "Active routine · Week {{current}} of {{total}}",
+      finished: "Routine completed",
+      sessionsDone: {
+        one: "{{count}} session done",
+        other: "{{count}} sessions done",
+      },
+      progressLabel: "Weeks completed",
+      startNext: "Start {{name}}",
+      stop: "Stop following",
+      next: "Next",
+      error: "Couldn't update the active routine. Please try again.",
+    },
     edit: "Edit",
     editRoutine: "Edit {{name}}",
     loading: "Loading routine…",

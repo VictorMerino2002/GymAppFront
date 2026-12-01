@@ -23,6 +23,7 @@ export type SessionCompletion = {
   xp: number
   level: number
   sessions_done: number
+  routine_advanced?: boolean
 }
 
 export function totalSets(session: Session): number {

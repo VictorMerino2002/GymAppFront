@@ -5,6 +5,8 @@ import type { Routine } from "@/domain/entities/routine"
 import { dependencies } from "@/infrastructure/bootstrap/dependencies"
 import type { RoutineCardData } from "@/infrastructure/ui/components/routine-card/script"
 import { queryKeys } from "@/infrastructure/ui/hooks/query-keys"
+import { weekProgress } from "@/domain/entities/active_routine"
+import { useActiveRoutine } from "@/infrastructure/ui/hooks/use-active-routine"
 import { useFavorites } from "@/infrastructure/ui/hooks/use-favorites"
 import { useProfile } from "@/infrastructure/ui/hooks/use-profile"
 import { pluralForm } from "@/infrastructure/ui/lib/format"
@@ -33,6 +35,7 @@ export function useRoutinesPage() {
   const { t } = useTranslation()
   const { data: profile } = useProfile()
   const favorites = useFavorites("routines")
+  const { active } = useActiveRoutine()
   const [scope, setScope] = useState<Scope>("explore")
 
   const authorId = profile?.id
@@ -88,6 +91,29 @@ export function useRoutinesPage() {
     .flatMap((page) => page.items)
     .map(toCard)
 
+  const activeBanner = active
+    ? {
+        label: t("routines.active.label"),
+        title: active.routine.title,
+        status: active.finished
+          ? t("routines.active.finished")
+          : t("routines.active.week", {
+              current: active.current_week,
+              total: active.total_weeks,
+            }),
+        progress: active.finished ? 100 : weekProgress(active),
+        next: active.next_session
+          ? t("routines.active.next", { name: active.next_session.name })
+          : null,
+        startTo: active.next_session
+          ? `/entrenar/${active.next_session.session_id}`
+          : null,
+        startLabel: t("routines.active.start"),
+        viewTo: `/rutinas/${active.routine.id}`,
+        viewLabel: t("routines.active.view"),
+      }
+    : null
+
   const loadMore = () => {
     void query.fetchNextPage()
   }
@@ -111,6 +137,7 @@ export function useRoutinesPage() {
   return {
     text,
     tabs,
+    activeBanner,
     cards,
     isPending: query.isPending,
     isError: query.isError,

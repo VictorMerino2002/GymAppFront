@@ -1,3 +1,6 @@
+import { GetActiveRoutineUseCase } from "@/application/use_cases/active_routine/get_active_routine_use_case"
+import { StartActiveRoutineUseCase } from "@/application/use_cases/active_routine/start_active_routine_use_case"
+import { StopActiveRoutineUseCase } from "@/application/use_cases/active_routine/stop_active_routine_use_case"
 import { LoginUseCase } from "@/application/use_cases/auth/login_use_case"
 import { LogoutUseCase } from "@/application/use_cases/auth/logout_use_case"
 import { RegisterUseCase } from "@/application/use_cases/auth/register_use_case"
@@ -28,6 +31,7 @@ import { DeleteAccountUseCase } from "@/application/use_cases/me/delete_account_
 import { GetProfileUseCase } from "@/application/use_cases/me/get_profile_use_case"
 import { RemoveProfilePictureUseCase } from "@/application/use_cases/me/remove_profile_picture_use_case"
 import { UpdateUsernameUseCase } from "@/application/use_cases/me/update_username_use_case"
+import { HttpActiveRoutineApi } from "@/infrastructure/adapters/http_active_routine_api"
 import { HttpAuthApi } from "@/infrastructure/adapters/http_auth_api"
 import { HttpExerciseApi } from "@/infrastructure/adapters/http_exercise_api"
 import { HttpExerciseHistoryApi } from "@/infrastructure/adapters/http_exercise_history_api"
@@ -51,6 +55,7 @@ const exerciseApi = new HttpExerciseApi(apiClient)
 const exerciseHistoryApi = new HttpExerciseHistoryApi(apiClient)
 const sessionApi = new HttpSessionApi(apiClient)
 const routineApi = new HttpRoutineApi(apiClient)
+const activeRoutineApi = new HttpActiveRoutineApi(apiClient)
 const workoutStorage = new LocalWorkoutStorage()
 
 export const dependencies = {
@@ -98,4 +103,7 @@ export const dependencies = {
   createRoutineUseCase: new CreateRoutineUseCase(routineApi),
   updateRoutineUseCase: new UpdateRoutineUseCase(routineApi),
   deleteRoutineUseCase: new DeleteRoutineUseCase(routineApi),
+  getActiveRoutineUseCase: new GetActiveRoutineUseCase(activeRoutineApi),
+  startActiveRoutineUseCase: new StartActiveRoutineUseCase(activeRoutineApi),
+  stopActiveRoutineUseCase: new StopActiveRoutineUseCase(activeRoutineApi),
 }
