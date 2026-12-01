@@ -1,6 +1,9 @@
 import type { Translation } from "./es"
 
 export const en: Translation = {
+  common: {
+    loading: "Loading…",
+  },
   nav: {
     main: "Main",
     home: "Home",

@@ -5,9 +5,16 @@ import { useAppLayout } from "./script"
 import styles from "./style.module.css"
 
 export function AppLayout() {
-  const { sidebarItems, tabItems, user, text } = useAppLayout()
+  const { sidebarItems, tabItems, user, text, isNavigating } = useAppLayout()
   return (
     <div className={styles.root}>
+      <div
+        role="progressbar"
+        aria-label={text.loading}
+        aria-hidden={!isNavigating}
+        data-active={isNavigating || undefined}
+        className={styles.navProgress}
+      />
       <aside className={styles.sidebar}>
         <Link to="/" className={styles.brand}>
           <span className={styles.logo}>

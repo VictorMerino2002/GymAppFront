@@ -4,6 +4,23 @@
   @apply min-h-svh md:flex;
 }
 
+.navProgress {
+  @apply pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] origin-left scale-x-0 bg-primary opacity-0;
+}
+
+.navProgress[data-active] {
+  @apply animate-[nav-progress_1.2s_ease-out_forwards] opacity-100 motion-reduce:animate-none motion-reduce:scale-x-100;
+}
+
+@keyframes nav-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.85);
+  }
+}
+
 .sidebar {
   @apply sticky top-0 hidden h-svh w-60 shrink-0 flex-col gap-8 border-r bg-card px-4 py-7 md:flex;
 }

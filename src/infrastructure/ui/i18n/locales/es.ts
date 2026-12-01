@@ -1,4 +1,7 @@
 export const es = {
+  common: {
+    loading: "Cargando…",
+  },
   nav: {
     main: "Principal",
     home: "Inicio",

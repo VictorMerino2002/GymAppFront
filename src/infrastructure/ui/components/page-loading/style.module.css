@@ -1,0 +1,9 @@
+@reference "@/infrastructure/ui/index.css";
+
+.root {
+  @apply flex min-h-svh items-center justify-center bg-background;
+}
+
+.logo {
+  @apply flex size-14 animate-pulse items-center justify-center rounded-2xl bg-primary text-primary-foreground motion-reduce:animate-none [&_svg]:size-7;
+}

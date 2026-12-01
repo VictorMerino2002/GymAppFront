@@ -1,5 +1,6 @@
 import { CalendarDays, Dumbbell, House, Play, User, Users } from "lucide-react"
 import { useTranslation } from "react-i18next"
+import { useNavigation } from "react-router"
 import { avatarFor } from "@/infrastructure/ui/components/avatar/script"
 import { useProfile } from "@/infrastructure/ui/hooks/use-profile"
 import { formatNumber } from "@/infrastructure/ui/lib/format"
@@ -47,6 +48,7 @@ const TAB_ITEMS = [
 
 export function useAppLayout() {
   const { t } = useTranslation()
+  const navigation = useNavigation()
   const { data: profile } = useProfile()
 
   const sidebarItems = SIDEBAR_ITEMS.map((item) => ({
@@ -72,8 +74,11 @@ export function useAppLayout() {
 
   const text = {
     navLabel: t("nav.main"),
+    loading: t("common.loading"),
     profileLabel: t("nav.profile"),
   }
 
-  return { sidebarItems, tabItems, user, text }
+  const isNavigating = navigation.state === "loading"
+
+  return { sidebarItems, tabItems, user, text, isNavigating }
 }
