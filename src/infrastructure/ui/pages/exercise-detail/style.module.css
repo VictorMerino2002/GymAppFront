@@ -135,3 +135,15 @@
 .historyValue {
   @apply font-semibold;
 }
+
+.progressHeader {
+  @apply flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1;
+}
+
+.progressMeta {
+  @apply text-sm text-muted-foreground;
+}
+
+.progressEmpty {
+  @apply text-sm text-muted-foreground;
+}

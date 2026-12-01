@@ -178,6 +178,7 @@ export function useHomePage() {
 
   const text = {
     statsLabel: t("home.statsLabel"),
+    progress: t("home.progressLink"),
     progressLabel: t("home.progressSection"),
     loading: t("home.loading"),
     loadError: t("home.loadError"),

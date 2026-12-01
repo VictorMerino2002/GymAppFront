@@ -1,6 +1,7 @@
 import { ChevronLeft, Dumbbell, Trophy } from "lucide-react"
 import { Link } from "react-router"
 import { LogSetForm } from "@/infrastructure/ui/components/log-set-form/component"
+import { ProgressChart } from "@/infrastructure/ui/components/progress-chart/component"
 import { ShareButton } from "@/infrastructure/ui/components/share-button/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useExerciseDetailPage } from "./script"
@@ -10,6 +11,8 @@ export function ExerciseDetailPage() {
   const {
     text,
     exerciseId,
+    progress,
+    progressLoaded,
     shareLink,
     backTo,
     goBack,
@@ -93,6 +96,29 @@ export function ExerciseDetailPage() {
                 </p>
               )}
             </div>
+
+            {progressLoaded && (
+              <section
+                aria-labelledby="exercise-progress"
+                className={styles.section}
+              >
+                <div className={styles.progressHeader}>
+                  <h2 id="exercise-progress" className={styles.sectionTitle}>
+                    {text.progressTitle}
+                  </h2>
+                  {progress && (
+                    <span className={styles.progressMeta}>
+                      {progress.metric} · {progress.change}
+                    </span>
+                  )}
+                </div>
+                {progress ? (
+                  <ProgressChart points={progress.points} />
+                ) : (
+                  <p className={styles.progressEmpty}>{text.progressEmpty}</p>
+                )}
+              </section>
+            )}
 
             {detail.steps.length > 0 && (
               <section

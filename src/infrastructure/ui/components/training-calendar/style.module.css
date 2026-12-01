@@ -1,0 +1,55 @@
+@reference "@/infrastructure/ui/index.css";
+
+.root {
+  @apply flex flex-col gap-3;
+}
+
+.scroller {
+  @apply overflow-x-auto pb-1;
+}
+
+.grid {
+  @apply flex w-max gap-[3px];
+}
+
+.weekdays,
+.column {
+  @apply flex flex-col gap-[3px];
+}
+
+.month {
+  @apply h-4 text-[11px] leading-4 whitespace-nowrap text-muted-foreground;
+}
+
+.weekday {
+  @apply flex h-4 items-center pr-1 text-[11px] text-muted-foreground md:h-[18px];
+}
+
+.cell {
+  @apply block size-4 rounded-[4px] md:size-[18px];
+  background: var(--accent);
+}
+
+.cell[data-level="1"] {
+  background: color-mix(in oklab, var(--primary) 30%, var(--card));
+}
+
+.cell[data-level="2"] {
+  background: color-mix(in oklab, var(--primary) 55%, var(--card));
+}
+
+.cell[data-level="3"] {
+  background: color-mix(in oklab, var(--primary) 78%, var(--card));
+}
+
+.cell[data-level="4"] {
+  background: var(--primary);
+}
+
+.cell[data-future] {
+  background: transparent;
+}
+
+.legend {
+  @apply flex items-center gap-[3px] self-end text-[11px] text-muted-foreground [&>span:first-child]:mr-1 [&>span:last-child]:ml-1;
+}

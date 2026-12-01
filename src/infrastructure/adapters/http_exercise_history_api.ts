@@ -20,6 +20,8 @@ export class HttpExerciseHistoryApi implements ExerciseHistoryApi {
   list(params: ListExerciseHistoryParams): Promise<Page<ExerciseHistory>> {
     const query = queryString({
       exercise_id: params.exerciseId,
+      from: params.from,
+      to: params.to,
       cursor: params.cursor,
       limit: params.limit,
     })

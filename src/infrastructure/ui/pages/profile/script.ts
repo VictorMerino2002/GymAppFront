@@ -136,6 +136,7 @@ export function useProfilePage() {
     removePicture: t("profile.picture.remove"),
     uploading: t("profile.picture.uploading"),
     statsLabel: t("profile.stats.label"),
+    progress: t("progress.exerciseTitle"),
     recordsTitle: t("profile.records.title"),
     preferences: t("profile.preferences"),
     install: t("profile.install"),

@@ -210,6 +210,9 @@ export function useWorkoutPage() {
         void queryClient.invalidateQueries({
           queryKey: ["exercise-history", currentExerciseId],
         })
+        void queryClient.invalidateQueries({
+          queryKey: ["exercise-history", "range"],
+        })
         if (next.phase === "finishing") {
           complete()
         }

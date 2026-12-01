@@ -1,4 +1,4 @@
-import { Flame, Play } from "lucide-react"
+import { Flame, Play, TrendingUp } from "lucide-react"
 import { Link } from "react-router"
 import { FeedList } from "@/infrastructure/ui/components/feed-list/component"
 import { Leaderboard } from "@/infrastructure/ui/components/leaderboard/component"
@@ -126,6 +126,10 @@ export function HomePage() {
           </div>
         ))}
       </section>
+      <Link to="/profile#progress" className={styles.progressLink}>
+        <TrendingUp aria-hidden="true" />
+        {text.progress}
+      </Link>
 
       <div className={styles.columns}>
         {next ? (

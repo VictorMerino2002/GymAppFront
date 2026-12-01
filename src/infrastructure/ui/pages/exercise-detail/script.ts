@@ -1,9 +1,15 @@
 import type { ShareContent } from "@/application/ports/sharer"
 import { useQuery } from "@tanstack/react-query"
+import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import type { MouseEvent } from "react"
 import { useLocation, useNavigate, useParams } from "react-router"
 import type { ExerciseHistory } from "@/domain/entities/exercise_history"
+import {
+  dayKey,
+  exerciseProgress,
+  rangeStart,
+} from "@/domain/entities/progress"
 import type { PersonalRecord } from "@/domain/entities/profile"
 import { dependencies } from "@/infrastructure/bootstrap/dependencies"
 import { ApiError } from "@/infrastructure/http/api_error"
@@ -17,6 +23,7 @@ import {
 } from "@/infrastructure/ui/lib/format"
 
 const HISTORY_SIZE = 5
+const PROGRESS_WEEKS = 26
 
 type BackState = { backTo?: string } | null
 
@@ -33,6 +40,21 @@ export function useExerciseDetailPage() {
     queryKey: queryKeys.exercise(exerciseId),
     queryFn: () => dependencies.getExerciseUseCase.execute(exerciseId),
   })
+
+  const progressFrom = useMemo(() => rangeStart(PROGRESS_WEEKS, new Date()), [])
+  const progressQuery = useQuery({
+    queryKey: queryKeys.historyRange(dayKey(progressFrom), exerciseId),
+    queryFn: () =>
+      dependencies.listHistoryRangeUseCase.execute({
+        from: progressFrom,
+        to: new Date(),
+        exerciseId,
+      }),
+  })
+  const progressPoints = useMemo(
+    () => exerciseProgress(progressQuery.data ?? []),
+    [progressQuery.data]
+  )
 
   const historyQuery = useQuery({
     queryKey: queryKeys.exerciseHistory(exerciseId),
@@ -142,6 +164,8 @@ export function useExerciseDetailPage() {
     loadError: isNotFound ? t("exercise.notFound") : t("exercise.loadError"),
     retry: t("exercise.retry"),
     instructions: t("exercise.instructions"),
+    progressTitle: t("progress.exerciseTitle"),
+    progressEmpty: t("progress.exerciseEmpty"),
     muscles: t("exercise.muscles"),
     primaryMuscles: t("exercise.primaryMuscles"),
     secondaryMuscles: t("exercise.secondaryMuscles"),
@@ -154,9 +178,34 @@ export function useExerciseDetailPage() {
   const shareLink = (content: ShareContent) =>
     dependencies.shareLinkUseCase.execute(content)
 
+  const latestPoint = progressPoints.at(-1)
+  const firstPoint = progressPoints[0]
+  const progress =
+    progressPoints.length > 0 && latestPoint && firstPoint
+      ? {
+          points: progressPoints,
+          metric:
+            latestPoint.metric === "estimated_max"
+              ? t("progress.metricEstimatedMax")
+              : t("progress.metricReps"),
+          change:
+            progressPoints.length > 1
+              ? t("progress.change", {
+                  sign: latestPoint.value >= firstPoint.value ? "+" : "−",
+                  value: formatDecimal(
+                    Math.abs(latestPoint.value - firstPoint.value)
+                  ),
+                  unit: latestPoint.metric === "estimated_max" ? " kg" : "",
+                })
+              : t("progress.singleSession"),
+        }
+      : null
+
   return {
     text,
     exerciseId,
+    progress,
+    progressLoaded: progressQuery.isSuccess,
     shareLink,
     backTo: (location.state as BackState)?.backTo ?? "/exercises",
     goBack: (event: MouseEvent<HTMLAnchorElement>) => {

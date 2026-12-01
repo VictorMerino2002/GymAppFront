@@ -7,6 +7,8 @@ export const queryKeys = {
   exercise: (id: string) => ["exercise", id] as const,
   exerciseHistory: (exerciseId: string) =>
     ["exercise-history", exerciseId] as const,
+  historyRange: (from: string, exerciseId?: string) =>
+    ["exercise-history", "range", from, exerciseId ?? null] as const,
   lastSet: (exerciseId: string) =>
     ["exercise-history", exerciseId, "last"] as const,
   sessions: (scope: string, authorId?: string) =>

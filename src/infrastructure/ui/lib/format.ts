@@ -109,3 +109,35 @@ export function formatLongDate(date: Date = new Date()): string {
   }).format(date)
   return capitalize(text)
 }
+
+export function formatShortDay(isoDay: string): string {
+  return new Intl.DateTimeFormat(currentLocale(), {
+    day: "numeric",
+    month: "short",
+  }).format(parseDay(isoDay))
+}
+
+export function formatWeekday(isoDay: string): string {
+  return capitalize(
+    new Intl.DateTimeFormat(currentLocale(), {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    }).format(parseDay(isoDay))
+  )
+}
+
+export function formatMonth(isoDay: string): string {
+  return new Intl.DateTimeFormat(currentLocale(), { month: "short" }).format(
+    parseDay(isoDay)
+  )
+}
+
+export function niceCeil(value: number): number {
+  if (value <= 0) {
+    return 1
+  }
+  const magnitude = 10 ** Math.floor(Math.log10(value))
+  const step = [1, 2, 2.5, 5, 10].find((factor) => factor * magnitude >= value)
+  return (step ?? 10) * magnitude
+}

@@ -1,3 +1,4 @@
+import { ListHistoryRangeUseCase } from "@/application/use_cases/exercise_history/list_history_range_use_case"
 import { ShareLinkUseCase } from "@/application/use_cases/share/share_link_use_case"
 import { AcceptFriendRequestUseCase } from "@/application/use_cases/social/accept_friend_request_use_case"
 import { GetFeedUseCase } from "@/application/use_cases/social/get_feed_use_case"
@@ -131,4 +132,5 @@ export const dependencies = {
   searchUsersUseCase: new SearchUsersUseCase(socialApi),
   sendFriendRequestUseCase: new SendFriendRequestUseCase(socialApi),
   shareLinkUseCase: new ShareLinkUseCase(sharer),
+  listHistoryRangeUseCase: new ListHistoryRangeUseCase(exerciseHistoryApi),
 }

@@ -6,6 +6,8 @@ import type { Page } from "@/domain/value_objects/page"
 
 export type ListExerciseHistoryParams = {
   exerciseId?: string
+  from?: string
+  to?: string
   cursor?: string
   limit?: number
 }

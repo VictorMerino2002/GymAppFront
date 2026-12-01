@@ -128,6 +128,10 @@
   @apply font-heading text-[22px] font-bold md:text-[26px];
 }
 
+.progressLink {
+  @apply -mt-1 inline-flex min-h-11 items-center gap-2 self-start rounded-xl px-1 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:-mt-2 [&_svg]:size-4;
+}
+
 .columns {
   @apply flex flex-wrap items-start gap-4 md:gap-5;
 }

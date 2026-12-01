@@ -41,6 +41,9 @@ export function useLogSetForm({ exerciseId, lastSet }: LogSetFormProps) {
       void queryClient.invalidateQueries({
         queryKey: queryKeys.exerciseHistory(exerciseId),
       })
+      void queryClient.invalidateQueries({
+        queryKey: ["exercise-history", "range"],
+      })
     },
   })
 

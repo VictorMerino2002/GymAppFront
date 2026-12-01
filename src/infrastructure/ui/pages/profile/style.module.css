@@ -104,6 +104,10 @@
   @apply text-streak;
 }
 
+.progressSection {
+  @apply flex scroll-mt-20 flex-col gap-2 md:scroll-mt-6;
+}
+
 .columns {
   @apply flex flex-wrap items-start gap-4 md:gap-6;
 }

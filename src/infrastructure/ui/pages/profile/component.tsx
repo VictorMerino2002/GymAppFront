@@ -2,6 +2,7 @@ import { Camera, Download, LogOut, Pencil, Trophy } from "lucide-react"
 import { Avatar } from "@/infrastructure/ui/components/avatar/component"
 import { DeleteAccountForm } from "@/infrastructure/ui/components/delete-account-form/component"
 import { LanguageSwitcher } from "@/infrastructure/ui/components/language-switcher/component"
+import { ProgressOverview } from "@/infrastructure/ui/components/progress-overview/component"
 import { RecordsTable } from "@/infrastructure/ui/components/records-table/component"
 import { PasswordForm } from "@/infrastructure/ui/components/password-form/component"
 import { ThemeSwitcher } from "@/infrastructure/ui/components/theme-switcher/component"
@@ -157,6 +158,17 @@ export function ProfilePage() {
                 </span>
               </div>
             ))}
+          </section>
+
+          <section
+            id="progress"
+            aria-labelledby="profile-progress"
+            className={styles.progressSection}
+          >
+            <h2 id="profile-progress" className={styles.sectionTitle}>
+              {text.progress}
+            </h2>
+            <ProgressOverview />
           </section>
 
           <div className={styles.columns}>
