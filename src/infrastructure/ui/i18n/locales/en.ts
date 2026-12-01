@@ -335,6 +335,12 @@ export const en: Translation = {
     newSession: "New session",
     edit: "Edit",
     editSession: "Edit {{name}}",
+    next: {
+      eyebrow: "Your routine · {{routine}}",
+      week: "Week {{current}} of {{total}}",
+      viewSession: "View session",
+      startSession: "Start {{name}}",
+    },
     resumeTitle: "You have a workout in progress",
     resumeDetail: "Exercise {{current}} of {{total}} · Sets done: {{sets}}",
     resume: "Resume",

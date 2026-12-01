@@ -10,6 +10,7 @@ import type { Workout } from "@/domain/entities/workout"
 import { dependencies } from "@/infrastructure/bootstrap/dependencies"
 import type { SessionCardData } from "@/infrastructure/ui/components/session-card/script"
 import { queryKeys } from "@/infrastructure/ui/hooks/query-keys"
+import { useActiveRoutine } from "@/infrastructure/ui/hooks/use-active-routine"
 import { useFavorites } from "@/infrastructure/ui/hooks/use-favorites"
 import { useProfile } from "@/infrastructure/ui/hooks/use-profile"
 import { pluralForm } from "@/infrastructure/ui/lib/format"
@@ -61,6 +62,16 @@ export function useTrainingPage() {
     enabled: scope !== "mine" || authorId !== undefined,
   })
 
+  const { active: activeRoutine } = useActiveRoutine()
+  const nextRef = activeRoutine?.next_session ?? null
+
+  const nextSessionQuery = useQuery({
+    queryKey: queryKeys.session(nextRef?.session_id ?? ""),
+    queryFn: () =>
+      dependencies.getSessionUseCase.execute(nextRef?.session_id ?? ""),
+    enabled: nextRef !== null,
+  })
+
   const activeSessionQuery = useQuery({
     queryKey: queryKeys.session(activeWorkout?.sessionId ?? ""),
     queryFn: () =>
@@ -75,11 +86,8 @@ export function useTrainingPage() {
     select: () => setScope(id),
   }))
 
-  const toCard = (session: Session): SessionCardData => ({
-    id: session.id,
-    name: session.name,
-    to: `/sesiones/${session.id}`,
-    summary: t("training.sessionSummary", {
+  const summarize = (session: Session) =>
+    t("training.sessionSummary", {
       exercises: t(
         `training.exercisesCount.${pluralForm(session.exercises.length)}`,
         { count: session.exercises.length }
@@ -87,7 +95,13 @@ export function useTrainingPage() {
       sets: t(`training.setsCount.${pluralForm(totalSets(session))}`, {
         count: totalSets(session),
       }),
-    }),
+    })
+
+  const toCard = (session: Session): SessionCardData => ({
+    id: session.id,
+    name: session.name,
+    to: `/sesiones/${session.id}`,
+    summary: summarize(session),
     author:
       session.author.user_id === authorId
         ? t("training.byYou")
@@ -135,6 +149,35 @@ export function useTrainingPage() {
         }
       : null
 
+  const nextSession = nextSessionQuery.data
+  const next =
+    activeRoutine && nextRef && activeWorkout?.sessionId !== nextRef.session_id
+      ? {
+          eyebrow: t("training.next.eyebrow", {
+            routine: activeRoutine.routine.title,
+          }),
+          week: activeRoutine.finished
+            ? t("routines.active.finished")
+            : t("training.next.week", {
+                current: activeRoutine.current_week,
+                total: activeRoutine.total_weeks,
+              }),
+          name: nextSession?.name ?? nextRef.name,
+          summary: nextSession ? summarize(nextSession) : null,
+          muscles: (nextSession?.muscles ?? [])
+            .slice(0, MAX_MUSCLES)
+            .map((muscle) => ({ id: muscle, label: t(`muscles.${muscle}`) })),
+          startTo: `/entrenar/${nextRef.session_id}`,
+          startLabel: t("training.start"),
+          startAriaLabel: t("training.next.startSession", {
+            name: nextSession?.name ?? nextRef.name,
+          }),
+          detailTo: `/sesiones/${nextRef.session_id}`,
+          detailLabel: t("training.next.viewSession"),
+          routineTo: `/rutinas/${activeRoutine.routine.id}`,
+        }
+      : null
+
   const discard = () => {
     dependencies.workoutStorage.clear()
     setActiveWorkout(null)
@@ -168,6 +211,7 @@ export function useTrainingPage() {
     tabs,
     cards,
     resume,
+    next,
     discard,
     isPending: query.isPending,
     isError: query.isError,

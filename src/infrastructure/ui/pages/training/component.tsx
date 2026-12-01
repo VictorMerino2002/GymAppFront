@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react"
+import { Play, Plus } from "lucide-react"
 import { Link } from "react-router"
 import { SessionCard } from "@/infrastructure/ui/components/session-card/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
@@ -11,6 +11,7 @@ export function TrainingPage() {
     tabs,
     cards,
     resume,
+    next,
     discard,
     isPending,
     isError,
@@ -54,6 +55,45 @@ export function TrainingPage() {
             >
               {text.discard}
             </Button>
+          </div>
+        </section>
+      )}
+
+      {next && (
+        <section aria-labelledby="training-next" className={styles.next}>
+          <div className={styles.nextInfo}>
+            <Link to={next.routineTo} className={styles.nextEyebrow}>
+              {next.eyebrow}
+            </Link>
+            <h2 id="training-next" className={styles.nextName}>
+              {next.name}
+            </h2>
+            <span className={styles.nextDetail}>
+              {next.week}
+              {next.summary && ` · ${next.summary}`}
+            </span>
+            {next.muscles.length > 0 && (
+              <ul className={styles.nextMuscles}>
+                {next.muscles.map((muscle) => (
+                  <li key={muscle.id} className={styles.nextMuscle}>
+                    {muscle.label}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div className={styles.nextActions}>
+            <Link
+              to={next.startTo}
+              aria-label={next.startAriaLabel}
+              className={styles.nextStart}
+            >
+              <Play aria-hidden="true" />
+              {next.startLabel}
+            </Link>
+            <Link to={next.detailTo} className={styles.nextLink}>
+              {next.detailLabel}
+            </Link>
           </div>
         </section>
       )}

@@ -333,6 +333,12 @@ export const es = {
     newSession: "Nueva sesión",
     edit: "Editar",
     editSession: "Editar {{name}}",
+    next: {
+      eyebrow: "Tu rutina · {{routine}}",
+      week: "Semana {{current}} de {{total}}",
+      viewSession: "Ver sesión",
+      startSession: "Empezar {{name}}",
+    },
     resumeTitle: "Tienes un entreno a medias",
     resumeDetail:
       "Ejercicio {{current}} de {{total}} · Series hechas: {{sets}}",
