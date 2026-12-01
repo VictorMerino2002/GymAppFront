@@ -1,3 +1,4 @@
+import { Search, X } from "lucide-react"
 import { ExerciseCard } from "@/infrastructure/ui/components/exercise-card/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useExercisesPage } from "./script"
@@ -6,6 +7,9 @@ import styles from "./style.module.css"
 export function ExercisesPage() {
   const {
     text,
+    search,
+    onSearchChange,
+    clearSearch,
     categories,
     muscleOptions,
     equipmentOptions,
@@ -33,6 +37,31 @@ export function ExercisesPage() {
       </header>
 
       <section aria-label={text.filtersLabel} className={styles.filters}>
+        <div role="search" className={styles.search}>
+          <Search aria-hidden="true" className={styles.searchIcon} />
+          <label htmlFor="exercises-search" className="sr-only">
+            {text.searchLabel}
+          </label>
+          <input
+            id="exercises-search"
+            type="search"
+            value={search}
+            autoComplete="off"
+            placeholder={text.searchPlaceholder}
+            className={styles.searchInput}
+            onChange={onSearchChange}
+          />
+          {search && (
+            <button
+              type="button"
+              aria-label={text.searchClear}
+              className={styles.searchClear}
+              onClick={clearSearch}
+            >
+              <X aria-hidden="true" />
+            </button>
+          )}
+        </div>
         <div className={styles.selects}>
           <div className={styles.field}>
             <label htmlFor="exercises-muscle" className={styles.label}>

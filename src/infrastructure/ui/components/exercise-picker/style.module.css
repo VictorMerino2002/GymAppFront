@@ -8,6 +8,18 @@
   @apply text-lg font-bold;
 }
 
+.search {
+  @apply relative flex items-center;
+}
+
+.searchIcon {
+  @apply pointer-events-none absolute left-3 size-4 text-muted-foreground;
+}
+
+.searchInput {
+  @apply h-11 w-full rounded-xl border border-input bg-background pr-3 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
 .filters {
   @apply grid grid-cols-2 gap-2;
 }

@@ -20,6 +20,22 @@
   @apply flex flex-col gap-4;
 }
 
+.search {
+  @apply relative flex items-center;
+}
+
+.searchIcon {
+  @apply pointer-events-none absolute left-3.5 size-[18px] text-muted-foreground;
+}
+
+.searchInput {
+  @apply min-h-12 w-full rounded-xl border border-input bg-card pr-11 pl-11 text-base text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden;
+}
+
+.searchClear {
+  @apply absolute right-1 flex size-10 cursor-pointer items-center justify-center rounded-lg text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4;
+}
+
 .selects {
   @apply flex flex-wrap gap-3;
 }

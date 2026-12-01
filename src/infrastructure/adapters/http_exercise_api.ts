@@ -16,6 +16,7 @@ export class HttpExerciseApi implements ExerciseApi {
 
   list(params: ListExercisesParams): Promise<Page<Exercise>> {
     const query = queryString({
+      name: params.name,
       category: params.category,
       muscle: params.muscle,
       equipment: params.equipment,

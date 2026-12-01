@@ -1,4 +1,4 @@
-import { Check, Dumbbell, Plus } from "lucide-react"
+import { Check, Dumbbell, Plus, Search } from "lucide-react"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useExercisePicker, type ExercisePickerProps } from "./script"
 import styles from "./style.module.css"
@@ -6,6 +6,8 @@ import styles from "./style.module.css"
 export function ExercisePicker(props: ExercisePickerProps) {
   const {
     text,
+    search,
+    onSearchChange,
     muscleOptions,
     equipmentOptions,
     selectedMuscle,
@@ -27,6 +29,22 @@ export function ExercisePicker(props: ExercisePickerProps) {
       <h2 id="exercise-picker-title" className={styles.title}>
         {text.title}
       </h2>
+
+      <div className={styles.search}>
+        <Search aria-hidden="true" className={styles.searchIcon} />
+        <label htmlFor="picker-search" className="sr-only">
+          {text.searchLabel}
+        </label>
+        <input
+          id="picker-search"
+          type="search"
+          value={search}
+          autoComplete="off"
+          placeholder={text.searchPlaceholder}
+          className={styles.searchInput}
+          onChange={onSearchChange}
+        />
+      </div>
 
       <div className={styles.filters}>
         <div className={styles.field}>

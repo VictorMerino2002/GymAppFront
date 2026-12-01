@@ -1,5 +1,5 @@
 import { useInfiniteQuery } from "@tanstack/react-query"
-import type { ChangeEvent } from "react"
+import { useEffect, useState, type ChangeEvent } from "react"
 import { useTranslation } from "react-i18next"
 import { useLocation, useSearchParams } from "react-router"
 import type { Exercise, ExerciseFilters } from "@/domain/entities/exercise"
@@ -12,9 +12,11 @@ import { isMuscle, MUSCLES } from "@/domain/value_objects/muscle"
 import { dependencies } from "@/infrastructure/bootstrap/dependencies"
 import type { ExerciseCardData } from "@/infrastructure/ui/components/exercise-card/script"
 import { queryKeys } from "@/infrastructure/ui/hooks/query-keys"
+import { useDebouncedValue } from "@/infrastructure/ui/hooks/use-debounced-value"
 import { capitalize } from "@/infrastructure/ui/lib/format"
 
 const PAGE_SIZE = 24
+const SEARCH_DELAY_MS = 300
 
 type FilterKey = keyof ExerciseFilters
 
@@ -27,11 +29,31 @@ export function useExercisesPage() {
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
 
+  const nameParam = searchParams.get("q") ?? ""
+  const [search, setSearch] = useState(nameParam)
+  const debouncedSearch = useDebouncedValue(search.trim(), SEARCH_DELAY_MS)
+
+  useEffect(() => {
+    setSearchParams(
+      (previous) => {
+        const next = new URLSearchParams(previous)
+        if (debouncedSearch) {
+          next.set("q", debouncedSearch)
+        } else {
+          next.delete("q")
+        }
+        return next
+      },
+      { replace: true }
+    )
+  }, [debouncedSearch, setSearchParams])
+
   const categoryParam = searchParams.get("category")
   const muscleParam = searchParams.get("muscle")
   const equipmentParam = searchParams.get("equipment")
 
   const filters: ExerciseFilters = {
+    name: nameParam || undefined,
     category: isExerciseCategory(categoryParam) ? categoryParam : undefined,
     muscle: isMuscle(muscleParam) ? muscleParam : undefined,
     equipment: isEquipment(equipmentParam) ? equipmentParam : undefined,
@@ -92,7 +114,16 @@ export function useExercisesPage() {
     updateFilter("equipment", event.target.value)
   }
 
+  const onSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
+    setSearch(event.target.value)
+  }
+
+  const clearSearch = () => {
+    setSearch("")
+  }
+
   const clearFilters = () => {
+    setSearch("")
     setSearchParams(new URLSearchParams(), { replace: true })
   }
 
@@ -133,6 +164,9 @@ export function useExercisesPage() {
     title: t("exercises.title"),
     subtitle: t("exercises.subtitle"),
     filtersLabel: t("exercises.filtersLabel"),
+    searchLabel: t("exercises.searchLabel"),
+    searchPlaceholder: t("exercises.searchPlaceholder"),
+    searchClear: t("exercises.searchClear"),
     categoryLabel: t("exercises.categoryLabel"),
     muscleLabel: t("exercises.muscleLabel"),
     allMuscles: t("exercises.allMuscles"),
@@ -141,7 +175,9 @@ export function useExercisesPage() {
     loading: t("exercises.loading"),
     loadError: t("exercises.loadError"),
     retry: t("exercises.retry"),
-    empty: t("exercises.empty"),
+    empty: filters.name
+      ? t("exercises.emptySearch", { name: filters.name })
+      : t("exercises.empty"),
     clearFilters: t("exercises.clearFilters"),
     loadMore: query.isFetchingNextPage
       ? t("exercises.loadingMore")
@@ -150,6 +186,9 @@ export function useExercisesPage() {
 
   return {
     text,
+    search,
+    onSearchChange,
+    clearSearch,
     categories,
     muscleOptions,
     equipmentOptions,

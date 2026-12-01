@@ -6,9 +6,11 @@ import { EQUIPMENT, isEquipment } from "@/domain/value_objects/equipment"
 import { isMuscle, MUSCLES } from "@/domain/value_objects/muscle"
 import { dependencies } from "@/infrastructure/bootstrap/dependencies"
 import { queryKeys } from "@/infrastructure/ui/hooks/query-keys"
+import { useDebouncedValue } from "@/infrastructure/ui/hooks/use-debounced-value"
 import { capitalize } from "@/infrastructure/ui/lib/format"
 
 const PAGE_SIZE = 24
+const SEARCH_DELAY_MS = 300
 
 export type ExercisePickerProps = {
   addedIds: string[]
@@ -22,12 +24,15 @@ function byLabel(a: { label: string }, b: { label: string }) {
 export function useExercisePicker({ addedIds, onPick }: ExercisePickerProps) {
   const { t } = useTranslation()
   const [filters, setFilters] = useState<ExerciseFilters>({})
+  const [search, setSearch] = useState("")
+  const name = useDebouncedValue(search.trim(), SEARCH_DELAY_MS)
+  const query = { ...filters, name: name || undefined }
 
-  const query = useInfiniteQuery({
-    queryKey: queryKeys.exercises(filters),
+  const results = useInfiniteQuery({
+    queryKey: queryKeys.exercises(query),
     queryFn: ({ pageParam }) =>
       dependencies.listExercisesUseCase.execute({
-        ...filters,
+        ...query,
         cursor: pageParam,
         limit: PAGE_SIZE,
       }),
@@ -61,6 +66,10 @@ export function useExercisePicker({ addedIds, onPick }: ExercisePickerProps) {
     }))
   }
 
+  const onSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
+    setSearch(event.target.value)
+  }
+
   const added = new Set(addedIds)
 
   const toItem = (exercise: Exercise) => {
@@ -85,20 +94,22 @@ export function useExercisePicker({ addedIds, onPick }: ExercisePickerProps) {
     }
   }
 
-  const items = (query.data?.pages ?? [])
+  const items = (results.data?.pages ?? [])
     .flatMap((page) => page.items)
     .map(toItem)
 
   const loadMore = () => {
-    void query.fetchNextPage()
+    void results.fetchNextPage()
   }
 
   const retry = () => {
-    void query.refetch()
+    void results.refetch()
   }
 
   const text = {
     title: t("exercisePicker.title"),
+    searchLabel: t("exercises.searchLabel"),
+    searchPlaceholder: t("exercises.searchPlaceholder"),
     muscleLabel: t("exercises.muscleLabel"),
     allMuscles: t("exercises.allMuscles"),
     equipmentLabel: t("exercises.equipmentLabel"),
@@ -107,13 +118,15 @@ export function useExercisePicker({ addedIds, onPick }: ExercisePickerProps) {
     loadError: t("exercises.loadError"),
     retry: t("exercises.retry"),
     empty: t("exercises.empty"),
-    loadMore: query.isFetchingNextPage
+    loadMore: results.isFetchingNextPage
       ? t("exercises.loadingMore")
       : t("exercises.loadMore"),
   }
 
   return {
     text,
+    search,
+    onSearchChange,
     muscleOptions,
     equipmentOptions,
     selectedMuscle: filters.muscle ?? "",
@@ -121,11 +134,11 @@ export function useExercisePicker({ addedIds, onPick }: ExercisePickerProps) {
     onMuscleChange,
     onEquipmentChange,
     items,
-    isPending: query.isPending,
-    isError: query.isError,
-    isEmpty: query.isSuccess && items.length === 0,
-    hasMore: query.hasNextPage,
-    isLoadingMore: query.isFetchingNextPage,
+    isPending: results.isPending,
+    isError: results.isError,
+    isEmpty: results.isSuccess && items.length === 0,
+    hasMore: results.hasNextPage,
+    isLoadingMore: results.isFetchingNextPage,
     loadMore,
     retry,
   }

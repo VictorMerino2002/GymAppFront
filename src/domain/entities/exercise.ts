@@ -16,6 +16,7 @@ export type Exercise = {
 }
 
 export type ExerciseFilters = {
+  name?: string
   category?: ExerciseCategory
   muscle?: Muscle
   equipment?: Equipment
