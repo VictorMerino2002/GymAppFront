@@ -468,6 +468,8 @@ export const es = {
   },
   routine: {
     back: "Rutinas",
+    shareText:
+      "{{title}} · {{level}} · {{weeks}} · {{sessions}}. Entrena conmigo en gym.",
     follow: {
       start: "Seguir esta rutina",
       hint: "Síguela para ver qué sesión toca y en qué semana vas.",
@@ -502,6 +504,12 @@ export const es = {
     sessionUnavailable: "Esta sesión ya no está disponible.",
     start: "Empezar",
     startSession: "Empezar {{name}}",
+  },
+  share: {
+    label: "Compartir",
+    ariaLabel: "Compartir {{name}}",
+    copied: "Enlace copiado",
+    failed: "No se pudo compartir",
   },
   favorites: {
     toggle: "Marcar «{{name}}» como favorita",

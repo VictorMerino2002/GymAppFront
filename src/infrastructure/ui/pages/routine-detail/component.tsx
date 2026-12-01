@@ -1,12 +1,13 @@
 import { CalendarCheck, ChevronLeft, Pencil, Play } from "lucide-react"
 import { Link } from "react-router"
 import { FavoriteButton } from "@/infrastructure/ui/components/favorite-button/component"
+import { ShareButton } from "@/infrastructure/ui/components/share-button/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useRoutineDetailPage } from "./script"
 import styles from "./style.module.css"
 
 export function RoutineDetailPage() {
-  const { text, detail, isPending, isError, canRetry, retry } =
+  const { text, detail, shareRoutine, isPending, isError, canRetry, retry } =
     useRoutineDetailPage()
 
   return (
@@ -41,6 +42,7 @@ export function RoutineDetailPage() {
                 {detail.level.label}
               </span>
               <div className={styles.headerActions}>
+                <ShareButton content={detail.share} share={shareRoutine} />
                 {detail.edit && (
                   <Link
                     to={detail.edit.to}

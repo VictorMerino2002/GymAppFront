@@ -1,3 +1,4 @@
+import type { ShareContent } from "@/application/ports/sharer"
 import { useQueries, useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import { useParams } from "react-router"
@@ -160,6 +161,21 @@ export function useRoutineDetailPage() {
           toggle: () => routineFavorites.toggle(routine.id),
         },
         sessions: refs.map(toSessionItem),
+        share: {
+          title: routine.title,
+          text: t("routine.shareText", {
+            title: routine.title,
+            level: t(`routines.levels.${routine.level}`),
+            weeks: t(`routines.weeks.${pluralForm(routine.duration_weeks)}`, {
+              count: routine.duration_weeks,
+            }),
+            sessions: t(
+              `routines.sessions.${pluralForm(routine.sessions.length)}`,
+              { count: routine.sessions.length }
+            ),
+          }),
+          url: `${window.location.origin}/rutinas/${routine.id}`,
+        },
         follow: followPanel(routine.id),
         edit:
           profile && canManageRoutine(routine, profile.id, profile.role)
@@ -187,9 +203,13 @@ export function useRoutineDetailPage() {
     emptySessions: t("routine.emptySessions"),
   }
 
+  const shareRoutine = (content: ShareContent) =>
+    dependencies.shareRoutineUseCase.execute(content)
+
   return {
     text,
     detail,
+    shareRoutine,
     isPending: routineQuery.isPending,
     isError: routineQuery.isError,
     canRetry: !isNotFound,

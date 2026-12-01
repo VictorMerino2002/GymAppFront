@@ -469,6 +469,8 @@ export const en: Translation = {
   },
   routine: {
     back: "Routines",
+    shareText:
+      "{{title}} · {{level}} · {{weeks}} · {{sessions}}. Train with me on gym.",
     follow: {
       start: "Follow this routine",
       hint: "Follow it to see which session is next and which week you're on.",
@@ -503,6 +505,12 @@ export const en: Translation = {
     sessionUnavailable: "This session is no longer available.",
     start: "Start",
     startSession: "Start {{name}}",
+  },
+  share: {
+    label: "Share",
+    ariaLabel: "Share {{name}}",
+    copied: "Link copied",
+    failed: "Couldn't share",
   },
   favorites: {
     toggle: "Mark “{{name}}” as favorite",

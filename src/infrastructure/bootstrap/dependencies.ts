@@ -1,3 +1,4 @@
+import { ShareRoutineUseCase } from "@/application/use_cases/routines/share_routine_use_case"
 import { AcceptFriendRequestUseCase } from "@/application/use_cases/social/accept_friend_request_use_case"
 import { GetFeedUseCase } from "@/application/use_cases/social/get_feed_use_case"
 import { GetLeaderboardUseCase } from "@/application/use_cases/social/get_leaderboard_use_case"
@@ -40,6 +41,7 @@ import { GetProfileUseCase } from "@/application/use_cases/me/get_profile_use_ca
 import { RemoveProfilePictureUseCase } from "@/application/use_cases/me/remove_profile_picture_use_case"
 import { UpdateUsernameUseCase } from "@/application/use_cases/me/update_username_use_case"
 import { HttpActiveRoutineApi } from "@/infrastructure/adapters/http_active_routine_api"
+import { BrowserSharer } from "@/infrastructure/adapters/browser_sharer"
 import { BrowserRestNotifier } from "@/infrastructure/adapters/browser_rest_notifier"
 import { HttpAuthApi } from "@/infrastructure/adapters/http_auth_api"
 import { HttpExerciseApi } from "@/infrastructure/adapters/http_exercise_api"
@@ -69,6 +71,7 @@ const activeRoutineApi = new HttpActiveRoutineApi(apiClient)
 const socialApi = new HttpSocialApi(apiClient)
 const workoutStorage = new LocalWorkoutStorage()
 const restNotifier = new BrowserRestNotifier()
+const sharer = new BrowserSharer()
 
 export const dependencies = {
   tokenStorage,
@@ -127,4 +130,5 @@ export const dependencies = {
   removeFriendshipUseCase: new RemoveFriendshipUseCase(socialApi),
   searchUsersUseCase: new SearchUsersUseCase(socialApi),
   sendFriendRequestUseCase: new SendFriendRequestUseCase(socialApi),
+  shareRoutineUseCase: new ShareRoutineUseCase(sharer),
 }

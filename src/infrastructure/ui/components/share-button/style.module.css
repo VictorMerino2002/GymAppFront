@@ -1,0 +1,21 @@
+@reference "@/infrastructure/ui/index.css";
+
+.root {
+  @apply relative inline-flex;
+}
+
+.button {
+  @apply inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4;
+}
+
+.label {
+  @apply max-sm:sr-only;
+}
+
+.feedback {
+  @apply pointer-events-none absolute top-full right-0 z-10 mt-1 rounded-lg bg-popover px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-primary shadow-md empty:hidden;
+}
+
+.feedback[data-failed] {
+  @apply text-destructive;
+}
