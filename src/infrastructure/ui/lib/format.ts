@@ -100,3 +100,12 @@ export function formatRelativeTime(
   }
   return format.format(0, "minute")
 }
+
+export function formatLongDate(date: Date = new Date()): string {
+  const text = new Intl.DateTimeFormat(currentLocale(), {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  }).format(date)
+  return capitalize(text)
+}

@@ -45,3 +45,26 @@ export function levelProgress(stats: ProfileStats): number {
   const progress = ((stats.xp - stats.current_level_xp) / span) * 100
   return Math.min(100, Math.max(0, Math.round(progress)))
 }
+
+export const XP_RULES = {
+  perSet: 10,
+  perRecord: 25,
+  perSession: 50,
+} as const
+
+const XP_PER_STREAK_WEEK = 5
+const MAX_STREAK_BONUS = 50
+
+export function streakBonus(streakWeeks: number): number {
+  if (streakWeeks <= 1) {
+    return 0
+  }
+  return Math.min(XP_PER_STREAK_WEEK * (streakWeeks - 1), MAX_STREAK_BONUS)
+}
+
+export function dailyXpProgress(stats: ProfileStats): number {
+  if (stats.daily_xp_cap <= 0) {
+    return 0
+  }
+  return Math.min(100, Math.round((stats.xp_today / stats.daily_xp_cap) * 100))
+}

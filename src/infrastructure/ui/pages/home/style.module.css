@@ -1,61 +1,197 @@
 @reference "@/infrastructure/ui/index.css";
 
 .page {
-  @apply mx-auto flex max-w-[1160px] flex-col gap-4 p-4 md:gap-6 md:p-10;
-}
-
-.title {
-  @apply text-[28px] font-bold tracking-tight md:text-4xl;
-}
-
-.levelCard {
-  @apply flex flex-col gap-3 rounded-2xl border bg-card p-5 md:p-6;
-}
-
-.level {
-  @apply text-2xl font-bold text-primary;
-}
-
-.progress {
-  @apply h-2 w-full appearance-none overflow-hidden rounded-full border-0 bg-accent;
-}
-
-.progress::-webkit-progress-bar {
-  @apply bg-accent;
-}
-
-.progress::-webkit-progress-value {
-  @apply bg-primary;
-}
-
-.progress::-moz-progress-bar {
-  @apply bg-primary;
-}
-
-.xp {
-  @apply text-sm text-muted-foreground;
-}
-
-.stats {
-  @apply grid grid-cols-3 gap-2 md:gap-4;
-}
-
-.stat {
-  @apply flex flex-col items-center gap-0.5 rounded-2xl border bg-card p-3 md:items-start md:p-5;
-}
-
-.statValue {
-  @apply font-heading text-xl font-bold md:text-3xl;
-}
-
-.statValue[data-highlight] {
-  @apply text-streak;
-}
-
-.statLabel {
-  @apply text-xs text-muted-foreground md:text-sm;
+  @apply mx-auto flex max-w-[1160px] flex-col gap-4 p-4 md:gap-6 md:px-10 md:pt-9 md:pb-14;
 }
 
 .status {
-  @apply flex flex-col items-center gap-4 p-10 text-center text-muted-foreground;
+  @apply flex flex-col items-center gap-4 py-12 text-center text-muted-foreground;
+}
+
+.header {
+  @apply flex flex-wrap items-end justify-between gap-4;
+}
+
+.heading {
+  @apply flex flex-col gap-1;
+}
+
+.date {
+  @apply text-sm text-muted-foreground;
+}
+
+.title {
+  @apply text-[28px] font-bold tracking-tight md:text-[40px];
+}
+
+.start {
+  @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl bg-primary px-6 text-base font-bold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none max-sm:w-full [&_svg]:size-[18px] [&_svg]:fill-current;
+}
+
+.progressRow {
+  @apply grid grid-cols-2 gap-3 md:flex md:flex-wrap md:gap-4;
+}
+
+.levelCard {
+  @apply col-span-2 flex min-w-0 flex-[2_1_440px] flex-col gap-4 rounded-[18px] border bg-card p-5 md:p-6;
+}
+
+.levelTop {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}
+
+.levelMain {
+  @apply flex items-center gap-4;
+}
+
+.levelBadge {
+  @apply flex size-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-primary font-heading leading-none text-primary-foreground;
+}
+
+.levelBadgeLabel {
+  @apply text-[11px] font-semibold tracking-[0.08em];
+}
+
+.levelBadgeValue {
+  @apply text-[28px] font-bold;
+}
+
+.levelText {
+  @apply flex flex-col gap-1;
+}
+
+.levelXp {
+  @apply font-heading text-[26px] font-bold md:text-[28px];
+}
+
+.range {
+  @apply text-sm text-muted-foreground tabular-nums;
+}
+
+.bar {
+  @apply h-3 overflow-hidden rounded-full bg-accent;
+}
+
+.barFill {
+  @apply h-full rounded-full bg-primary;
+}
+
+.rules {
+  @apply flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-muted-foreground;
+}
+
+.card {
+  @apply flex min-w-0 flex-[1_1_240px] flex-col gap-2 rounded-[18px] border bg-card p-4 md:gap-3 md:p-6;
+}
+
+.streakTitle {
+  @apply inline-flex items-center gap-2.5 font-semibold text-streak [&_svg]:size-[22px];
+}
+
+.cardLabel {
+  @apply font-semibold text-secondary-foreground;
+}
+
+.bigValue {
+  @apply font-heading text-2xl font-bold md:text-[34px];
+}
+
+.cap {
+  @apply text-base md:text-lg font-medium text-muted-foreground;
+}
+
+.smallBar {
+  @apply h-2 overflow-hidden rounded-full bg-accent;
+}
+
+.smallBarFill {
+  @apply h-full rounded-full bg-info;
+}
+
+.muted {
+  @apply text-[13px] text-muted-foreground md:text-sm;
+}
+
+.stats {
+  @apply grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4;
+}
+
+.stat {
+  @apply flex min-w-0 flex-col gap-1 rounded-2xl border bg-card px-4 py-3.5 md:px-5 md:py-4;
+}
+
+.statLabel {
+  @apply text-[13px] text-muted-foreground;
+}
+
+.statValue {
+  @apply font-heading text-[22px] font-bold md:text-[26px];
+}
+
+.columns {
+  @apply flex flex-wrap items-start gap-4 md:gap-5;
+}
+
+.next {
+  @apply flex min-w-0 flex-[3_1_420px] flex-col gap-4 rounded-[18px] border bg-card p-5 md:p-6;
+}
+
+.nextHeader {
+  @apply flex flex-wrap items-start justify-between gap-3;
+}
+
+.nextHeading {
+  @apply flex min-w-0 flex-col gap-1.5;
+}
+
+.eyebrow {
+  @apply text-[13px] font-semibold tracking-[0.06em] text-primary uppercase;
+}
+
+.sectionTitle {
+  @apply text-2xl font-bold;
+}
+
+.link {
+  @apply inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
+.exercises {
+  @apply flex flex-col;
+}
+
+.exercise {
+  @apply flex flex-wrap justify-between gap-x-3 gap-y-0.5 border-t py-3.5;
+}
+
+.exerciseName {
+  @apply font-medium;
+}
+
+.muscles {
+  @apply flex flex-wrap gap-2;
+}
+
+.muscle {
+  @apply rounded-full bg-accent px-3 py-1.5 text-[13px] text-secondary-foreground;
+}
+
+.nextStart {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-xl bg-primary px-6 font-bold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none max-sm:self-stretch [&_svg]:size-4 [&_svg]:fill-current;
+}
+
+.side {
+  @apply flex min-w-0 flex-[2_1_300px] flex-col gap-2 rounded-[18px] border bg-card p-5 md:p-6;
+}
+
+.sideHeader {
+  @apply flex items-center justify-between gap-2;
+}
+
+.sideTitle {
+  @apply text-xl font-bold;
+}
+
+.feed {
+  @apply flex flex-col gap-2 rounded-[18px] border bg-card p-5 md:p-6;
 }
