@@ -1,0 +1,41 @@
+@reference "@/infrastructure/ui/index.css";
+
+.card {
+  @apply flex flex-col gap-4 rounded-[18px] border bg-card p-5;
+}
+
+.title {
+  @apply font-sans text-base font-bold;
+}
+
+.form {
+  @apply flex flex-col gap-3.5;
+}
+
+.field {
+  @apply flex flex-col gap-1.5;
+}
+
+.label {
+  @apply text-[13px] text-muted-foreground;
+}
+
+.input {
+  @apply h-11 w-full rounded-xl border border-input bg-background px-3 text-base text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-invalid:border-destructive;
+}
+
+.hint {
+  @apply text-xs text-muted-foreground;
+}
+
+.error {
+  @apply text-sm font-medium text-destructive;
+}
+
+.success {
+  @apply text-sm font-medium text-primary;
+}
+
+.submit {
+  @apply h-11 rounded-xl font-bold;
+}

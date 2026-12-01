@@ -22,7 +22,12 @@ import { ListFavoriteRoutineIdsUseCase } from "@/application/use_cases/routines/
 import { ListFavoriteRoutinesUseCase } from "@/application/use_cases/routines/list_favorite_routines_use_case"
 import { ListRoutinesUseCase } from "@/application/use_cases/routines/list_routines_use_case"
 import { SetRoutineFavoriteUseCase } from "@/application/use_cases/routines/set_routine_favorite_use_case"
+import { ChangePasswordUseCase } from "@/application/use_cases/me/change_password_use_case"
+import { ChangeProfilePictureUseCase } from "@/application/use_cases/me/change_profile_picture_use_case"
+import { DeleteAccountUseCase } from "@/application/use_cases/me/delete_account_use_case"
 import { GetProfileUseCase } from "@/application/use_cases/me/get_profile_use_case"
+import { RemoveProfilePictureUseCase } from "@/application/use_cases/me/remove_profile_picture_use_case"
+import { UpdateUsernameUseCase } from "@/application/use_cases/me/update_username_use_case"
 import { HttpAuthApi } from "@/infrastructure/adapters/http_auth_api"
 import { HttpExerciseApi } from "@/infrastructure/adapters/http_exercise_api"
 import { HttpExerciseHistoryApi } from "@/infrastructure/adapters/http_exercise_history_api"
@@ -30,6 +35,7 @@ import { HttpRoutineApi } from "@/infrastructure/adapters/http_routine_api"
 import { HttpSessionApi } from "@/infrastructure/adapters/http_session_api"
 import { LocalWorkoutStorage } from "@/infrastructure/adapters/local_workout_storage"
 import { HttpProfileApi } from "@/infrastructure/adapters/http_profile_api"
+import { HttpUploadApi } from "@/infrastructure/adapters/http_upload_api"
 import { LocalTokenStorage } from "@/infrastructure/adapters/local_token_storage"
 import { ApiClient } from "@/infrastructure/http/api_client"
 
@@ -40,6 +46,7 @@ const apiClient = new ApiClient(
 )
 const authApi = new HttpAuthApi(apiClient)
 const profileApi = new HttpProfileApi(apiClient)
+const uploadApi = new HttpUploadApi(apiClient)
 const exerciseApi = new HttpExerciseApi(apiClient)
 const exerciseHistoryApi = new HttpExerciseHistoryApi(apiClient)
 const sessionApi = new HttpSessionApi(apiClient)
@@ -53,6 +60,18 @@ export const dependencies = {
   registerUseCase: new RegisterUseCase(authApi, tokenStorage),
   logoutUseCase: new LogoutUseCase(authApi, tokenStorage),
   getProfileUseCase: new GetProfileUseCase(profileApi),
+  updateUsernameUseCase: new UpdateUsernameUseCase(profileApi),
+  changeProfilePictureUseCase: new ChangeProfilePictureUseCase(
+    uploadApi,
+    profileApi
+  ),
+  removeProfilePictureUseCase: new RemoveProfilePictureUseCase(profileApi),
+  changePasswordUseCase: new ChangePasswordUseCase(profileApi, tokenStorage),
+  deleteAccountUseCase: new DeleteAccountUseCase(
+    profileApi,
+    tokenStorage,
+    workoutStorage
+  ),
   listExercisesUseCase: new ListExercisesUseCase(exerciseApi),
   getExerciseUseCase: new GetExerciseUseCase(exerciseApi),
   listExerciseHistoryUseCase: new ListExerciseHistoryUseCase(

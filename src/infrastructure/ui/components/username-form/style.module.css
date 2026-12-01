@@ -1,0 +1,33 @@
+@reference "@/infrastructure/ui/index.css";
+
+.form {
+  @apply flex w-full max-w-sm flex-col gap-2;
+}
+
+.label {
+  @apply text-sm font-semibold;
+}
+
+.input {
+  @apply h-12 w-full rounded-xl border border-input bg-background px-3.5 text-base text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-invalid:border-destructive;
+}
+
+.hint {
+  @apply text-xs text-muted-foreground;
+}
+
+.error {
+  @apply text-sm font-medium text-destructive;
+}
+
+.actions {
+  @apply flex gap-2 pt-1;
+}
+
+.save {
+  @apply h-11 rounded-xl px-5 font-bold;
+}
+
+.cancel {
+  @apply h-11 rounded-xl px-4 font-semibold;
+}

@@ -1,0 +1,9 @@
+@reference "@/infrastructure/ui/index.css";
+
+.root {
+  @apply flex size-full items-center justify-center overflow-hidden rounded-full;
+}
+
+.image {
+  @apply size-full object-cover;
+}

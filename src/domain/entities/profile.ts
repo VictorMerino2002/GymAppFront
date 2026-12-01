@@ -6,11 +6,26 @@ export type ProfileStats = {
   exercises_done: number
   sessions_done: number
   streak_weeks: number
+  last_workout_date: string | null
+  xp_today: number
+  daily_xp_cap: number
 }
 
 export type PersonalRecord = {
   weight_kg: number
   reps: number
+  exercise_name: string | null
+  achieved_at: string | null
+}
+
+export type ProfileChanges = {
+  username?: string
+  picture_url?: string | null
+}
+
+export type PasswordChange = {
+  current_password: string
+  new_password: string
 }
 
 export type Profile = {

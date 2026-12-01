@@ -1,0 +1,37 @@
+@reference "@/infrastructure/ui/index.css";
+
+.start {
+  @apply h-11 justify-start rounded-xl px-3.5 text-sm font-semibold;
+}
+
+.form {
+  @apply flex flex-col gap-2 rounded-xl border border-destructive/40 p-3.5;
+}
+
+.warning {
+  @apply text-sm leading-relaxed text-secondary-foreground;
+}
+
+.label {
+  @apply pt-1 text-[13px] text-muted-foreground;
+}
+
+.input {
+  @apply h-11 w-full rounded-xl border border-input bg-background px-3 text-base text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-invalid:border-destructive;
+}
+
+.error {
+  @apply text-sm font-medium text-destructive;
+}
+
+.actions {
+  @apply flex flex-wrap gap-2 pt-1;
+}
+
+.confirm {
+  @apply h-11 rounded-xl px-4 font-bold;
+}
+
+.cancel {
+  @apply h-11 rounded-xl px-4 font-semibold;
+}

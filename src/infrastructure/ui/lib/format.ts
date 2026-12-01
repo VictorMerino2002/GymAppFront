@@ -58,3 +58,20 @@ export function formatDuration(totalSecs: number): string {
 export function pluralForm(count: number): "one" | "other" {
   return count === 1 ? "one" : "other"
 }
+
+function parseDay(isoDay: string): Date {
+  const [year, month, day] = isoDay.split("-").map(Number)
+  return new Date(year, month - 1, day)
+}
+
+export function formatDay(isoDay: string): string {
+  return dateFormat(currentLocale()).format(parseDay(isoDay))
+}
+
+export function daysSince(isoDay: string, now: Date = new Date()): number {
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  const millisPerDay = 24 * 60 * 60 * 1000
+  return Math.round(
+    (today.getTime() - parseDay(isoDay).getTime()) / millisPerDay
+  )
+}

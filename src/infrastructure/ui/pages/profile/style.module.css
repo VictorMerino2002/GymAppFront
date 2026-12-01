@@ -1,21 +1,181 @@
 @reference "@/infrastructure/ui/index.css";
 
 .page {
-  @apply mx-auto flex max-w-[720px] flex-col gap-4 p-4 md:p-10;
+  @apply mx-auto flex max-w-[1160px] flex-col gap-4 p-4 md:gap-6 md:px-10 md:pt-9 md:pb-14;
 }
 
-.title {
-  @apply text-[26px] font-bold md:text-4xl;
+.status {
+  @apply flex flex-col items-center gap-4 py-12 text-center text-muted-foreground;
+}
+
+.hero {
+  @apply flex flex-wrap items-center gap-5 rounded-[20px] border bg-card p-5 md:gap-6 md:p-7;
+}
+
+.pictureColumn {
+  @apply flex flex-col items-center gap-2;
+}
+
+.picture {
+  @apply relative size-24 shrink-0 rounded-full bg-primary/15 font-heading text-4xl font-bold text-primary md:size-28 md:text-[44px];
+}
+
+.picture[data-busy] {
+  @apply opacity-60;
+}
+
+.pictureButton {
+  @apply absolute -right-0.5 -bottom-0.5 flex size-11 cursor-pointer items-center justify-center rounded-full border-[3px] border-card bg-primary text-primary-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none disabled:cursor-default [&_svg]:size-5;
+}
+
+.fileInput {
+  @apply sr-only;
+}
+
+.pictureStatus {
+  @apply text-xs text-muted-foreground;
+}
+
+.removePicture {
+  @apply min-h-8 cursor-pointer rounded-lg px-2 text-xs font-semibold text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
+.identity {
+  @apply flex min-w-0 flex-[1_1_280px] flex-col gap-3;
+}
+
+.nameRow {
+  @apply flex flex-wrap items-center gap-2.5;
+}
+
+.username {
+  @apply min-w-0 text-[28px] font-bold break-words md:text-[34px];
+}
+
+.role {
+  @apply rounded-full bg-accent px-2.5 py-1 text-xs font-bold tracking-wide text-secondary-foreground uppercase;
+}
+
+.levelRow {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-1.5;
+}
+
+.level {
+  @apply font-bold text-primary;
+}
+
+.progress {
+  @apply h-2.5 max-w-80 min-w-32 flex-1 overflow-hidden rounded-full bg-accent;
+}
+
+.progressFill {
+  @apply h-full rounded-full bg-primary;
+}
+
+.progressText {
+  @apply text-sm text-muted-foreground tabular-nums;
+}
+
+.error {
+  @apply text-sm font-medium text-destructive;
+}
+
+.editButton {
+  @apply h-11 rounded-xl px-4 font-semibold max-sm:w-full;
+}
+
+.stats {
+  @apply grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4;
+}
+
+.stat {
+  @apply flex min-w-0 flex-col gap-1 rounded-2xl border bg-card px-4 py-3.5 md:px-5 md:py-4;
+}
+
+.statLabel {
+  @apply text-[13px] text-muted-foreground;
+}
+
+.statValue {
+  @apply truncate font-heading text-xl font-bold md:text-[26px];
+}
+
+.statValue[data-accent] {
+  @apply text-streak;
+}
+
+.columns {
+  @apply flex flex-wrap items-start gap-4 md:gap-6;
+}
+
+.records {
+  @apply flex min-w-0 flex-[3_1_420px] flex-col gap-3 rounded-[18px] border bg-card p-5 md:p-6;
+}
+
+.recordsHeader {
+  @apply flex items-center gap-2.5;
+}
+
+.trophy {
+  @apply size-5 text-record;
+}
+
+.sectionTitle {
+  @apply text-xl font-bold;
+}
+
+.empty {
+  @apply py-6 text-sm text-muted-foreground;
+}
+
+.tableWrap {
+  @apply overflow-x-auto;
+}
+
+.table {
+  @apply w-full min-w-[420px] border-collapse text-left;
+}
+
+.table th {
+  @apply px-2 py-2.5 text-[13px] font-semibold text-muted-foreground;
+}
+
+.table td {
+  @apply border-t px-2 py-3;
+}
+
+.recordLink {
+  @apply font-semibold text-foreground underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
+.recordWeight {
+  @apply font-bold tabular-nums;
+}
+
+.recordDate {
+  @apply text-sm whitespace-nowrap text-muted-foreground;
+}
+
+.side {
+  @apply flex min-w-0 flex-[2_1_320px] flex-col gap-4;
 }
 
 .card {
-  @apply flex flex-col items-start gap-3 rounded-2xl border bg-card p-5;
+  @apply flex flex-col gap-3.5 rounded-[18px] border bg-card p-5;
 }
 
 .cardTitle {
-  @apply text-base font-bold;
+  @apply font-sans text-base font-bold;
+}
+
+.preference {
+  @apply flex flex-col items-start gap-2;
+}
+
+.preferenceLabel {
+  @apply text-[13px] text-muted-foreground;
 }
 
 .logout {
-  @apply h-13 self-stretch rounded-xl text-base font-semibold md:self-start md:px-5;
+  @apply h-11 justify-start rounded-xl px-3.5 font-semibold;
 }

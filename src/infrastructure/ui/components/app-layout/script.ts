@@ -1,5 +1,6 @@
 import { CalendarDays, Dumbbell, House, Play, User, Users } from "lucide-react"
 import { useTranslation } from "react-i18next"
+import { avatarFor } from "@/infrastructure/ui/components/avatar/script"
 import { useProfile } from "@/infrastructure/ui/hooks/use-profile"
 import { formatNumber } from "@/infrastructure/ui/lib/format"
 
@@ -60,7 +61,7 @@ export function useAppLayout() {
 
   const user = profile
     ? {
-        initial: profile.username.charAt(0).toUpperCase(),
+        avatar: avatarFor(profile),
         username: profile.username,
         summary: t("layout.userSummary", {
           level: profile.stats.level,

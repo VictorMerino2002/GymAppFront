@@ -1,4 +1,5 @@
 import { Dumbbell } from "lucide-react"
+import { Avatar } from "@/infrastructure/ui/components/avatar/component"
 import { Link, NavLink, Outlet, ScrollRestoration } from "react-router"
 import { useAppLayout } from "./script"
 import styles from "./style.module.css"
@@ -29,7 +30,9 @@ export function AppLayout() {
         </nav>
         {user && (
           <Link to="/perfil" className={styles.userCard}>
-            <span className={styles.avatar}>{user.initial}</span>
+            <span className={styles.avatar}>
+              <Avatar data={user.avatar} />
+            </span>
             <span className={styles.userText}>
               <span className={styles.userName}>{user.username}</span>
               <span className={styles.userSummary}>{user.summary}</span>
@@ -50,7 +53,7 @@ export function AppLayout() {
           aria-label={text.profileLabel}
           className={styles.avatar}
         >
-          {user?.initial}
+          {user && <Avatar data={user.avatar} />}
         </Link>
       </header>
 
