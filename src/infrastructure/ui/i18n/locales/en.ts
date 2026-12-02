@@ -212,6 +212,11 @@ export const en: Translation = {
     volt: "Volt",
     light: "Light",
     ocean: "Ocean",
+    forest: "Forest",
+    grape: "Grape",
+    ember: "Ember",
+    sand: "Sand",
+    sakura: "Sakura",
   },
   categories: {
     strength: "Strength",

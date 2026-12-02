@@ -53,7 +53,7 @@
 }
 
 .columns {
-  @apply flex flex-wrap items-start gap-4 md:gap-5;
+  @apply flex flex-wrap items-stretch gap-4 md:gap-5;
 }
 
 .columns > .card {

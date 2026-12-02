@@ -1,7 +1,7 @@
 @reference "@/infrastructure/ui/index.css";
 
 .root {
-  @apply inline-flex gap-1 rounded-xl border bg-card p-1;
+  @apply flex max-w-full flex-wrap gap-1 rounded-xl border bg-card p-1;
 }
 
 .option {

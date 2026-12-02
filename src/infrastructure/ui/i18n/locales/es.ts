@@ -210,6 +210,11 @@ export const es = {
     volt: "Volt",
     light: "Claro",
     ocean: "Océano",
+    forest: "Bosque",
+    grape: "Uva",
+    ember: "Brasa",
+    sand: "Arena",
+    sakura: "Sakura",
   },
   categories: {
     strength: "Fuerza",

@@ -1,6 +1,15 @@
 import { createContext, use, useEffect, useMemo, useState } from "react"
 
-export const THEMES = ["volt", "light", "ocean"] as const
+export const THEMES = [
+  "volt",
+  "ocean",
+  "forest",
+  "grape",
+  "ember",
+  "light",
+  "sand",
+  "sakura",
+] as const
 
 export type ThemeId = (typeof THEMES)[number]
 
