@@ -130,6 +130,7 @@ export const es = {
   },
   profile: {
     theme: "Tema",
+    radius: "Bordes",
     language: "Idioma",
     logout: "Cerrar sesión",
     loading: "Cargando perfil…",
@@ -215,6 +216,12 @@ export const es = {
     ember: "Brasa",
     sand: "Arena",
     sakura: "Sakura",
+  },
+  radii: {
+    theme: "Del tema",
+    sharp: "Rectos",
+    soft: "Suaves",
+    round: "Redondos",
   },
   categories: {
     strength: "Fuerza",

@@ -1,15 +1,15 @@
 @reference "@/infrastructure/ui/index.css";
 
 .page {
-  @apply mx-auto flex max-w-[1160px] flex-col gap-4 p-4 md:gap-6 md:px-10 md:pt-9 md:pb-14;
+  @apply page stagger;
 }
 
 .status {
-  @apply flex flex-col items-center gap-4 py-12 text-center text-muted-foreground;
+  @apply status-block;
 }
 
 .hero {
-  @apply flex flex-wrap items-center gap-5 rounded-[20px] border bg-card p-5 md:gap-6 md:p-7;
+  @apply surface-accent flex flex-wrap items-center gap-5 p-5 md:gap-7 md:p-8;
 }
 
 .pictureColumn {
@@ -17,15 +17,15 @@
 }
 
 .picture {
-  @apply relative size-24 shrink-0 rounded-full bg-primary/15 font-heading text-4xl font-bold text-primary md:size-28 md:text-[44px];
+  @apply relative size-24 shrink-0 animate-pop rounded-full bg-primary/15 font-heading text-4xl font-bold text-primary ring-4 ring-primary/20 ring-offset-4 ring-offset-card transition-opacity md:size-28 md:text-[44px];
 }
 
 .picture[data-busy] {
-  @apply opacity-60;
+  @apply animate-pulse opacity-60;
 }
 
 .pictureButton {
-  @apply absolute -right-0.5 -bottom-0.5 flex size-11 cursor-pointer items-center justify-center rounded-full border-[3px] border-card bg-primary text-primary-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none disabled:cursor-default [&_svg]:size-5;
+  @apply press gradient-primary absolute -right-1 -bottom-1 flex size-11 cursor-pointer items-center justify-center rounded-full border-[3px] border-card text-primary-foreground hover:brightness-105 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none disabled:cursor-default [&_svg]:size-5;
 }
 
 .fileInput {
@@ -33,11 +33,11 @@
 }
 
 .pictureStatus {
-  @apply text-xs text-muted-foreground;
+  @apply animate-fade-in text-xs text-muted-foreground;
 }
 
 .removePicture {
-  @apply min-h-8 cursor-pointer rounded-lg px-2 text-xs font-semibold text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+  @apply btn-ghost min-h-8 rounded-lg px-2 text-xs text-muted-foreground;
 }
 
 .identity {
@@ -49,11 +49,11 @@
 }
 
 .username {
-  @apply min-w-0 text-[28px] font-bold break-words md:text-[34px];
+  @apply min-w-0 font-heading text-[28px] font-bold tracking-[-0.025em] break-words md:text-[36px];
 }
 
 .role {
-  @apply rounded-full bg-accent px-2.5 py-1 text-xs font-bold tracking-wide text-secondary-foreground uppercase;
+  @apply pill tracking-wide uppercase;
 }
 
 .levelRow {
@@ -65,11 +65,11 @@
 }
 
 .progress {
-  @apply h-2.5 max-w-80 min-w-32 flex-1 overflow-hidden rounded-full bg-accent;
+  @apply progress-track h-2.5 max-w-80 min-w-32 flex-1;
 }
 
 .progressFill {
-  @apply h-full rounded-full bg-primary;
+  @apply progress-fill;
 }
 
 .progressText {
@@ -77,7 +77,7 @@
 }
 
 .error {
-  @apply text-sm font-medium text-destructive;
+  @apply animate-enter text-sm font-medium text-destructive;
 }
 
 .editButton {
@@ -85,19 +85,19 @@
 }
 
 .stats {
-  @apply grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4;
+  @apply stagger grid grid-cols-2 gap-3 lg:grid-cols-4 md:gap-4;
 }
 
 .stat {
-  @apply flex min-w-0 flex-col gap-1 rounded-2xl border bg-card px-4 py-3.5 md:px-5 md:py-4;
+  @apply stat-card;
 }
 
 .statLabel {
-  @apply text-[13px] text-muted-foreground;
+  @apply stat-label;
 }
 
 .statValue {
-  @apply truncate font-heading text-xl font-bold md:text-[26px];
+  @apply stat-value;
 }
 
 .statValue[data-accent] {
@@ -113,7 +113,7 @@
 }
 
 .records {
-  @apply flex min-w-0 flex-[3_1_420px] flex-col gap-3 rounded-[18px] border bg-card p-5 md:p-6;
+  @apply surface flex min-w-0 flex-[3_1_420px] flex-col gap-3 p-5 md:p-6;
 }
 
 .recordsHeader {
@@ -125,23 +125,15 @@
 }
 
 .sectionTitle {
-  @apply text-xl font-bold;
+  @apply section-title;
 }
 
-
-
-
-
-
-
-
-
 .side {
-  @apply flex min-w-0 flex-[2_1_320px] flex-col gap-4;
+  @apply stagger flex min-w-0 flex-[2_1_320px] flex-col gap-4;
 }
 
 .card {
-  @apply flex flex-col gap-3.5 rounded-[18px] border bg-card p-5;
+  @apply surface flex flex-col gap-4 p-5;
 }
 
 .cardTitle {
@@ -153,7 +145,7 @@
 }
 
 .preferenceLabel {
-  @apply text-[13px] text-muted-foreground;
+  @apply text-[13px] font-medium text-muted-foreground;
 }
 
 .logout {

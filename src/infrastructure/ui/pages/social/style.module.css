@@ -1,7 +1,7 @@
 @reference "@/infrastructure/ui/index.css";
 
 .page {
-  @apply mx-auto flex max-w-[1160px] flex-col gap-4 p-4 md:gap-6 md:px-10 md:pt-9 md:pb-14;
+  @apply page stagger;
 }
 
 .header {
@@ -9,7 +9,7 @@
 }
 
 .title {
-  @apply text-[28px] font-bold tracking-tight md:text-4xl;
+  @apply page-title;
 }
 
 .search {
@@ -17,15 +17,19 @@
 }
 
 .searchIcon {
-  @apply pointer-events-none absolute left-3.5 size-[18px] text-muted-foreground;
+  @apply pointer-events-none absolute left-4 size-[18px] text-muted-foreground transition-colors;
+}
+
+.search:focus-within .searchIcon {
+  @apply text-primary;
 }
 
 .searchInput {
-  @apply h-12 w-full rounded-xl border border-input bg-card pr-11 pl-11 text-base text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden;
+  @apply field bg-card pr-11 pl-11 [&::-webkit-search-cancel-button]:hidden;
 }
 
 .searchClear {
-  @apply absolute right-1 flex size-10 cursor-pointer items-center justify-center rounded-lg text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4;
+  @apply btn-icon absolute right-1 size-10 animate-pop [&_svg]:size-4;
 }
 
 .columns {
@@ -41,23 +45,23 @@
 }
 
 .card {
-  @apply flex flex-col gap-2 rounded-[18px] border bg-card p-4 md:p-5;
+  @apply surface flex animate-enter flex-col gap-2 p-4 md:p-5;
 }
 
 .cardHeader {
-  @apply flex flex-wrap items-baseline justify-between gap-2;
+  @apply flex flex-wrap items-center justify-between gap-2;
 }
 
 .cardTitle {
-  @apply text-lg font-bold md:text-xl;
+  @apply section-title;
 }
 
 .count {
-  @apply rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground;
+  @apply gradient-primary inline-flex min-w-6 animate-pop items-center justify-center rounded-full px-2 py-0.5 text-xs font-bold text-primary-foreground tabular-nums;
 }
 
 .rows {
-  @apply flex flex-col divide-y divide-border;
+  @apply flex flex-col divide-y divide-border/70;
 }
 
 .muted {
@@ -65,7 +69,7 @@
 }
 
 .error {
-  @apply text-sm font-medium text-destructive;
+  @apply animate-enter text-sm font-medium text-destructive;
 }
 
 .accept {
@@ -77,5 +81,5 @@
 }
 
 .more {
-  @apply h-11 self-center rounded-xl px-6 font-semibold;
+  @apply btn-secondary h-11 self-center px-6;
 }

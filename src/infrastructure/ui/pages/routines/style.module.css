@@ -1,7 +1,7 @@
 @reference "@/infrastructure/ui/index.css";
 
 .page {
-  @apply mx-auto flex max-w-[1160px] flex-col gap-5 p-4 md:gap-6 md:p-10;
+  @apply page stagger;
 }
 
 .header {
@@ -9,23 +9,23 @@
 }
 
 .heading {
-  @apply flex flex-col gap-1.5;
+  @apply flex flex-col gap-2;
 }
 
 .create {
-  @apply inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-5 font-bold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none max-sm:w-full max-sm:justify-center [&_svg]:size-5;
+  @apply btn-primary px-5 max-sm:w-full [&_svg]:size-5;
 }
 
 .title {
-  @apply text-[28px] font-bold tracking-tight md:text-4xl;
+  @apply page-title;
 }
 
 .subtitle {
-  @apply text-muted-foreground;
+  @apply page-subtitle;
 }
 
 .active {
-  @apply flex flex-col gap-3 rounded-2xl border-2 border-primary bg-card p-4 md:p-5;
+  @apply surface-accent flex flex-col gap-3 p-4 md:p-6;
 }
 
 .activeInfo {
@@ -33,11 +33,11 @@
 }
 
 .activeStatus {
-  @apply text-xs font-bold tracking-[0.06em] text-primary uppercase;
+  @apply eyebrow inline-flex items-center gap-2 before:size-2 before:animate-pulse before:rounded-full before:bg-primary before:content-[''];
 }
 
 .activeTitle {
-  @apply text-xl font-bold md:text-2xl;
+  @apply font-heading text-xl font-bold tracking-[-0.02em] md:text-2xl;
 }
 
 .activeNext {
@@ -45,11 +45,11 @@
 }
 
 .activeProgress {
-  @apply h-2 overflow-hidden rounded-full bg-accent;
+  @apply progress-track;
 }
 
 .activeProgressFill {
-  @apply h-full rounded-full bg-primary;
+  @apply progress-fill;
 }
 
 .activeActions {
@@ -57,27 +57,23 @@
 }
 
 .activeStart {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-bold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none max-sm:flex-1 [&_svg]:size-4 [&_svg]:fill-current;
+  @apply btn-primary max-sm:flex-1 [&_svg]:fill-current;
 }
 
 .activeView {
-  @apply inline-flex min-h-12 items-center rounded-xl px-4 font-semibold text-secondary-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+  @apply btn-ghost min-h-12 px-4 text-base;
 }
 
 .tabs {
-  @apply grid auto-cols-fr grid-flow-col gap-1 rounded-xl border bg-card p-1 md:max-w-md;
+  @apply segmented grid auto-cols-fr grid-flow-col md:max-w-md;
 }
 
 .tab {
-  @apply min-h-10 cursor-pointer rounded-[9px] px-3 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
-}
-
-.tab[aria-selected="true"] {
-  @apply bg-accent text-foreground;
+  @apply segmented-item;
 }
 
 .grid {
-  @apply grid grid-cols-1 gap-3 md:grid-cols-[repeat(auto-fill,minmax(280px,1fr))] md:gap-4;
+  @apply stagger grid grid-cols-1 gap-3 md:grid-cols-[repeat(auto-fill,minmax(280px,1fr))] md:gap-4;
 }
 
 .item {
@@ -85,7 +81,7 @@
 }
 
 .status {
-  @apply flex flex-col items-center gap-4 py-12 text-center text-muted-foreground;
+  @apply status-block;
 }
 
 .more {
@@ -93,5 +89,5 @@
 }
 
 .moreButton {
-  @apply h-12 rounded-xl px-6 text-base font-semibold;
+  @apply btn-secondary h-12 px-6 text-base;
 }

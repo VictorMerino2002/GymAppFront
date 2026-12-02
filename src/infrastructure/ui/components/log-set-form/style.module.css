@@ -1,7 +1,7 @@
 @reference "@/infrastructure/ui/index.css";
 
 .card {
-  @apply flex flex-col gap-3.5 rounded-[18px] border bg-card p-5 md:p-[22px];
+  @apply surface flex flex-col gap-3.5 p-5 md:p-6;
 }
 
 .title {
@@ -25,7 +25,7 @@
 }
 
 .input {
-  @apply h-12 rounded-xl border-input bg-background px-3 text-lg font-semibold md:h-12 md:text-lg dark:bg-background;
+  @apply field px-3 text-lg font-semibold tabular-nums md:h-12 md:text-lg dark:bg-background;
 }
 
 .hint {
@@ -33,13 +33,13 @@
 }
 
 .error {
-  @apply text-xs font-medium text-destructive;
+  @apply animate-enter text-xs font-medium text-destructive;
 }
 
 .submit {
-  @apply h-12 rounded-xl text-base font-bold;
+  @apply btn-primary h-12 text-base;
 }
 
 .status {
-  @apply text-sm font-semibold text-primary empty:hidden;
+  @apply animate-pop text-sm font-semibold text-primary empty:hidden;
 }

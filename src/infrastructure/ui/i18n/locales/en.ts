@@ -132,6 +132,7 @@ export const en: Translation = {
   },
   profile: {
     theme: "Theme",
+    radius: "Corners",
     language: "Language",
     logout: "Log out",
     loading: "Loading profile…",
@@ -217,6 +218,12 @@ export const en: Translation = {
     ember: "Ember",
     sand: "Sand",
     sakura: "Sakura",
+  },
+  radii: {
+    theme: "Theme",
+    sharp: "Sharp",
+    soft: "Soft",
+    round: "Round",
   },
   categories: {
     strength: "Strength",

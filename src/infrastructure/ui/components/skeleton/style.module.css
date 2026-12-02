@@ -1,0 +1,97 @@
+@reference "@/infrastructure/ui/index.css";
+
+.root {
+  @apply flex animate-fade-in flex-col gap-4 md:gap-5;
+}
+
+.hero {
+  @apply surface flex items-center gap-4 p-5 md:p-6;
+}
+
+.heroCircle {
+  @apply skeleton size-16 shrink-0 rounded-2xl;
+}
+
+.heroText {
+  @apply flex flex-1 flex-col gap-3;
+}
+
+.stats {
+  @apply grid grid-cols-2 gap-3 lg:grid-cols-4 md:gap-4;
+}
+
+.stat {
+  @apply surface flex flex-col gap-3 px-4 py-4;
+}
+
+.columns {
+  @apply grid gap-4 md:grid-cols-[3fr_2fr] md:gap-5;
+}
+
+.block {
+  @apply skeleton h-56 rounded-2xl;
+}
+
+.items {
+  @apply grid gap-3 md:gap-4;
+}
+
+.root[data-variant="grid"] .items {
+  @apply grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-[repeat(auto-fill,minmax(240px,1fr))];
+}
+
+.root[data-variant="cards"] .items {
+  @apply grid-cols-1 md:grid-cols-[repeat(auto-fill,minmax(280px,1fr))];
+}
+
+.root[data-variant="list"] .items {
+  @apply gap-1;
+}
+
+.item {
+  @apply surface flex flex-col overflow-hidden;
+}
+
+.root[data-variant="cards"] .item {
+  @apply min-h-40 p-5;
+}
+
+.root[data-variant="detail"] .item {
+  @apply min-h-28 p-5;
+}
+
+.root[data-variant="list"] .item {
+  @apply flex-row items-center gap-3 border-transparent bg-transparent px-1 py-2.5 shadow-none;
+}
+
+.media {
+  @apply skeleton h-[150px] rounded-none;
+}
+
+.avatar {
+  @apply skeleton size-10 shrink-0 rounded-full;
+}
+
+.body {
+  @apply flex flex-1 flex-col gap-2.5;
+}
+
+.root[data-variant="grid"] .body {
+  @apply p-4;
+}
+
+.line {
+  @apply skeleton h-4 w-3/4;
+}
+
+.lineShort {
+  @apply skeleton h-3 w-2/5;
+}
+
+.lineLarge {
+  @apply skeleton h-6 w-1/2;
+}
+
+.lineValue {
+  @apply skeleton h-7 w-3/5;
+}

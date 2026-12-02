@@ -1,4 +1,4 @@
-import { createContext, use, useEffect, useMemo, useState } from "react"
+import { createContext, use, useLayoutEffect, useMemo, useState } from "react"
 
 export const THEMES = [
   "volt",
@@ -13,32 +13,40 @@ export const THEMES = [
 
 export type ThemeId = (typeof THEMES)[number]
 
+export const RADII = ["theme", "sharp", "soft", "round"] as const
+
+export type RadiusId = (typeof RADII)[number]
+
 type ThemeContextValue = {
   theme: ThemeId
   setTheme: (theme: ThemeId) => void
+  radius: RadiusId
+  setRadius: (radius: RadiusId) => void
 }
 
-const STORAGE_KEY = "gym.theme"
+const THEME_KEY = "gym.theme"
+const RADIUS_KEY = "gym.radius"
 const DEFAULT_THEME: ThemeId = "volt"
+const DEFAULT_RADIUS: RadiusId = "theme"
 
 export const ThemeContext = createContext<ThemeContextValue | null>(null)
 
-function isThemeId(value: string | null): value is ThemeId {
-  return THEMES.some((theme) => theme === value)
-}
-
-function readStoredTheme(): ThemeId {
+function readStored<T extends string>(
+  key: string,
+  allowed: readonly T[],
+  fallback: T
+): T {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    return isThemeId(stored) ? stored : DEFAULT_THEME
+    const stored = localStorage.getItem(key)
+    return allowed.find((value) => value === stored) ?? fallback
   } catch {
-    return DEFAULT_THEME
+    return fallback
   }
 }
 
-function storeTheme(theme: ThemeId): boolean {
+function store(key: string, value: string): boolean {
   try {
-    localStorage.setItem(STORAGE_KEY, theme)
+    localStorage.setItem(key, value)
     return true
   } catch {
     return false
@@ -46,14 +54,27 @@ function storeTheme(theme: ThemeId): boolean {
 }
 
 export function useThemeProvider() {
-  const [theme, setTheme] = useState<ThemeId>(readStoredTheme)
+  const [theme, setTheme] = useState<ThemeId>(() =>
+    readStored(THEME_KEY, THEMES, DEFAULT_THEME)
+  )
+  const [radius, setRadius] = useState<RadiusId>(() =>
+    readStored(RADIUS_KEY, RADII, DEFAULT_RADIUS)
+  )
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme
-    storeTheme(theme)
+    store(THEME_KEY, theme)
   }, [theme])
 
-  const value = useMemo(() => ({ theme, setTheme }), [theme])
+  useLayoutEffect(() => {
+    document.documentElement.dataset.radius = radius
+    store(RADIUS_KEY, radius)
+  }, [radius])
+
+  const value = useMemo(
+    () => ({ theme, setTheme, radius, setRadius }),
+    [theme, radius]
+  )
 
   return { value }
 }

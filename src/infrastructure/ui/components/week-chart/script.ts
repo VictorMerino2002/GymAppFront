@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useId, useState } from "react"
 import { useTranslation } from "react-i18next"
 import type { WeekTotals } from "@/domain/entities/progress"
 import { useElementWidth } from "@/infrastructure/ui/hooks/use-element-width"
@@ -105,8 +105,12 @@ export function useWeekChart({ weeks }: WeekChartProps) {
     return { id: week.weekStart, week: info.title, detail: info.detail }
   })
 
+  const gradientId = `gradient-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`
+
   return {
     ref,
+    gradientId,
+    gradientFill: `url(#${gradientId})`,
     width,
     height: HEIGHT,
     ready: width > 0,

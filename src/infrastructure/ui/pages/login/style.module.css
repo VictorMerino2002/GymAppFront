@@ -5,11 +5,38 @@
 }
 
 .hero {
-  @apply flex flex-col gap-5 rounded-b-[28px] bg-primary px-6 pt-10 pb-8 text-primary-foreground md:flex-1 md:justify-between md:gap-12 md:rounded-none md:p-14;
+  @apply relative isolate flex flex-col gap-5 overflow-hidden rounded-b-3xl bg-primary px-6 pt-10 pb-9 text-primary-foreground md:flex-1 md:justify-between md:gap-12 md:rounded-none md:p-14;
+  background-image:
+    radial-gradient(
+      80% 70% at 0% 100%,
+      rgb(0 0 0 / 0.16),
+      transparent 70%
+    ),
+    linear-gradient(150deg, var(--primary) 15%, var(--primary-2) 100%);
+}
+
+.hero::before {
+  content: "";
+  @apply absolute inset-0 -z-10 opacity-[0.12];
+  background-image:
+    linear-gradient(currentColor 1px, transparent 1px),
+    linear-gradient(90deg, currentColor 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 70% 30%, black, transparent 75%);
+}
+
+.hero::after {
+  content: "";
+  @apply absolute -right-32 -bottom-40 -z-10 size-96 rounded-full opacity-30 md:size-[34rem];
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--primary-2), black 15%),
+    transparent
+  );
 }
 
 .brand {
-  @apply flex items-center gap-2.5 font-heading text-2xl font-bold tracking-tight md:text-[26px];
+  @apply flex animate-enter items-center gap-2.5 font-heading text-2xl font-bold tracking-[-0.03em] md:text-[26px];
 }
 
 .logo {
@@ -17,43 +44,39 @@
 }
 
 .pitch {
-  @apply flex max-w-[520px] flex-col gap-3 md:gap-5;
+  @apply stagger flex max-w-[540px] flex-col gap-3 md:gap-6;
 }
 
 .headline {
-  @apply text-[40px] leading-[1.02] font-bold tracking-[-0.03em] md:text-[64px] md:leading-none;
+  @apply text-[40px] leading-[1.02] font-bold tracking-[-0.04em] md:text-[68px] md:leading-[0.98];
 }
 
 .lead {
-  @apply text-[15px] leading-normal text-primary-foreground/85 md:text-[19px];
+  @apply max-w-[46ch] text-[15px] leading-relaxed text-primary-foreground/80 md:text-[19px];
 }
 
 .highlights {
-  @apply hidden flex-wrap gap-3 md:flex;
+  @apply hidden flex-wrap gap-2.5 md:flex;
 }
 
 .highlight {
-  @apply rounded-full bg-background px-4 py-2.5 text-sm font-semibold text-foreground;
+  @apply rounded-full border border-primary-foreground/15 bg-primary-foreground/10 px-4 py-2.5 text-sm font-semibold text-primary-foreground;
 }
 
 .panel {
-  @apply flex flex-1 justify-center px-6 py-6 md:items-center md:px-8 md:py-14;
+  @apply flex flex-1 justify-center px-6 py-7 md:items-center md:px-8 md:py-14;
 }
 
 .card {
-  @apply flex w-full max-w-[420px] flex-col gap-6 md:gap-7;
+  @apply stagger flex w-full max-w-[420px] flex-col gap-6 md:gap-7;
 }
 
 .tabs {
-  @apply flex gap-1 rounded-xl border bg-card p-1;
+  @apply segmented;
 }
 
 .tab {
-  @apply min-h-11 flex-1 cursor-pointer rounded-[9px] font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
-}
-
-.tab[aria-selected="true"] {
-  @apply bg-accent text-foreground;
+  @apply segmented-item min-h-11 flex-1 text-[15px];
 }
 
 .heading {
@@ -61,7 +84,7 @@
 }
 
 .title {
-  @apply text-[28px] font-bold md:text-[32px];
+  @apply font-heading text-[28px] font-bold tracking-[-0.025em] md:text-[34px];
 }
 
 .subtitle {
@@ -81,7 +104,7 @@
 }
 
 .input {
-  @apply h-12 rounded-xl border-input bg-card px-3.5 text-base md:h-12 md:text-base dark:bg-card;
+  @apply field bg-card md:h-12 md:text-base dark:bg-card;
 }
 
 .hint {
@@ -89,15 +112,15 @@
 }
 
 .error {
-  @apply text-[13px] font-medium text-destructive;
+  @apply animate-enter text-[13px] font-medium text-destructive;
 }
 
 .formError {
-  @apply rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-3 text-sm font-medium text-destructive;
+  @apply animate-pop rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-3 text-sm font-medium text-destructive;
 }
 
 .submit {
-  @apply h-13 rounded-xl text-base font-bold;
+  @apply btn-primary h-13 text-base;
 }
 
 .switch {
@@ -105,7 +128,7 @@
 }
 
 .switchButton {
-  @apply cursor-pointer px-1 py-3 font-semibold text-primary hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+  @apply text-link cursor-pointer px-1 py-3;
 }
 
 .language {

@@ -20,6 +20,8 @@
       try {
         const theme = localStorage.getItem("gym.theme")
         if (theme) document.documentElement.dataset.theme = theme
+        const radius = localStorage.getItem("gym.radius")
+        if (radius) document.documentElement.dataset.radius = radius
       } catch {}
     </script>
   </head>

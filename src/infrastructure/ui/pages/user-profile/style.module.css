@@ -1,23 +1,24 @@
 @reference "@/infrastructure/ui/index.css";
 
 .page {
-  @apply mx-auto flex max-w-[960px] flex-col gap-4 p-4 md:gap-6 md:px-10 md:pt-9 md:pb-14;
+  @apply page stagger;
+  max-width: 960px;
 }
 
 .back {
-  @apply inline-flex min-h-11 items-center gap-1.5 self-start font-semibold text-primary hover:underline [&_svg]:size-5;
+  @apply back-link;
 }
 
 .status {
-  @apply flex flex-col items-center gap-4 py-12 text-center text-muted-foreground;
+  @apply status-block;
 }
 
 .hero {
-  @apply flex flex-wrap items-center gap-5 rounded-[20px] border bg-card p-5 md:p-7;
+  @apply surface-accent flex flex-wrap items-center gap-5 p-5 md:p-7;
 }
 
 .picture {
-  @apply flex size-20 shrink-0 rounded-full bg-primary/15 font-heading text-3xl font-bold text-primary md:size-24 md:text-4xl;
+  @apply flex size-20 shrink-0 animate-pop rounded-full bg-primary/15 font-heading text-3xl font-bold text-primary ring-4 ring-primary/20 ring-offset-4 ring-offset-card md:size-24 md:text-4xl;
 }
 
 .identity {
@@ -25,7 +26,7 @@
 }
 
 .username {
-  @apply text-[26px] font-bold break-words md:text-[32px];
+  @apply font-heading text-[26px] font-bold tracking-[-0.025em] break-words md:text-[34px];
 }
 
 .level {
@@ -49,31 +50,31 @@
 }
 
 .friends {
-  @apply inline-flex items-center gap-1.5 rounded-full bg-primary/15 px-3 py-1.5 text-sm font-bold text-primary [&_svg]:size-4;
+  @apply inline-flex animate-pop items-center gap-1.5 rounded-full bg-primary/15 px-3 py-1.5 text-sm font-bold text-primary [&_svg]:size-4;
 }
 
 .confirm {
-  @apply flex flex-wrap items-center gap-2;
+  @apply flex animate-enter flex-wrap items-center gap-2;
 }
 
 .error {
-  @apply w-full text-sm font-medium text-destructive;
+  @apply w-full animate-enter text-sm font-medium text-destructive;
 }
 
 .stats {
-  @apply grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4;
+  @apply stagger grid grid-cols-2 gap-3 lg:grid-cols-4 md:gap-4;
 }
 
 .stat {
-  @apply flex min-w-0 flex-col gap-1 rounded-2xl border bg-card px-4 py-3.5 md:px-5 md:py-4;
+  @apply stat-card;
 }
 
 .statLabel {
-  @apply text-[13px] text-muted-foreground;
+  @apply stat-label;
 }
 
 .statValue {
-  @apply truncate font-heading text-xl font-bold md:text-[26px];
+  @apply stat-value;
 }
 
 .statValue[data-accent] {
@@ -81,7 +82,7 @@
 }
 
 .records {
-  @apply flex flex-col gap-3 rounded-[18px] border bg-card p-5 md:p-6;
+  @apply surface flex flex-col gap-3 p-5 md:p-6;
 }
 
 .recordsHeader {
@@ -93,7 +94,7 @@
 }
 
 .sectionTitle {
-  @apply text-xl font-bold;
+  @apply section-title;
 }
 
 .hidden {

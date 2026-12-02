@@ -3,6 +3,7 @@ import { Link } from "react-router"
 import { SessionCard } from "@/infrastructure/ui/components/session-card/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useTrainingPage } from "./script"
+import { Skeleton } from "@/infrastructure/ui/components/skeleton/component"
 import styles from "./style.module.css"
 
 export function TrainingPage() {
@@ -113,11 +114,7 @@ export function TrainingPage() {
         ))}
       </div>
 
-      {isPending && (
-        <p role="status" className={styles.status}>
-          {text.loading}
-        </p>
-      )}
+      {isPending && <Skeleton variant="cards" label={text.loading} />}
 
       {isError && (
         <div role="alert" className={styles.status}>

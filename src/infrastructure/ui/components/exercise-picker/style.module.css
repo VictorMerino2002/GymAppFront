@@ -1,11 +1,11 @@
 @reference "@/infrastructure/ui/index.css";
 
 .root {
-  @apply flex flex-col gap-4 rounded-[18px] border bg-card p-4 md:p-5;
+  @apply surface flex flex-col gap-4 p-4 md:p-5;
 }
 
 .title {
-  @apply text-lg font-bold;
+  @apply section-title text-lg md:text-lg;
 }
 
 .search {
@@ -13,11 +13,11 @@
 }
 
 .searchIcon {
-  @apply pointer-events-none absolute left-3 size-4 text-muted-foreground;
+  @apply pointer-events-none absolute left-3.5 size-4 text-muted-foreground transition-colors;
 }
 
 .searchInput {
-  @apply h-11 w-full rounded-xl border border-input bg-background pr-3 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+  @apply field h-11 pr-3 pl-10 text-sm;
 }
 
 .filters {
@@ -33,19 +33,19 @@
 }
 
 .select {
-  @apply h-11 w-full min-w-0 rounded-xl border border-input bg-background px-3 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+  @apply field-select h-11 px-3 pr-9 text-sm;
 }
 
 .status {
-  @apply flex flex-col items-center gap-3 py-8 text-center text-sm text-muted-foreground;
+  @apply flex animate-fade-in flex-col items-center gap-3 py-8 text-center text-sm text-muted-foreground;
 }
 
 .list {
-  @apply flex flex-col divide-y divide-border;
+  @apply flex flex-col divide-y divide-border/70;
 }
 
 .item {
-  @apply flex items-center gap-3 py-2.5;
+  @apply -mx-2 flex animate-fade-in items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-accent/40;
 }
 
 .thumb {
@@ -69,11 +69,11 @@
 }
 
 .added {
-  @apply absolute inset-0 flex items-center justify-center bg-primary/80 text-primary-foreground [&_svg]:size-6 [&_svg]:stroke-3;
+  @apply absolute inset-0 flex animate-pop items-center justify-center bg-primary/85 text-primary-foreground [&_svg]:size-6 [&_svg]:stroke-3;
 }
 
 .add {
-  @apply inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-input bg-accent px-3 text-sm font-semibold transition-colors hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4;
+  @apply btn h-11 shrink-0 border border-input bg-accent px-3 text-sm hover:border-primary/50 hover:bg-primary/10 hover:text-primary;
 }
 
 .addText {
@@ -82,4 +82,8 @@
 
 .more {
   @apply h-11 rounded-xl font-semibold;
+}
+
+.search:focus-within .searchIcon {
+  @apply text-primary;
 }

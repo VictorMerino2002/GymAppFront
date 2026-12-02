@@ -1,7 +1,7 @@
 @reference "@/infrastructure/ui/index.css";
 
 .card {
-  @apply relative flex flex-col gap-3 rounded-2xl border bg-card p-4 transition-colors focus-within:border-primary hover:border-input md:p-5;
+  @apply surface surface-hover relative flex flex-col gap-3 p-4 focus-within:border-primary md:p-5;
 }
 
 .top {
@@ -25,11 +25,11 @@
 }
 
 .title {
-  @apply text-lg font-bold md:text-xl;
+  @apply font-heading text-lg font-bold tracking-[-0.015em] md:text-xl;
 }
 
 .link {
-  @apply outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''];
+  @apply rounded-2xl outline-none after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-ring;
 }
 
 .description {
@@ -37,5 +37,5 @@
 }
 
 .meta {
-  @apply mt-auto flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-secondary-foreground;
+  @apply mt-auto flex flex-wrap gap-x-4 gap-y-1 border-t border-border/70 pt-3 text-[13px] text-secondary-foreground;
 }

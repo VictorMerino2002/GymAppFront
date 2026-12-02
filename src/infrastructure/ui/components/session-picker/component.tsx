@@ -1,6 +1,7 @@
 import { Check, Plus } from "lucide-react"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useSessionPicker, type SessionPickerProps } from "./script"
+import { Skeleton } from "@/infrastructure/ui/components/skeleton/component"
 import styles from "./style.module.css"
 
 export function SessionPicker(props: SessionPickerProps) {
@@ -38,11 +39,7 @@ export function SessionPicker(props: SessionPickerProps) {
         ))}
       </div>
 
-      {isPending && (
-        <p role="status" className={styles.status}>
-          {text.loading}
-        </p>
-      )}
+      {isPending && <Skeleton variant="list" label={text.loading} />}
 
       {isError && (
         <div role="alert" className={styles.status}>

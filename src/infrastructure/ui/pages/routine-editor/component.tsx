@@ -4,6 +4,7 @@ import { NumberStepper } from "@/infrastructure/ui/components/number-stepper/com
 import { SessionPicker } from "@/infrastructure/ui/components/session-picker/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useRoutineEditorPage } from "./script"
+import { Skeleton } from "@/infrastructure/ui/components/skeleton/component"
 import styles from "./style.module.css"
 
 export function RoutineEditorPage() {
@@ -50,11 +51,7 @@ export function RoutineEditorPage() {
 
       <h1 className={styles.title}>{text.title}</h1>
 
-      {isPending && (
-        <p role="status" className={styles.status}>
-          {text.loading}
-        </p>
-      )}
+      {isPending && <Skeleton variant="detail" label={text.loading} />}
 
       {isError && (
         <div role="alert" className={styles.status}>

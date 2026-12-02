@@ -5,7 +5,8 @@ import { useAppLayout } from "./script"
 import styles from "./style.module.css"
 
 export function AppLayout() {
-  const { sidebarItems, tabItems, user, text, isNavigating } = useAppLayout()
+  const { sidebarItems, tabItems, user, text, isNavigating, pageKey } =
+    useAppLayout()
   return (
     <div className={styles.root}>
       <div
@@ -65,7 +66,9 @@ export function AppLayout() {
       </header>
 
       <main className={styles.content}>
-        <Outlet />
+        <div key={pageKey} className={styles.transition}>
+          <Outlet />
+        </div>
       </main>
       <ScrollRestoration />
 

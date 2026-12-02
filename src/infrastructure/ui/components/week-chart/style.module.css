@@ -30,8 +30,16 @@
 }
 
 .bar {
-  fill: var(--primary);
+  transform-box: fill-box;
+  transform-origin: bottom;
   transition: opacity 120ms;
+  animation: bar-grow 0.7s var(--ease-smooth) backwards;
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0);
+  }
 }
 
 .plot:has([data-active]) .bar:not([data-active]) {
@@ -49,7 +57,7 @@
 }
 
 .tooltip {
-  @apply pointer-events-none absolute top-0 z-10 flex -translate-x-1/2 -translate-y-full flex-col gap-0.5 rounded-lg border bg-popover px-3 py-2 text-xs whitespace-nowrap text-popover-foreground shadow-lg;
+  @apply tooltip top-0 -translate-x-1/2 -translate-y-full;
 }
 
 .tooltipTitle {
@@ -57,11 +65,7 @@
 }
 
 .details {
-  @apply text-sm;
-}
-
-.summary {
-  @apply inline-flex min-h-9 cursor-pointer items-center text-[13px] font-semibold text-muted-foreground hover:text-foreground;
+  @apply disclosure text-sm;
 }
 
 .table {
@@ -73,5 +77,13 @@
 }
 
 .table td {
-  @apply border-t py-1.5 pr-3 tabular-nums;
+  @apply border-t border-border/70 py-1.5 pr-3 tabular-nums;
+}
+
+.stopStart {
+  stop-color: var(--primary);
+}
+
+.stopEnd {
+  stop-color: var(--primary-2);
 }

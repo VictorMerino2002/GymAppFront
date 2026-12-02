@@ -1,4 +1,4 @@
-import { useState, type MouseEvent } from "react"
+import { useId, useState, type MouseEvent } from "react"
 import { useTranslation } from "react-i18next"
 import {
   daysBetween,
@@ -125,8 +125,12 @@ export function useProgressChart({ points }: ProgressChartProps) {
   const activePoint = active === null ? null : points[active]
   const activeDot = active === null ? null : dots[active]
 
+  const gradientId = `gradient-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`
+
   return {
     ref,
+    gradientId,
+    gradientFill: `url(#${gradientId})`,
     width,
     height: HEIGHT,
     ready: width > 0 && points.length > 0,

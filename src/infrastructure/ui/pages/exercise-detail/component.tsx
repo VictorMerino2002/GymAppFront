@@ -5,6 +5,7 @@ import { ProgressChart } from "@/infrastructure/ui/components/progress-chart/com
 import { ShareButton } from "@/infrastructure/ui/components/share-button/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useExerciseDetailPage } from "./script"
+import { Skeleton } from "@/infrastructure/ui/components/skeleton/component"
 import styles from "./style.module.css"
 
 export function ExerciseDetailPage() {
@@ -34,11 +35,7 @@ export function ExerciseDetailPage() {
         {text.back}
       </Link>
 
-      {isPending && (
-        <p role="status" className={styles.status}>
-          {text.loading}
-        </p>
-      )}
+      {isPending && <Skeleton variant="detail" label={text.loading} />}
 
       {isError && (
         <div role="alert" className={styles.status}>

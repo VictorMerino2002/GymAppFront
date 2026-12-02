@@ -5,35 +5,35 @@
 }
 
 .status {
-  @apply flex flex-col items-center gap-3 py-8 text-center text-sm text-muted-foreground;
+  @apply flex animate-fade-in flex-col items-center gap-3 py-8 text-center text-sm text-muted-foreground;
 }
 
 .list {
-  @apply flex flex-col gap-1;
+  @apply stagger flex flex-col gap-1;
 }
 
 .row {
-  @apply flex items-center gap-3 rounded-xl border border-transparent px-2.5 py-2;
+  @apply flex items-center gap-3 rounded-xl border border-transparent px-2.5 py-2 transition-colors hover:bg-accent/50;
 }
 
 .row[data-me] {
-  @apply border-primary/40 bg-accent;
+  @apply border-primary/35 bg-primary/8 hover:bg-primary/12;
 }
 
 .rank {
-  @apply w-6 shrink-0 text-center font-bold text-muted-foreground tabular-nums;
+  @apply flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-bold text-muted-foreground tabular-nums;
 }
 
 .rank[data-medal="1"] {
-  @apply text-streak;
+  @apply bg-streak/15 text-streak ring-1 ring-streak/40;
 }
 
 .rank[data-medal="2"] {
-  @apply text-secondary-foreground;
+  @apply bg-secondary-foreground/10 text-secondary-foreground ring-1 ring-secondary-foreground/30;
 }
 
 .rank[data-medal="3"] {
-  @apply text-record;
+  @apply bg-record/12 text-record ring-1 ring-record/35;
 }
 
 .user {
@@ -41,7 +41,7 @@
 }
 
 .avatar {
-  @apply flex size-9 shrink-0 rounded-full bg-background font-bold text-primary;
+  @apply flex size-9 shrink-0 rounded-full bg-background font-bold text-primary ring-2 ring-border;
 }
 
 .text {

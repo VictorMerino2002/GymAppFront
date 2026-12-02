@@ -1,31 +1,32 @@
 @reference "@/infrastructure/ui/index.css";
 
 .page {
-  @apply mx-auto flex max-w-[1160px] flex-col gap-4 p-4 md:gap-6 md:px-10 md:pt-9 md:pb-14;
+  @apply page stagger gap-4 md:gap-6;
 }
 
 .back {
-  @apply inline-flex min-h-11 items-center gap-1.5 self-start font-semibold text-primary hover:underline [&_svg]:size-5;
+  @apply back-link;
 }
 
 .status {
-  @apply flex flex-col items-center gap-4 py-12 text-center text-muted-foreground;
+  @apply status-block;
 }
 
 .layout {
-  @apply flex flex-wrap items-start gap-7;
+  @apply flex flex-wrap items-start gap-6 md:gap-8;
 }
 
 .main {
-  @apply flex min-w-0 flex-[3_1_480px] flex-col gap-6;
+  @apply stagger flex min-w-0 flex-[3_1_480px] flex-col gap-6;
 }
 
 .aside {
-  @apply flex min-w-0 flex-[2_1_320px] flex-col gap-4;
+  @apply stagger flex min-w-0 flex-[2_1_320px] flex-col gap-4 md:sticky md:top-8;
 }
 
 .media {
-  @apply flex aspect-video items-center justify-center overflow-hidden rounded-[18px] border bg-accent text-muted-foreground;
+  @apply surface flex aspect-video items-center justify-center overflow-hidden bg-accent text-muted-foreground;
+  box-shadow: var(--elev-2);
 }
 
 .video {
@@ -33,7 +34,7 @@
 }
 
 .mediaIcon {
-  @apply size-12;
+  @apply size-12 opacity-60;
 }
 
 .intro {
@@ -49,7 +50,7 @@
 }
 
 .tag {
-  @apply rounded-full bg-accent px-3 py-1.5 text-[13px] font-semibold text-secondary-foreground;
+  @apply pill px-3 py-1.5 text-[13px];
 }
 
 .tag[data-highlight] {
@@ -57,11 +58,11 @@
 }
 
 .title {
-  @apply text-[30px] font-bold tracking-tight md:text-[40px];
+  @apply page-title md:text-[44px];
 }
 
 .description {
-  @apply max-w-[640px] leading-relaxed text-secondary-foreground md:text-[17px];
+  @apply max-w-[64ch] leading-relaxed text-secondary-foreground md:text-[17px];
 }
 
 .section {
@@ -69,23 +70,23 @@
 }
 
 .sectionTitle {
-  @apply text-[22px] font-bold;
+  @apply font-heading text-[22px] font-bold tracking-[-0.02em];
 }
 
 .steps {
-  @apply flex flex-col gap-2.5;
+  @apply flex flex-col gap-1;
 }
 
 .step {
-  @apply flex gap-3 leading-normal;
+  @apply -mx-2 flex gap-3 rounded-xl px-2 py-2 leading-relaxed transition-colors hover:bg-accent/40;
 }
 
 .stepNumber {
-  @apply flex size-[26px] shrink-0 items-center justify-center rounded-lg bg-accent text-[13px] font-bold text-primary;
+  @apply flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-[13px] font-bold text-primary tabular-nums;
 }
 
 .card {
-  @apply flex flex-col gap-3 rounded-[18px] border bg-card p-5 md:p-[22px];
+  @apply surface flex flex-col gap-3 p-5 md:p-6;
 }
 
 .cardTitle {
@@ -97,7 +98,7 @@
 }
 
 .recordValue {
-  @apply font-heading text-[40px] leading-tight font-bold;
+  @apply font-heading text-[40px] leading-tight font-bold tracking-[-0.03em] text-record tabular-nums;
 }
 
 .recordReps {
@@ -117,7 +118,7 @@
 }
 
 .primaryChip {
-  @apply rounded-full bg-primary px-3 py-1.5 text-[13px] font-bold text-primary-foreground;
+  @apply gradient-primary rounded-full px-3 py-1.5 text-[13px] font-bold text-primary-foreground;
 }
 
 .secondaryChip {
@@ -129,7 +130,7 @@
 }
 
 .historyRow {
-  @apply flex items-center justify-between border-t py-3 first:border-t-0 first:pt-0;
+  @apply flex items-center justify-between border-t border-border/70 py-3 tabular-nums first:border-t-0 first:pt-0;
 }
 
 .historyValue {

@@ -4,6 +4,7 @@ import { FavoriteButton } from "@/infrastructure/ui/components/favorite-button/c
 import { ShareButton } from "@/infrastructure/ui/components/share-button/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useRoutineDetailPage } from "./script"
+import { Skeleton } from "@/infrastructure/ui/components/skeleton/component"
 import styles from "./style.module.css"
 
 export function RoutineDetailPage() {
@@ -17,11 +18,7 @@ export function RoutineDetailPage() {
         {text.back}
       </Link>
 
-      {isPending && (
-        <p role="status" className={styles.status}>
-          {text.loading}
-        </p>
-      )}
+      {isPending && <Skeleton variant="detail" label={text.loading} />}
 
       {isError && (
         <div role="alert" className={styles.status}>

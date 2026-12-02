@@ -2,6 +2,7 @@ import { BellRing, Check, Dumbbell, Minus, Plus, X } from "lucide-react"
 import { Link } from "react-router"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useWorkoutPage } from "./script"
+import { Skeleton } from "@/infrastructure/ui/components/skeleton/component"
 import styles from "./style.module.css"
 
 export function WorkoutPage() {
@@ -47,11 +48,7 @@ export function WorkoutPage() {
           )}
         </div>
 
-        {isPending && (
-          <p role="status" className={styles.status}>
-            {text.loading}
-          </p>
-        )}
+        {isPending && <Skeleton variant="detail" label={text.loading} />}
 
         {isError && (
           <div role="alert" className={styles.status}>

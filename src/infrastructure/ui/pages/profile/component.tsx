@@ -5,10 +5,12 @@ import { LanguageSwitcher } from "@/infrastructure/ui/components/language-switch
 import { ProgressOverview } from "@/infrastructure/ui/components/progress-overview/component"
 import { RecordsTable } from "@/infrastructure/ui/components/records-table/component"
 import { PasswordForm } from "@/infrastructure/ui/components/password-form/component"
+import { RadiusSwitcher } from "@/infrastructure/ui/components/radius-switcher/component"
 import { ThemeSwitcher } from "@/infrastructure/ui/components/theme-switcher/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { UsernameEditForm } from "@/infrastructure/ui/components/username-form/component"
 import { useProfilePage } from "./script"
+import { Skeleton } from "@/infrastructure/ui/components/skeleton/component"
 import styles from "./style.module.css"
 
 export function ProfilePage() {
@@ -38,11 +40,7 @@ export function ProfilePage() {
 
   return (
     <div className={styles.page}>
-      {isPending && (
-        <p role="status" className={styles.status}>
-          {text.loading}
-        </p>
-      )}
+      {isPending && <Skeleton variant="page" label={text.loading} />}
 
       {isError && (
         <div role="alert" className={styles.status}>
@@ -210,6 +208,10 @@ export function ProfilePage() {
                 <div className={styles.preference}>
                   <span className={styles.preferenceLabel}>{text.theme}</span>
                   <ThemeSwitcher />
+                </div>
+                <div className={styles.preference}>
+                  <span className={styles.preferenceLabel}>{text.radius}</span>
+                  <RadiusSwitcher />
                 </div>
                 <div className={styles.preference}>
                   <span className={styles.preferenceLabel}>

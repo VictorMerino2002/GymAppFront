@@ -1,7 +1,7 @@
 @reference "@/infrastructure/ui/index.css";
 
 .root {
-  @apply flex flex-col gap-4 md:gap-5;
+  @apply stagger flex flex-col gap-4 md:gap-5;
 }
 
 .subtitle {
@@ -13,11 +13,11 @@
 }
 
 .empty {
-  @apply flex flex-col items-center gap-4 rounded-[18px] border border-dashed p-8 text-center text-muted-foreground;
+  @apply status-block;
 }
 
 .emptyLink {
-  @apply inline-flex min-h-12 items-center rounded-xl bg-primary px-6 font-bold text-primary-foreground hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none;
+  @apply btn-primary;
 }
 
 .week {
@@ -25,15 +25,15 @@
 }
 
 .weekTitle {
-  @apply text-xs font-bold tracking-[0.06em] text-muted-foreground uppercase;
+  @apply eyebrow text-muted-foreground;
 }
 
 .summary {
-  @apply grid grid-cols-3 gap-3 md:gap-4;
+  @apply stagger grid grid-cols-3 gap-3 md:gap-4;
 }
 
 .stat {
-  @apply flex min-w-0 flex-col gap-1 rounded-2xl border bg-card px-3.5 py-3.5 md:px-5 md:py-4;
+  @apply stat-card px-3.5 py-3.5 md:px-5 md:py-4;
 }
 
 .statLabel {
@@ -41,7 +41,7 @@
 }
 
 .statValue {
-  @apply truncate font-heading text-xl font-bold md:text-[26px];
+  @apply stat-value text-xl md:text-[26px];
 }
 
 .delta {
@@ -61,11 +61,11 @@
 }
 
 .card {
-  @apply flex flex-col gap-3 rounded-[18px] border bg-card p-4 md:p-6;
+  @apply surface flex flex-col gap-3 p-4 md:p-6;
 }
 
 .cardTitle {
-  @apply text-base font-bold md:text-lg;
+  @apply section-title text-base md:text-lg;
 }
 
 .workouts {
@@ -73,7 +73,7 @@
 }
 
 .workout {
-  @apply flex flex-col gap-2.5 border-t py-4 first:border-t-0 first:pt-1;
+  @apply flex flex-col gap-2.5 border-t border-border/70 py-4 first:border-t-0 first:pt-1;
 }
 
 .workoutHeader {
@@ -105,9 +105,9 @@
 }
 
 .link {
-  @apply font-semibold underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+  @apply text-link text-foreground hover:text-primary;
 }
 
 .more {
-  @apply h-11 self-center rounded-xl px-6 font-semibold;
+  @apply btn-secondary h-11 self-center px-6;
 }

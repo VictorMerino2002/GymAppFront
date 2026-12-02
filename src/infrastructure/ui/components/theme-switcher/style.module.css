@@ -1,17 +1,19 @@
 @reference "@/infrastructure/ui/index.css";
 
 .root {
-  @apply flex max-w-full flex-wrap gap-1 rounded-xl border bg-card p-1;
+  @apply segmented max-w-full flex-wrap;
 }
 
 .option {
-  @apply inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg px-3 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
-}
-
-.option[aria-checked="true"] {
-  @apply bg-accent text-foreground;
+  @apply segmented-item;
 }
 
 .swatch {
-  @apply size-3.5 rounded-full bg-primary ring-1 ring-border;
+  @apply size-4 shrink-0 rounded-full ring-1 ring-border transition-transform duration-300 ease-spring;
+  background: linear-gradient(135deg, var(--background) 50%, var(--primary) 50%);
+}
+
+.option:hover .swatch,
+.option[aria-checked="true"] .swatch {
+  @apply scale-110;
 }

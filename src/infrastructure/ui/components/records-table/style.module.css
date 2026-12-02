@@ -1,7 +1,7 @@
 @reference "@/infrastructure/ui/index.css";
 
 .empty {
-  @apply py-6 text-sm text-muted-foreground;
+  @apply rounded-xl border border-dashed px-4 py-6 text-center text-sm text-muted-foreground;
 }
 
 .wrap {
@@ -17,11 +17,11 @@
 }
 
 .table td {
-  @apply border-t px-2 py-3;
+  @apply border-t border-border/70 px-2 py-3 transition-colors;
 }
 
 .link {
-  @apply font-semibold text-foreground underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+  @apply rounded font-semibold text-foreground underline-offset-4 first-letter:uppercase hover:text-primary hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
 }
 
 .weight {
@@ -30,4 +30,8 @@
 
 .date {
   @apply text-sm whitespace-nowrap text-muted-foreground;
+}
+
+.table tbody tr:hover td {
+  @apply bg-accent/40;
 }

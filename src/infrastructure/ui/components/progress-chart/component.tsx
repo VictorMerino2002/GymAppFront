@@ -4,6 +4,8 @@ import styles from "./style.module.css"
 export function ProgressChart(props: ProgressChartProps) {
   const {
     ref,
+    gradientId,
+    gradientFill,
     width,
     height,
     ready,
@@ -30,6 +32,12 @@ export function ProgressChart(props: ProgressChartProps) {
       <div ref={ref} aria-hidden="true" className={styles.plot}>
         {ready && (
           <svg width={width} height={height} className={styles.svg}>
+            <defs>
+              <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" className={styles.stopStart} />
+                <stop offset="100%" className={styles.stopEnd} />
+              </linearGradient>
+            </defs>
             {ticks.map((tick) => (
               <g key={tick.value}>
                 <line
@@ -61,7 +69,9 @@ export function ProgressChart(props: ProgressChartProps) {
                 {label.label}
               </text>
             ))}
-            {area && <path d={area} className={styles.area} />}
+            {area && (
+              <path d={area} fill={gradientFill} className={styles.area} />
+            )}
             {crosshair && (
               <line
                 x1={crosshair.x}
@@ -118,7 +128,7 @@ export function ProgressChart(props: ProgressChartProps) {
         )}
       </div>
       <details className={styles.details}>
-        <summary className={styles.summary}>{text.table}</summary>
+        <summary>{text.table}</summary>
         <table className={styles.table}>
           <thead>
             <tr>

@@ -1,6 +1,7 @@
 import { Check, Dumbbell, Plus, Search } from "lucide-react"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useExercisePicker, type ExercisePickerProps } from "./script"
+import { Skeleton } from "@/infrastructure/ui/components/skeleton/component"
 import styles from "./style.module.css"
 
 export function ExercisePicker(props: ExercisePickerProps) {
@@ -85,11 +86,7 @@ export function ExercisePicker(props: ExercisePickerProps) {
         </div>
       </div>
 
-      {isPending && (
-        <p role="status" className={styles.status}>
-          {text.loading}
-        </p>
-      )}
+      {isPending && <Skeleton variant="list" label={text.loading} />}
 
       {isError && (
         <div role="alert" className={styles.status}>

@@ -1,33 +1,47 @@
 @reference "@/infrastructure/ui/index.css";
 
 .card {
-  @apply flex flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground transition-colors hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+  @apply surface surface-hover flex flex-col overflow-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none;
 }
 
 .media {
-  @apply relative flex h-[150px] items-center justify-center bg-accent text-muted-foreground;
+  @apply relative flex h-[150px] items-center justify-center overflow-hidden border-b border-border/60 bg-accent text-muted-foreground;
 }
 
 .image {
-  @apply size-full object-cover;
+  @apply size-full object-cover transition-transform duration-500 ease-smooth;
 }
 
 .icon {
-  @apply size-9;
+  @apply size-9 opacity-60 transition-transform duration-500 ease-spring;
 }
 
 .badge {
-  @apply absolute top-3 left-3 rounded-full bg-background px-2.5 py-1 text-xs font-semibold text-foreground;
+  @apply absolute top-3 left-3 z-10 rounded-full border border-border/50 bg-background/90 px-2.5 py-1 text-xs font-semibold text-foreground;
 }
 
 .body {
-  @apply flex flex-col gap-2 p-4;
+  @apply flex flex-1 flex-col gap-1.5 p-4;
 }
 
 .name {
-  @apply text-base font-semibold;
+  @apply text-base leading-snug font-semibold transition-colors first-letter:uppercase;
 }
 
 .summary {
   @apply text-[13px] text-muted-foreground;
+}
+
+@media (hover: hover) {
+  .card:hover .image {
+    @apply scale-[1.04];
+  }
+
+  .card:hover .icon {
+    @apply scale-110;
+  }
+
+  .card:hover .name {
+    @apply text-primary;
+  }
 }

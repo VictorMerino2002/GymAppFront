@@ -4,6 +4,7 @@ import { Avatar } from "@/infrastructure/ui/components/avatar/component"
 import { RecordsTable } from "@/infrastructure/ui/components/records-table/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useUserProfilePage } from "./script"
+import { Skeleton } from "@/infrastructure/ui/components/skeleton/component"
 import styles from "./style.module.css"
 
 export function UserProfilePage() {
@@ -31,11 +32,7 @@ export function UserProfilePage() {
         {text.back}
       </Link>
 
-      {isPending && (
-        <p role="status" className={styles.status}>
-          {text.loading}
-        </p>
-      )}
+      {isPending && <Skeleton variant="page" label={text.loading} />}
 
       {isError && (
         <div role="alert" className={styles.status}>

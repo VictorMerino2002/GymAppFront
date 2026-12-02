@@ -4,6 +4,8 @@ import styles from "./style.module.css"
 export function WeekChart(props: WeekChartProps) {
   const {
     ref,
+    gradientId,
+    gradientFill,
     width,
     height,
     ready,
@@ -23,6 +25,12 @@ export function WeekChart(props: WeekChartProps) {
       <div ref={ref} className={styles.plot} onMouseLeave={clearActive}>
         {ready && (
           <svg width={width} height={height} className={styles.svg}>
+            <defs>
+              <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" className={styles.stopStart} />
+                <stop offset="100%" className={styles.stopEnd} />
+              </linearGradient>
+            </defs>
             {ticks.map((tick) => (
               <g key={tick.value}>
                 <line
@@ -48,6 +56,7 @@ export function WeekChart(props: WeekChartProps) {
                 <path
                   d={bar.path}
                   data-active={activeBar?.id === bar.id || undefined}
+                  fill={gradientFill}
                   className={styles.bar}
                 />
                 {bar.isLast && bar.valueLabel && (
@@ -101,7 +110,7 @@ export function WeekChart(props: WeekChartProps) {
         )}
       </div>
       <details className={styles.details}>
-        <summary className={styles.summary}>{text.table}</summary>
+        <summary>{text.table}</summary>
         <table className={styles.table}>
           <thead>
             <tr>

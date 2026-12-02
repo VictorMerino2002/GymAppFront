@@ -2,6 +2,7 @@ import { Link } from "react-router"
 import { Avatar } from "@/infrastructure/ui/components/avatar/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useLeaderboard, type LeaderboardProps } from "./script"
+import { Skeleton } from "@/infrastructure/ui/components/skeleton/component"
 import styles from "./style.module.css"
 
 export function Leaderboard(props: LeaderboardProps) {
@@ -10,11 +11,7 @@ export function Leaderboard(props: LeaderboardProps) {
 
   return (
     <div className={styles.root}>
-      {isPending && (
-        <p role="status" className={styles.status}>
-          {text.loading}
-        </p>
-      )}
+      {isPending && <Skeleton variant="list" label={text.loading} />}
       {isError && (
         <div role="alert" className={styles.status}>
           {text.loadError}

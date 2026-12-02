@@ -1,7 +1,7 @@
 @reference "@/infrastructure/ui/index.css";
 
 .card {
-  @apply flex flex-col gap-4 rounded-[18px] border bg-card p-5;
+  @apply surface flex flex-col gap-4 p-5;
 }
 
 .title {
@@ -21,7 +21,7 @@
 }
 
 .input {
-  @apply h-11 w-full rounded-xl border border-input bg-background px-3 text-base text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-invalid:border-destructive;
+  @apply field h-11 px-3;
 }
 
 .hint {
@@ -29,13 +29,13 @@
 }
 
 .error {
-  @apply text-sm font-medium text-destructive;
+  @apply animate-enter text-sm font-medium text-destructive;
 }
 
 .success {
-  @apply text-sm font-medium text-primary;
+  @apply inline-flex animate-pop items-center gap-2 rounded-xl bg-primary/10 px-3 py-2 text-sm font-semibold text-primary before:size-4 before:shrink-0 before:bg-current before:content-[''] before:[mask:url("data:image/svg+xml,%3Csvg_xmlns='http://www.w3.org/2000/svg'_viewBox='0_0_24_24'_fill='none'_stroke='black'_stroke-width='3'_stroke-linecap='round'_stroke-linejoin='round'%3E%3Cpath_d='M20_6_9_17l-5-5'/%3E%3C/svg%3E")_center/contain_no-repeat];
 }
 
 .submit {
-  @apply h-11 rounded-xl font-bold;
+  @apply btn-primary h-11 min-h-11;
 }

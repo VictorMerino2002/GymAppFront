@@ -4,6 +4,7 @@ import { Leaderboard } from "@/infrastructure/ui/components/leaderboard/componen
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { UserRow } from "@/infrastructure/ui/components/user-row/component"
 import { useSocialPage } from "./script"
+import { Skeleton } from "@/infrastructure/ui/components/skeleton/component"
 import styles from "./style.module.css"
 
 export function SocialPage() {
@@ -132,9 +133,7 @@ export function SocialPage() {
               {text.friendsTitle}
             </h2>
             {friendsPending && (
-              <p role="status" className={styles.muted}>
-                {text.friendsLoading}
-              </p>
+              <Skeleton variant="list" count={3} label={text.friendsLoading} />
             )}
             {friendsFailed && (
               <p role="alert" className={styles.error}>

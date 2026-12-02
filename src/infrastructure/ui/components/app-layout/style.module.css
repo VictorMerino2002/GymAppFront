@@ -5,7 +5,8 @@
 }
 
 .navProgress {
-  @apply pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] origin-left scale-x-0 bg-primary opacity-0;
+  @apply pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] origin-left scale-x-0 opacity-0 transition-opacity duration-300;
+  background: var(--gradient-primary);
 }
 
 .navProgress[data-active] {
@@ -22,15 +23,24 @@
 }
 
 .sidebar {
-  @apply sticky top-0 hidden h-svh w-60 shrink-0 flex-col gap-8 border-r bg-card px-4 py-7 md:flex;
+  @apply sticky top-0 hidden h-svh w-60 shrink-0 flex-col gap-9 border-r px-4 py-7 md:flex lg:w-64;
+  background: linear-gradient(
+    180deg,
+    var(--card),
+    color-mix(in oklab, var(--card), var(--background) 55%)
+  );
 }
 
 .brand {
-  @apply flex items-center gap-2.5 px-2 font-heading text-[22px] font-bold tracking-tight text-foreground;
+  @apply flex items-center gap-2.5 rounded-xl px-2 font-heading text-[22px] font-bold tracking-[-0.03em] text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
 }
 
 .logo {
-  @apply flex size-9 items-center justify-center rounded-[10px] bg-primary text-primary-foreground [&_svg]:size-5;
+  @apply gradient-primary flex size-9 items-center justify-center rounded-lg text-primary-foreground transition-transform duration-500 ease-spring [&_svg]:size-5;
+}
+
+.brand:hover .logo {
+  @apply -rotate-12;
 }
 
 .nav {
@@ -38,23 +48,40 @@
 }
 
 .navLink {
-  @apply flex min-h-11 items-center gap-3 rounded-[10px] px-3.5 font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+  @apply press relative flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-[15px] font-medium text-muted-foreground hover:bg-accent/70 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+}
+
+.navLink::before {
+  content: "";
+  @apply absolute top-1/2 -left-4 h-5 w-1 -translate-y-1/2 scale-y-0 rounded-r-full gradient-primary transition-transform duration-300 ease-smooth;
 }
 
 .navLink[aria-current="page"] {
-  @apply bg-accent font-semibold text-primary;
+  @apply bg-primary/10 font-semibold text-foreground;
+}
+
+.navLink[aria-current="page"]::before {
+  @apply scale-y-100;
 }
 
 .navIcon {
-  @apply size-5;
+  @apply size-5 transition-[color,transform] duration-300 ease-spring;
+}
+
+.navLink:hover .navIcon {
+  @apply scale-110;
+}
+
+.navLink[aria-current="page"] .navIcon {
+  @apply text-primary;
 }
 
 .userCard {
-  @apply mt-auto flex items-center gap-3 rounded-xl border bg-background p-3 transition-colors hover:bg-accent;
+  @apply surface surface-hover mt-auto flex items-center gap-3 p-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
 }
 
 .avatar {
-  @apply flex size-10 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-primary;
+  @apply flex size-10 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-primary ring-2 ring-primary/25 ring-offset-2 ring-offset-card transition-shadow focus-visible:ring-ring focus-visible:outline-none;
 }
 
 .userText {
@@ -66,33 +93,59 @@
 }
 
 .userSummary {
-  @apply text-[13px] text-muted-foreground;
+  @apply text-[13px] text-muted-foreground tabular-nums;
 }
 
 .mobileHeader {
-  @apply sticky top-0 z-10 flex items-center justify-between border-b bg-background/90 px-4 py-3 backdrop-blur md:hidden;
+  @apply sticky top-0 z-20 flex items-center justify-between border-b bg-background px-4 py-2.5 md:hidden;
+}
+
+.mobileHeader .avatar {
+  @apply size-9 ring-offset-background;
 }
 
 .content {
   @apply min-w-0 flex-1 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0;
 }
 
+.transition {
+  @apply animate-fade-in;
+}
+
 .tabBar {
-  @apply fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 items-end border-t bg-card px-2 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden;
+  @apply fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 items-end border-t px-2 pt-1.5 pb-[calc(0.6rem+env(safe-area-inset-bottom))] md:hidden;
+  background: linear-gradient(
+    180deg,
+    var(--card),
+    color-mix(in oklab, var(--card), var(--background) 50%)
+  );
 }
 
 .tab {
-  @apply flex min-h-13 flex-col items-center justify-center gap-1 text-[11px] font-semibold text-muted-foreground [&_svg]:size-[22px];
+  @apply press flex min-h-13 flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-[21px];
 }
 
 .tab[aria-current="page"] {
-  @apply font-bold text-primary;
+  @apply font-bold text-foreground;
 }
 
 .tabIcon {
-  @apply flex items-center justify-center;
+  @apply flex h-7 w-12 items-center justify-center rounded-full transition-[background-color,color,transform] duration-300 ease-smooth;
+}
+
+.tab[aria-current="page"] .tabIcon {
+  @apply bg-primary/15 text-primary;
 }
 
 .tab[data-featured] .tabIcon {
-  @apply -mt-6 size-14 rounded-[18px] border-4 border-card bg-primary text-primary-foreground;
+  @apply gradient-primary -mt-7 size-14 rounded-xl border-4 border-background text-primary-foreground;
+  box-shadow: var(--glow);
+}
+
+.tab[data-featured][aria-current="page"] .tabIcon {
+  @apply text-primary-foreground;
+}
+
+.tab[data-featured]:active .tabIcon {
+  @apply scale-95;
 }

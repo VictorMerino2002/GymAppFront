@@ -1,23 +1,23 @@
 @reference "@/infrastructure/ui/index.css";
 
 .page {
-  @apply mx-auto flex max-w-[1160px] flex-col gap-5 p-4 md:gap-6 md:p-10;
+  @apply page stagger;
 }
 
 .header {
-  @apply flex flex-col gap-1.5;
+  @apply flex flex-col gap-2;
 }
 
 .title {
-  @apply text-[28px] font-bold tracking-tight md:text-4xl;
+  @apply page-title;
 }
 
 .subtitle {
-  @apply text-muted-foreground;
+  @apply page-subtitle;
 }
 
 .filters {
-  @apply flex flex-col gap-4;
+  @apply surface flex flex-col gap-4 p-3 md:p-4;
 }
 
 .search {
@@ -25,15 +25,19 @@
 }
 
 .searchIcon {
-  @apply pointer-events-none absolute left-3.5 size-[18px] text-muted-foreground;
+  @apply pointer-events-none absolute left-4 size-[18px] text-muted-foreground transition-colors;
+}
+
+.search:focus-within .searchIcon {
+  @apply text-primary;
 }
 
 .searchInput {
-  @apply min-h-12 w-full rounded-xl border border-input bg-card pr-11 pl-11 text-base text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden;
+  @apply field pr-11 pl-11 [&::-webkit-search-cancel-button]:hidden;
 }
 
 .searchClear {
-  @apply absolute right-1 flex size-10 cursor-pointer items-center justify-center rounded-lg text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4;
+  @apply btn-icon absolute right-1 size-10 animate-pop [&_svg]:size-4;
 }
 
 .selects {
@@ -45,27 +49,27 @@
 }
 
 .label {
-  @apply text-[13px] font-semibold text-muted-foreground;
+  @apply pl-0.5 text-[13px] font-semibold text-muted-foreground;
 }
 
 .select {
-  @apply min-h-12 w-full cursor-pointer rounded-xl border border-input bg-card px-3.5 text-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none;
+  @apply field-select;
 }
 
 .chips {
-  @apply flex gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible;
+  @apply -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] md:flex-wrap md:overflow-visible;
 }
 
 .chip {
-  @apply min-h-11 shrink-0 cursor-pointer rounded-full border border-input bg-card px-[18px] font-semibold whitespace-nowrap text-secondary-foreground transition-colors hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+  @apply press min-h-10 shrink-0 cursor-pointer rounded-full border border-input bg-background px-4 text-sm font-semibold whitespace-nowrap text-secondary-foreground hover:border-primary/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
 }
 
 .chip[aria-pressed="true"] {
-  @apply border-primary bg-primary font-bold text-primary-foreground;
+  @apply gradient-primary border-transparent font-bold text-primary-foreground;
 }
 
 .grid {
-  @apply grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 md:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] md:gap-4;
+  @apply stagger grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 md:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] md:gap-4;
 }
 
 .item {
@@ -73,7 +77,7 @@
 }
 
 .status {
-  @apply flex flex-col items-center gap-4 py-12 text-center text-muted-foreground;
+  @apply status-block;
 }
 
 .more {
@@ -81,5 +85,5 @@
 }
 
 .moreButton {
-  @apply h-12 rounded-xl px-6 text-base font-semibold;
+  @apply btn-secondary h-12 rounded-xl px-6 text-base;
 }

@@ -1,7 +1,7 @@
 @reference "@/infrastructure/ui/index.css";
 
 .card {
-  @apply flex flex-col gap-3.5 rounded-2xl border bg-card p-4 md:p-5;
+  @apply surface surface-hover flex flex-col gap-3.5 p-4 md:p-5;
 }
 
 .header {
@@ -13,11 +13,11 @@
 }
 
 .name {
-  @apply pt-2 text-lg font-bold;
+  @apply pt-2 font-heading text-lg font-bold tracking-[-0.015em];
 }
 
 .nameLink {
-  @apply underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+  @apply rounded underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
 }
 
 .summary {
@@ -33,7 +33,7 @@
 }
 
 .muscle {
-  @apply rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-secondary-foreground;
+  @apply pill;
 }
 
 .actions {
@@ -41,9 +41,9 @@
 }
 
 .edit {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-input px-4 font-semibold text-secondary-foreground transition-colors hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4;
+  @apply btn min-h-12 border border-input px-4 text-secondary-foreground hover:border-primary/50 hover:bg-accent hover:text-foreground;
 }
 
 .start {
-  @apply inline-flex flex-1 min-h-12 items-center justify-center gap-2 rounded-xl bg-primary font-bold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none [&_svg]:size-4 [&_svg]:fill-current;
+  @apply btn-primary flex-1 px-4 [&_svg]:fill-current;
 }

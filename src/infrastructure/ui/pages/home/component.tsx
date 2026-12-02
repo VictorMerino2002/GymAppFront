@@ -2,6 +2,7 @@ import { Flame, Play, TrendingUp } from "lucide-react"
 import { Link } from "react-router"
 import { FeedList } from "@/infrastructure/ui/components/feed-list/component"
 import { Leaderboard } from "@/infrastructure/ui/components/leaderboard/component"
+import { Skeleton } from "@/infrastructure/ui/components/skeleton/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useHomePage } from "./script"
 import styles from "./style.module.css"
@@ -22,19 +23,21 @@ export function HomePage() {
 
   if (isPending) {
     return (
-      <p role="status" className={styles.status}>
-        {text.loading}
-      </p>
+      <div className={styles.page}>
+        <Skeleton variant="page" label={text.loading} />
+      </div>
     )
   }
 
   if (isError || !header || !level || !streak || !today) {
     return (
-      <div role="alert" className={styles.status}>
-        {text.loadError}
-        <Button variant="outline" onClick={retry}>
-          {text.retry}
-        </Button>
+      <div className={styles.page}>
+        <div role="alert" className={styles.status}>
+          {text.loadError}
+          <Button variant="outline" onClick={retry}>
+            {text.retry}
+          </Button>
+        </div>
       </div>
     )
   }

@@ -2,6 +2,7 @@ import { Search, X } from "lucide-react"
 import { ExerciseCard } from "@/infrastructure/ui/components/exercise-card/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useExercisesPage } from "./script"
+import { Skeleton } from "@/infrastructure/ui/components/skeleton/component"
 import styles from "./style.module.css"
 
 export function ExercisesPage() {
@@ -120,11 +121,7 @@ export function ExercisesPage() {
         </div>
       </section>
 
-      {isPending && (
-        <p role="status" className={styles.status}>
-          {text.loading}
-        </p>
-      )}
+      {isPending && <Skeleton variant="grid" label={text.loading} />}
 
       {isError && (
         <div role="alert" className={styles.status}>

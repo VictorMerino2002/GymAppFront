@@ -4,6 +4,7 @@ import { ExercisePicker } from "@/infrastructure/ui/components/exercise-picker/c
 import { NumberStepper } from "@/infrastructure/ui/components/number-stepper/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useSessionEditorPage } from "./script"
+import { Skeleton } from "@/infrastructure/ui/components/skeleton/component"
 import styles from "./style.module.css"
 
 export function SessionEditorPage() {
@@ -44,11 +45,7 @@ export function SessionEditorPage() {
 
       <h1 className={styles.title}>{text.title}</h1>
 
-      {isPending && (
-        <p role="status" className={styles.status}>
-          {text.loading}
-        </p>
-      )}
+      {isPending && <Skeleton variant="detail" label={text.loading} />}
 
       {isError && (
         <div role="alert" className={styles.status}>

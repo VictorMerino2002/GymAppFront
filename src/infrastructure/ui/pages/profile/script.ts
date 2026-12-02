@@ -142,6 +142,7 @@ export function useProfilePage() {
     install: t("profile.install"),
     installHint: t("profile.installHint"),
     theme: t("profile.theme"),
+    radius: t("profile.radius"),
     language: t("profile.language"),
     account: t("profile.account"),
     logout: t("profile.logout"),

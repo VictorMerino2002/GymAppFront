@@ -5,19 +5,19 @@
 }
 
 .status {
-  @apply flex flex-col items-center gap-3 py-8 text-center text-sm text-muted-foreground;
+  @apply flex animate-fade-in flex-col items-center gap-3 py-8 text-center text-sm text-muted-foreground;
 }
 
 .list {
-  @apply flex flex-col;
+  @apply stagger flex flex-col;
 }
 
 .item {
-  @apply flex items-center gap-3 border-t py-3 first:border-t-0;
+  @apply -mx-2 flex items-center gap-3 rounded-xl border-t border-border/70 px-2 py-3 transition-colors first:border-t-0 hover:bg-accent/40;
 }
 
 .avatar {
-  @apply flex size-10 shrink-0 rounded-full bg-accent font-bold text-primary;
+  @apply flex size-10 shrink-0 rounded-full bg-accent font-bold text-primary ring-2 ring-border;
 }
 
 .body {
@@ -29,7 +29,7 @@
 }
 
 .user {
-  @apply font-bold underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+  @apply rounded font-bold underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
 }
 
 .time {
@@ -37,7 +37,7 @@
 }
 
 .badge {
-  @apply shrink-0 rounded-full bg-accent px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap text-secondary-foreground max-sm:hidden;
+  @apply pill shrink-0 px-3 py-1.5 text-[13px] max-sm:hidden;
 }
 
 .badge[data-kind="record"] {
@@ -49,5 +49,5 @@
 }
 
 .more {
-  @apply h-11 self-center rounded-xl px-6 font-semibold;
+  @apply btn-secondary h-11 self-center px-6;
 }

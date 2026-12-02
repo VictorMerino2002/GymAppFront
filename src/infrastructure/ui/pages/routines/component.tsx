@@ -3,6 +3,7 @@ import { Link } from "react-router"
 import { RoutineCard } from "@/infrastructure/ui/components/routine-card/component"
 import { Button } from "@/infrastructure/ui/components/ui/button"
 import { useRoutinesPage } from "./script"
+import { Skeleton } from "@/infrastructure/ui/components/skeleton/component"
 import styles from "./style.module.css"
 
 export function RoutinesPage() {
@@ -80,11 +81,7 @@ export function RoutinesPage() {
         ))}
       </div>
 
-      {isPending && (
-        <p role="status" className={styles.status}>
-          {text.loading}
-        </p>
-      )}
+      {isPending && <Skeleton variant="cards" label={text.loading} />}
 
       {isError && (
         <div role="alert" className={styles.status}>

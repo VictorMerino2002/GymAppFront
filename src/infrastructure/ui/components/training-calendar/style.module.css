@@ -26,8 +26,7 @@
 }
 
 .cell {
-  @apply block size-4 rounded-[4px] md:size-[18px];
-  background: var(--accent);
+  @apply block size-4 rounded-[calc(var(--radius)*0.3)] transition-transform duration-200 hover:scale-125 md:size-[18px];
 }
 
 .cell[data-level="1"] {
