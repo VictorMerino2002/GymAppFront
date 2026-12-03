@@ -6,6 +6,7 @@ export const THEMES = [
   "forest",
   "grape",
   "ember",
+  "glass",
   "light",
   "sand",
   "sakura",

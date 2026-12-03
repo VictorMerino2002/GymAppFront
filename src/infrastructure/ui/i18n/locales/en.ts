@@ -215,6 +215,7 @@ export const en: Translation = {
     ocean: "Ocean",
     forest: "Forest",
     grape: "Grape",
+    glass: "Glass",
     ember: "Ember",
     sand: "Sand",
     sakura: "Sakura",

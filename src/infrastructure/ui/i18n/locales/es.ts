@@ -213,6 +213,7 @@ export const es = {
     ocean: "Océano",
     forest: "Bosque",
     grape: "Uva",
+    glass: "Cristal",
     ember: "Brasa",
     sand: "Arena",
     sakura: "Sakura",

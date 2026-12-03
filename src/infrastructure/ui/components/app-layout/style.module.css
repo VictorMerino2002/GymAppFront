@@ -29,6 +29,7 @@
     var(--card),
     color-mix(in oklab, var(--card), var(--background) 55%)
   );
+  backdrop-filter: var(--glass-filter);
 }
 
 .brand {
@@ -97,7 +98,13 @@
 }
 
 .mobileHeader {
-  @apply sticky top-0 z-20 flex items-center justify-between border-b bg-background px-4 py-2.5 md:hidden;
+  @apply sticky top-0 z-20 flex items-center justify-between border-b px-4 py-2.5 md:hidden;
+  background-color: color-mix(
+    in oklab,
+    var(--background) var(--chrome-opacity),
+    transparent
+  );
+  backdrop-filter: var(--glass-filter);
 }
 
 .mobileHeader .avatar {
@@ -119,6 +126,7 @@
     var(--card),
     color-mix(in oklab, var(--card), var(--background) 50%)
   );
+  backdrop-filter: var(--glass-filter);
 }
 
 .tab {
